@@ -11,6 +11,8 @@ const CONTACT = {
   fr: "https://www.krizaka.com/fr/contact?topic=other&amp;product=agents&amp;source=agents",
 };
 const pageFile = (locale, slug) => join(root, "out", locale === "fr" ? "fr" : "", slug, "index.html");
+/** The origins a page really links to, each address parsed: a name inside another address is not a link to it. */
+const origins = (html) => new Set([...html.matchAll(/<a [^>]*href="(https:[^"]+)"/g)].map(([, href]) => new URL(href).origin));
 const readBuilt = (locale, slug) => readFileSync(pageFile(locale, slug), "utf8");
 
 test("no « harness » in the sources of the site", () => {
@@ -36,7 +38,7 @@ test("every built page: no « harness », the family footer, « Contact us » to
       assert.ok(html.includes(`href="${CONTACT[locale]}"`), `${where}: the contact link`);
       assert.ok((html.match(new RegExp(`href="${CONTACT[locale].replaceAll("?", "\\?")}"`, "g")) ?? []).length >= 3, `${where}: header, page end and footer`);
       assert.ok(html.includes(`https://www.krizaka.com/${locale}/privacy`), `${where}: the legal line of the family footer`);
-      assert.ok(html.includes("https://www.verikora.com"), `${where}: the products of the family footer`);
+      assert.ok(origins(html).has("https://www.verikora.com"), `${where}: the products of the family footer`);
       assert.ok(html.includes(locale === "fr" ? "Nous contacter" : "Contact us"), `${where}: the words`);
       assert.ok(html.includes(locale === "fr" ? "Parlez-nous de votre projet : nous répondons." : "Tell us about your project: we answer."), `${where}: the promise`);
       assert.doesNotMatch(html, /mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i, `${where}: no e-mail address`);
