@@ -456,10 +456,10 @@ html:not(.light) .kz-film-poster[data-theme="light"] {
   list-style: none;
   counter-reset: step;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.25rem 1rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem 0.75rem;
   margin-top: 1rem;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.35;
 }
 .kz-film-steps li {

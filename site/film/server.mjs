@@ -15,11 +15,13 @@ const CONSOLE = "src/krizaka_agents/console/web";
 const KINDS = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".json": "application/json", ".html": "text/html" };
 const NOT_FOUND = { status: 404, kind: "text/plain", body: "not found" };
 
-/** The bird of each step of the story, in its mood: who carries the ticket, builds, refuses, reads, counts. */
+/** The bird of each step of the story, in its mood: who carries the ticket, builds, refuses, watches, repairs, reads, counts. */
 const BIRDS = [
   ["pigeon", "welcome"],
   ["duck", "welcome"],
+  ["owl", "error"],
   ["falcon", "error"],
+  ["duck", "success"],
   ["owl", "thinking"],
   ["magpie", "success"],
 ];
@@ -52,18 +54,24 @@ export async function startServer(checkout, film, version) {
   const app = join(checkout, CONSOLE, "static", "app");
   const json = (value) => ({ status: 200, kind: "application/json", body: JSON.stringify(value) });
   const html = (body) => ({ status: 200, kind: "text/html; charset=utf-8", body });
-  const pages = {
-    "/": () => html(consolePage(app)),
-    "/stage": () => html(stagePage()),
-    "/world.json": () => json(worldAt(film.second, film.now, version)),
-    "/flows.json": () => json(flowsAt(film.second, film.now)),
-    "/favicon.svg": () => fileIn(join(checkout, CONSOLE), "favicon.svg"),
-  };
-  const folders = { "/static/app/": app, "/kit/": KIT, "/stage/": join(here, "stage") };
+  const folders = [["/static/app/", app], ["/kit/", KIT], ["/stage/", join(here, "stage")]];
   const answer = (path) => {
-    if (pages[path]) return pages[path]();
-    const prefix = Object.keys(folders).find((one) => path.startsWith(one));
-    return prefix ? fileIn(folders[prefix], path.slice(prefix.length)) : NOT_FOUND;
+    switch (path) {
+      case "/":
+        return html(consolePage(app));
+      case "/stage":
+        return html(stagePage());
+      case "/world.json":
+        return json(worldAt(film.second, film.now, version));
+      case "/flows.json":
+        return json(flowsAt(film.second, film.now));
+      case "/favicon.svg":
+        return fileIn(join(checkout, CONSOLE), "favicon.svg");
+      default: {
+        const found = folders.find(([prefix]) => path.startsWith(prefix));
+        return found ? fileIn(found[1], path.slice(found[0].length)) : NOT_FOUND;
+      }
+    }
   };
   const server = createServer((request, response) => {
     const { status, kind, body } = answer(request.url.split("?")[0]);

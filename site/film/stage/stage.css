@@ -28,12 +28,6 @@ body {
   border: 0;
   transform-origin: 0 0;
 }
-/* The pen that uncovers the window, then covers it again. */
-#pen {
-  position: absolute;
-  width: 4px;
-  background: var(--kz-accent);
-}
 #ledge {
   position: absolute;
   inset: 0;

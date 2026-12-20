@@ -25,7 +25,8 @@ Its code is private: this repository holds only the site.
 
 ### The film of the home page
 
-The home shows the real console at work, filmed with invented projects, teams and tickets. Record it again at each release of
+The home follows one ticket, from the GitHub board to its merge and back to the real console. The console is the real one; the GitHub
+cards are redrawn on paper with our real way of naming. The tickets and the figures are invented. Record it again at each release of
 Krizaka Agents, after the bundle is refreshed (the console's header shows the release of the lock):
 
 ```bash
@@ -34,9 +35,11 @@ npm run film -- --from <krizaka-agents checkout>
 ```
 
 - It reads the checkout and changes nothing in it; no live service is reached. It needs `ffmpeg` with libx264 and libsvtav1, and
-  takes a few minutes. `--only wide-dark` records one version, `--stills <dir>` writes pictures to look at and no film.
-- `site/film/story.json` holds the times of the five steps, `site/film/world.mjs` the invented data, `site/film/stage/` the paper,
-  the birds and the camera, `site/film/record.mjs` the recording.
+  takes a few minutes. `--only wide-dark` records one version, `--stills <dir>` writes pictures to look at and no film,
+  `--master <dir>` keeps the lossless film and the files made from it there and leaves the site as it is.
+- `site/film/story.json` holds the times of the seven steps, `site/film/world.mjs` the console's invented data,
+  `site/film/stage/board.mjs` the invented cards of the board, `site/film/stage/` the paper, the birds and the camera,
+  `site/film/record.mjs` the recording.
 - The result is `site/public/film/`: a wide and a phone framing, in both themes, each as AV1, as MP4 and as a poster. The captions
   are page text (`site/messages/`), in step with `story.json`; look at the pictures before you commit them.
 - The film has no sound. A voice would be one sound file per language, cut on the times of `story.json`, and never turned on by itself.
@@ -64,8 +67,8 @@ interne. Son code est privé : ce dépôt ne contient que le site.
 
 ### Le film de l'accueil
 
-L'accueil montre la vraie console au travail, filmée avec des projets, des équipes et des tickets inventés. On le refait à chaque
-version de Krizaka Agents avec la commande ci-dessus (`npm run film`) ; elle ne touche à aucun service en marche. Les légendes sont
+L'accueil suit un ticket, du tableau GitHub à sa fusion puis à la vraie console. La console est la vraie ; les cartes GitHub sont
+redessinées sur papier avec notre vraie façon de nommer ; les tickets et les chiffres sont inventés. On refait le film à chaque version de Krizaka Agents avec la commande ci-dessus (`npm run film`) ; elle ne touche à aucun service en marche. Les légendes sont
 le texte de la page, dans les deux langues.
 
 ## License

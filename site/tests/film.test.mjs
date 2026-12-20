@@ -5,7 +5,8 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 import { chromium } from "playwright";
 import { FILM_SIZES, FILM_STEPS, posterOf, sourcesOf, stepAt } from "../lib/film.ts";
-import { BEATS, beatAt, flowsAt, worldAt } from "../film/world.mjs";
+import { BEATS, TICKET, beatAt, flowsAt, worldAt } from "../film/world.mjs";
+import { COLUMNS, PRODUCTS as PRODUCTS_OF_LANES, PULL, STORY, TRACKER } from "../film/stage/board.mjs";
 import { problems } from "../scripts/publication-rules.mjs";
 import { built, root } from "./published-texts.mjs";
 
@@ -15,11 +16,11 @@ const VERSIONS = ["wide", "phone"].flatMap((framing) => ["dark", "light"].map((t
 const messages = (locale) => JSON.parse(readFileSync(join(root, "messages", `${locale}.json`), "utf8"));
 const story = JSON.parse(readFileSync(join(root, "film", "story.json"), "utf8"));
 
-test("the film lasts 15 to 20 seconds and tells five steps, each with its caption in both languages", () => {
-  assert.ok(story.seconds >= 15 && story.seconds <= 20);
-  assert.deepEqual(FILM_STEPS.map((step) => step.id), ["launch", "team", "refuse", "review", "merge"]);
+test("the film lasts 28 to 34 seconds and tells seven steps, each with its caption in both languages", () => {
+  assert.ok(story.seconds >= 28 && story.seconds <= 34);
+  assert.deepEqual(FILM_STEPS.map((step) => step.id), ["ready", "team", "refuse", "alert", "resolved", "review", "merge"]);
   for (const locale of ["en", "fr"]) assert.deepEqual(Object.keys(messages(locale).film.steps), FILM_STEPS.map((step) => step.id), locale);
-  assert.equal(stepAt(0), "launch");
+  assert.equal(stepAt(0), "ready");
   for (const { id, at } of FILM_STEPS) assert.equal(stepAt(at), id);
   assert.equal(stepAt(story.seconds), "merge");
 });
@@ -37,28 +38,63 @@ test("each version has its AV1 film, its MP4 and its poster, each at most 3 MB",
   }
 });
 
-test("the recorded data are invented: public mode, no cost, no alert, no link, nothing the publication rules refuse", () => {
-  const invented = new Set(["garden", "bakery", "library"]);
+const PRODUCTS = new Set(["verikora", "folioviv", "sovkora"]);
+/** The film names the board's own tracker and the bot, as the founder asked; every other rule of a published text holds. */
+const withoutNames = (text) => text.replaceAll(/krizaka-(?:internal|agents\[bot\])/g, "");
+
+test("the console's data are invented: public products, numbers no ticket has, no cost, no critical alert, no link", () => {
   for (const { at } of BEATS) {
     const world = worldAt(at, 1_800_000_000, "1.0.0");
     const text = JSON.stringify([world, flowsAt(at, 1_800_000_000)]);
-    assert.equal(world.public, true);
-    assert.equal(world.alerts.open, 0);
-    assert.deepEqual(world.sites.map((one) => one.id).filter((id) => !invented.has(id)), []);
-    assert.deepEqual(world.trains.tracks.map((one) => one.repo).filter((repo) => !invented.has(repo)), []);
-    assert.deepEqual(problems(text), []);
-    assert.doesNotMatch(text, /https?:|[$€]|\bcost|krizaka-/i);
+    assert.equal(world.alerts.critical, 0);
+    assert.deepEqual(world.sites.map((one) => one.id).filter((id) => !PRODUCTS.has(id)), []);
+    assert.deepEqual(world.trains.tracks.map((one) => one.repo).filter((repo) => !PRODUCTS.has(repo)), []);
+    assert.deepEqual(problems(withoutNames(text)), []);
+    assert.doesNotMatch(withoutNames(text), /https?:|[$€]|\bcost|krizaka-/i);
   }
 });
 
-test("the data tell the captions: launched, taken, refused once, reviewed, merged", () => {
-  const stateAt = (id) => beatAt(FILM_STEPS.find((step) => step.id === id).at + 0.1);
-  assert.equal(beatAt(2.5).stage, "planned");
-  assert.equal(stateAt("team").stage, "dispatched");
-  assert.equal(stateAt("refuse").chip, "red");
+test("the board's cards are named our way, with our columns and chips, and promise nothing", () => {
+  assert.deepEqual(COLUMNS.map((one) => one.name), ["Backlog", "Next", "Blocked", "In progress", "In review", "Done"]);
+  const cards = [STORY, ...COLUMNS.flatMap((one) => one.cards)];
+  assert.equal(new Set(cards.map((one) => one.number)).size, cards.length);
+  for (const { number, title, lane, priority } of cards) {
+    assert.ok(number > 9300, `#${number}: an invented number, far above the real ones`);
+    assert.match(title, /^(?:verikora|folioviv|sovkora|krizaka-ui) · (?:feat|fix|docs|chore|refactor)\([a-z]+\): [a-z]/);
+    assert.match(priority, /^P[12]$/);
+    assert.ok(Object.hasOwn(PRODUCTS_OF_LANES, lane));
+  }
+  const said = cards.map((one) => `${one.title} ${one.milestone}`).join("\n");
+  assert.deepEqual(problems(withoutNames(said)), []);
+  assert.doesNotMatch(said, /secur|legal|law|customer|client|tenant|contract|invoice|\b20\d\d\b/i);
+});
+
+test("the board and the console tell one ticket and one pull request", () => {
+  assert.equal(STORY.number, TICKET.number);
+  assert.equal(PULL.number, TICKET.pr);
+  assert.ok(flowsAt(5, 1_800_000_000).flows.some((flow) => flow.ref === `${TRACKER}#${STORY.number}`));
+});
+
+test("the data tell the captions: taken, refused once, an alert with its owner, closed, reviewed, merged", () => {
+  const from = (id) => FILM_STEPS.find((step) => step.id === id).at;
+  const after = (id) => beatAt(from(id) + 0.5);
+  const world = (second) => worldAt(second, 1_800_000_000, "1.0.0");
+  assert.equal(beatAt(from("team") + 2).stage, "dispatched");
+  assert.equal(after("refuse").chip, "red");
   assert.equal(BEATS.filter((beat) => beat.chip === "red").length, 1);
-  assert.equal(stateAt("review").reviewed, true);
-  assert.equal(stateAt("merge").merged, true);
+  const [line] = world(from("alert") + 0.5).journal;
+  assert.match(line.words, /needs-owner\/sovkora#\d+, held by sovkora-2$/);
+  assert.equal(world(from("alert") + 0.5).alerts.warning, 1);
+  assert.equal(world(from("resolved") + 0.5).alerts.open, 0);
+  assert.equal(after("review").reviewed, true);
+  assert.equal(beatAt(from("merge") + 2).merged, true);
+  const last = world(story.seconds);
+  assert.deepEqual([...new Set(last.trains.tracks.flatMap((one) => one.on_track.map((wagon) => wagon.role)))], ["ok"]);
+});
+
+test("the alert runs its real way: the watchdog calls the tower, then the tower writes to the team that holds it", () => {
+  const seen = BEATS.filter((beat) => beat.alert).map((beat) => worldAt(beat.at, 1_800_000_000, "1.0.0").journal.find((one) => one.type !== "alert"));
+  assert.deepEqual(seen.filter(Boolean).map((one) => [one.from, one.to]), [["watchers", "tower"], ["tower", "sovkora-2"]]);
 });
 
 const KINDS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".webm": "video/webm", ".mp4": "video/mp4", ".woff2": "font/woff2" };

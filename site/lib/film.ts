@@ -5,7 +5,7 @@ import story from "../film/story.json" with { type: "json" };
 
 export type FilmTheme = "dark" | "light";
 export type FilmFraming = "wide" | "phone";
-export type StepId = "launch" | "team" | "refuse" | "review" | "merge";
+export type StepId = "ready" | "team" | "refuse" | "alert" | "resolved" | "review" | "merge";
 
 /** The pictures' sizes, as the recorder makes them; the phone framing is shown up to PHONE. */
 export const FILM_SIZES: Record<FilmFraming, { width: number; height: number }> = {
@@ -21,8 +21,10 @@ export const stepAt = (second: number): StepId => (FILM_STEPS.findLast((step) =>
 
 const path = (framing: FilmFraming, theme: FilmTheme, extension: string) => `/film/${framing}-${theme}.${extension}`;
 export const posterOf = (framing: FilmFraming, theme: FilmTheme) => path(framing, theme, "webp");
+/** The AV1 level each framing needs at 60 pictures a second: 4.1 for the wide one, 4.0 for the phone (read with ffprobe). */
+const AV1_LEVEL: Record<FilmFraming, string> = { wide: "09", phone: "08" };
 /** The files of one version, the lighter codec first: a browser takes the first one it plays. */
 export const sourcesOf = (framing: FilmFraming, theme: FilmTheme) => [
-  { src: path(framing, theme, "webm"), type: 'video/webm; codecs="av01.0.08M.08"' },
+  { src: path(framing, theme, "webm"), type: `video/webm; codecs="av01.0.${AV1_LEVEL[framing]}M.08"` },
   { src: path(framing, theme, "mp4"), type: "video/mp4" },
 ];

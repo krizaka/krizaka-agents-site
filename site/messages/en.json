@@ -69,16 +69,18 @@
     "as": "These pages describe Krizaka Agents as of {day}; its last release is {release}."
   },
   "film": {
-    "label": "The console of Krizaka Agents: one ticket, from its launch to its merge",
-    "about": "The real console, filmed with invented projects.",
+    "label": "The console of Krizaka Agents: one ticket, from the GitHub board to its merge",
+    "about": "The real console and the way we really name things; the tickets and the figures are invented.",
     "play": "Play the film",
     "pause": "Pause the film",
     "steps": {
-      "launch": "A ticket is launched.",
-      "team": "A team takes it.",
-      "refuse": "A check refuses it once.",
-      "review": "The review passes.",
-      "merge": "The pull request merges."
+      "ready": "A ticket is ready on the GitHub board.",
+      "team": "The control tower takes it and starts a team.",
+      "refuse": "A check refuses it; the team corrects.",
+      "alert": "An alert opens, with its owner.",
+      "resolved": "The cause is fixed: the alert closes.",
+      "review": "Another agent reviews and accepts.",
+      "merge": "The pull request merges on GitHub."
     }
   }
 }

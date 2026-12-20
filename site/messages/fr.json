@@ -69,16 +69,18 @@
     "as": "Ces pages décrivent Krizaka Agents au {day} ; sa dernière version publiée est la {release}."
   },
   "film": {
-    "label": "La console de Krizaka Agents : un ticket, de son lancement à sa fusion",
-    "about": "La vraie console, filmée avec des projets inventés.",
+    "label": "La console de Krizaka Agents : un ticket, du tableau GitHub à sa fusion",
+    "about": "La vraie console et notre vraie façon de nommer ; les tickets et les chiffres sont inventés.",
     "play": "Lancer le film",
     "pause": "Mettre le film en pause",
     "steps": {
-      "launch": "Un ticket est lancé.",
-      "team": "Une équipe le prend.",
-      "refuse": "Un contrôle le refuse une fois.",
-      "review": "La relecture passe.",
-      "merge": "La pull request est fusionnée."
+      "ready": "Un ticket est prêt sur le tableau GitHub.",
+      "team": "La tour de contrôle le prend et lance une équipe.",
+      "refuse": "Un contrôle le refuse ; l'équipe corrige.",
+      "alert": "Une alerte s'ouvre, avec son responsable.",
+      "resolved": "La cause est réparée : l'alerte se ferme.",
+      "review": "Un autre agent relit et accepte.",
+      "merge": "La pull request est fusionnée sur GitHub."
     }
   }
 }

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Records the film of the home page (krizaka-internal#7384): the real console, read from a krizaka-agents checkout and fed with
    invented data (world.mjs), filmed picture by picture on the Cahier stage (stage/), then encoded by ffmpeg into public/film/.
-   Usage: npm run film -- --from <krizaka-agents checkout> [--only wide-dark] [--stills <dir>]
-   `--stills` writes a few pictures of the story and no film. Needs ffmpeg (libx264, libsvtav1) and Playwright's Chromium. */
+   Usage: npm run film -- --from <krizaka-agents checkout> [--only wide-dark] [--stills <dir>] [--master <dir> [--span 3-5.5]]
+   `--stills` writes a few pictures of the story and no film; `--master` keeps the lossless film there, with the files made from it,
+   and leaves the site as it is (`--span`: those seconds alone, not encoded). Needs ffmpeg (libx264, libsvtav1) and Playwright's Chromium. */
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
@@ -40,7 +41,7 @@ async function ffmpeg(args) {
   if (code !== 0) throw new Error(`ffmpeg ended with ${code}`);
 }
 
-/** One version's stage, warmed up to the second 0 of the story; `shoot(frame)` draws a picture and returns it. */
+/** One version's stage, warmed up to the second 0 of the story; `shoot(second)` draws a picture and returns it. */
 async function openStage(browser, checkout, framing, theme) {
   const film = { second: 0, now: 0 };
   const server = await startServer(checkout, film, release);
@@ -64,8 +65,8 @@ async function openStage(browser, checkout, framing, theme) {
   await page.evaluate(() => document.fonts.ready);
   const devtools = await context.newCDPSession(page);
   let elapsed = 0;
-  const shoot = async (frame) => {
-    const ms = Math.round((frame * 1000) / story.fps);
+  const shoot = async (second, kept = true) => {
+    const ms = Math.round(second * 1000);
     const turned = beatAt(ms / 1000) !== beatAt(elapsed / 1000);
     film.second = ms / 1000;
     film.now = Math.floor((DAY + WARM_UP_MS + ms) / 1000);
@@ -81,6 +82,7 @@ async function openStage(browser, checkout, framing, theme) {
       stage.hold(at);
       stage.draw(second);
     }, [ms / 1000, WARM_UP_MS + ms]);
+    if (!kept) return null;
     const { data } = await devtools.send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true });
     return Buffer.from(data, "base64");
   };
@@ -91,8 +93,8 @@ async function openStage(browser, checkout, framing, theme) {
   return { shoot, close };
 }
 
-/** Films one version into a lossless file, at its final size. */
-async function film(stage, size, target) {
+/** Films one version into a lossless file, at its final size: the whole story, or the seconds of `span`. */
+async function film(stage, size, target, [from, to]) {
   const scale = `scale=${size.width}:${size.height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p`;
   const encoder = spawn(
     FFMPEG,
@@ -100,8 +102,10 @@ async function film(stage, size, target) {
     { stdio: ["pipe", "ignore", "inherit"] },
   );
   const closed = once(encoder, "close");
-  for (let frame = 0; frame < story.fps * story.seconds; frame += 1)
-    if (!encoder.stdin.write(await stage.shoot(frame))) await once(encoder.stdin, "drain");
+  for (let frame = 0; frame < story.fps * to; frame += 1) {
+    const picture = await stage.shoot(frame / story.fps, frame >= story.fps * from);
+    if (picture && !encoder.stdin.write(picture)) await once(encoder.stdin, "drain");
+  }
   encoder.stdin.end();
   const [code] = await closed;
   if (code !== 0) throw new Error(`ffmpeg ended with ${code}`);
@@ -123,33 +127,43 @@ async function toWebp(browser, png) {
   return Buffer.from(written.split(",")[1], "base64");
 }
 
+/** H.264 keeps half the pictures: at the limit of size, sharp letters are worth more than a finer motion. FLAT gives its bits to
+    the thin lines of a pale page, which it would lose first. */
+const MP4_FPS = 30;
+const FLAT = "aq-mode=3:aq-strength=1.3:deblock=-1,-1:bframes=8:ref=5";
+/** The encoders, each with its qualities, the best first: a film takes the first one that keeps it under the limit. */
+const ENCODERS = [
+  { kind: "webm", qualities: [34, 37, 40, 42, 44], args: (crf) => ["-c:v", "libsvtav1", "-crf", crf, "-preset", "3", "-g", "600", "-svtav1-params", "tune=0"] },
+  { kind: "mp4", qualities: [21, 23, 25, 26, 27], args: (crf) => ["-r", String(MP4_FPS), "-c:v", "libx264", "-crf", crf, "-preset", "veryslow", "-g", "150", "-profile:v", "high", "-x264-params", FLAT, "-movflags", "+faststart"] },
+];
+
 /** The published files of one version: AV1 first, H.264 for the others, and the poster. No sound track. */
-async function publish(browser, master, name) {
-  const out = join(root, "public", "film");
+async function publish(browser, master, name, out) {
   mkdirSync(out, { recursive: true });
-  const files = { av1: join(out, `${name}.webm`), h264: join(out, `${name}.mp4`), poster: join(out, `${name}.webp`) };
-  await ffmpeg(["-y", "-v", "error", "-i", master, "-an", "-c:v", "libsvtav1", "-crf", "30", "-preset", "4", "-g", "150", "-svtav1-params", "tune=0", ...COLOUR, files.av1]);
-  await ffmpeg(["-y", "-v", "error", "-i", master, "-an", "-c:v", "libx264", "-crf", "21", "-preset", "veryslow", "-tune", "animation", "-profile:v", "high", ...COLOUR, "-movflags", "+faststart", files.h264]);
+  for (const { kind, qualities, args } of ENCODERS) {
+    const file = join(out, `${name}.${kind}`);
+    for (const quality of qualities) {
+      await ffmpeg(["-y", "-v", "error", "-i", master, "-an", ...args(String(quality)), ...COLOUR, file]);
+      console.log(`${file}: ${Math.round(statSync(file).size / 1024)} KB at quality ${quality}`);
+      if (statSync(file).size <= MAX_BYTES) break;
+    }
+    if (statSync(file).size > MAX_BYTES) throw new Error(`${file} is over 3 MB`);
+  }
   const still = `${master}.png`;
   await ffmpeg(["-y", "-v", "error", "-ss", String(story.poster), "-i", master, "-frames:v", "1", still]);
-  writeFileSync(files.poster, await toWebp(browser, readFileSync(still)));
-  for (const file of Object.values(files)) {
-    const { size } = statSync(file);
-    console.log(`${file}: ${Math.round(size / 1024)} KB`);
-    if (size > MAX_BYTES) throw new Error(`${file} is over 3 MB`);
-  }
+  writeFileSync(join(out, `${name}.webp`), await toWebp(browser, readFileSync(still)));
 }
 
 async function stills(stage, folder, name) {
   mkdirSync(folder, { recursive: true });
   for (let frame = 0; frame < story.fps * story.seconds; frame += 1) {
-    const picture = await stage.shoot(frame);
-    if (frame % (story.fps / 2) === 0) writeFileSync(join(folder, `${name}-${String(frame / story.fps).padStart(4, "0")}.png`), picture);
+    const picture = await stage.shoot(frame / story.fps);
+    if (frame % (story.fps / 4) < 1) writeFileSync(join(folder, `${name}-${(frame / story.fps).toFixed(2).padStart(5, "0")}.png`), picture);
   }
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { from: { type: "string" }, only: { type: "string" }, stills: { type: "string" } } });
+  const { values } = parseArgs({ options: { from: { type: "string" }, only: { type: "string" }, stills: { type: "string" }, master: { type: "string" }, span: { type: "string" } } });
   if (!values.from) throw new Error("say which krizaka-agents checkout holds the console: --from <path>");
   if (!FFMPEG) throw new Error("ffmpeg is not installed (brew install ffmpeg, apt install ffmpeg)");
   const browser = await chromium.launch();
@@ -161,9 +175,10 @@ async function main() {
       const stage = await openStage(browser, resolve(values.from), framing, theme);
       if (values.stills) await stills(stage, values.stills, name);
       else {
-        const master = join(work, `${name}.mkv`);
-        await film(stage, FRAMINGS[framing], master);
-        await publish(browser, master, name);
+        const master = join(values.master ?? work, `${name}.mkv`);
+        const span = (values.span ?? `0-${story.seconds}`).split("-").map(Number);
+        await film(stage, FRAMINGS[framing], master, span);
+        if (!values.span) await publish(browser, master, name, values.master ?? join(root, "public", "film"));
       }
       await stage.close();
     }
