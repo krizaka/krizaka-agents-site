@@ -120,13 +120,14 @@ function drawLedge(t) {
   const shown = between(t, [0.7, 1.4]) * (1 - between(t, [16.9, 17.5]));
   byId("ledge").style.opacity = String(shown);
   const reached = steps.filter((at) => at <= t).length - 1;
-  const next = steps[reached + 1];
-  const walked = next === undefined ? 0 : between(t, [next - 0.7, next]);
+  const arrived = reached === steps.length - 1;
+  const next = steps[arrived ? reached : reached + 1];
+  const walked = between(t, [next - 0.7, next]);
   const line = (id, to) => {
     for (const [key, value] of Object.entries({ x1: ledge.from, y1: ledge.y, x2: to, y2: ledge.y })) byId(id).setAttribute(key, value);
   };
   line("track", ledge.to);
-  line("ink", next === undefined ? ledge.to : mix(stationX(reached), stationX(reached + 1), walked));
+  line("ink", arrived ? ledge.to : mix(stationX(reached), stationX(reached + 1), walked));
   for (const [index, circle] of [...byId("stations").children].entries()) {
     circle.classList.toggle("reached", index <= reached);
     circle.classList.toggle("refused", index === REFUSED && index <= reached);

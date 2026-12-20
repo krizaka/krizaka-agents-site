@@ -4,7 +4,7 @@
    Usage: npm run film -- --from <krizaka-agents checkout> [--only wide-dark] [--stills <dir>]
    `--stills` writes a few pictures of the story and no film. Needs ffmpeg (libx264, libsvtav1) and Playwright's Chromium. */
 import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { once } from "node:events";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -29,12 +29,15 @@ const DAY = Date.parse("2027-01-12T15:30:00Z");
 const SETTLE_MS = 120;
 const MAX_BYTES = 3 * 1024 * 1024;
 
+/** The places ffmpeg is installed in: it is run by its whole path, never searched for. */
+const FFMPEG = ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"].find((path) => existsSync(path));
+
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-async function run(command, args) {
-  const child = spawn(command, args, { stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, SVT_LOG: "1" } });
+async function ffmpeg(args) {
+  const child = spawn(FFMPEG, args, { stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, SVT_LOG: "1" } });
   const [code] = await once(child, "close");
-  if (code !== 0) throw new Error(`${command} ended with ${code}`);
+  if (code !== 0) throw new Error(`ffmpeg ended with ${code}`);
 }
 
 /** One version's stage, warmed up to the second 0 of the story; `shoot(frame)` draws a picture and returns it. */
@@ -92,7 +95,7 @@ async function openStage(browser, checkout, framing, theme) {
 async function film(stage, size, target) {
   const scale = `scale=${size.width}:${size.height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p`;
   const encoder = spawn(
-    "ffmpeg",
+    FFMPEG,
     ["-y", "-v", "error", "-f", "image2pipe", "-c:v", "png", "-r", String(story.fps), "-i", "-", "-vf", scale, "-c:v", "libx264", "-preset", "veryfast", "-qp", "0", target],
     { stdio: ["pipe", "ignore", "inherit"] },
   );
@@ -125,10 +128,10 @@ async function publish(browser, master, name) {
   const out = join(root, "public", "film");
   mkdirSync(out, { recursive: true });
   const files = { av1: join(out, `${name}.webm`), h264: join(out, `${name}.mp4`), poster: join(out, `${name}.webp`) };
-  await run("ffmpeg", ["-y", "-v", "error", "-i", master, "-an", "-c:v", "libsvtav1", "-crf", "30", "-preset", "4", "-g", "150", "-svtav1-params", "tune=0", ...COLOUR, files.av1]);
-  await run("ffmpeg", ["-y", "-v", "error", "-i", master, "-an", "-c:v", "libx264", "-crf", "21", "-preset", "veryslow", "-tune", "animation", "-profile:v", "high", ...COLOUR, "-movflags", "+faststart", files.h264]);
+  await ffmpeg(["-y", "-v", "error", "-i", master, "-an", "-c:v", "libsvtav1", "-crf", "30", "-preset", "4", "-g", "150", "-svtav1-params", "tune=0", ...COLOUR, files.av1]);
+  await ffmpeg(["-y", "-v", "error", "-i", master, "-an", "-c:v", "libx264", "-crf", "21", "-preset", "veryslow", "-tune", "animation", "-profile:v", "high", ...COLOUR, "-movflags", "+faststart", files.h264]);
   const still = `${master}.png`;
-  await run("ffmpeg", ["-y", "-v", "error", "-ss", String(story.poster), "-i", master, "-frames:v", "1", still]);
+  await ffmpeg(["-y", "-v", "error", "-ss", String(story.poster), "-i", master, "-frames:v", "1", still]);
   writeFileSync(files.poster, await toWebp(browser, readFileSync(still)));
   for (const file of Object.values(files)) {
     const { size } = statSync(file);
@@ -148,6 +151,7 @@ async function stills(stage, folder, name) {
 async function main() {
   const { values } = parseArgs({ options: { from: { type: "string" }, only: { type: "string" }, stills: { type: "string" } } });
   if (!values.from) throw new Error("say which krizaka-agents checkout holds the console: --from <path>");
+  if (!FFMPEG) throw new Error("ffmpeg is not installed (brew install ffmpeg, apt install ffmpeg)");
   const browser = await chromium.launch();
   const work = join(tmpdir(), `krizaka-film-${process.pid}`);
   mkdirSync(work, { recursive: true });

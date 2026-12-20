@@ -66,7 +66,7 @@ export async function startServer(checkout, film, version) {
     return prefix ? fileIn(folders[prefix], path.slice(prefix.length)) : NOT_FOUND;
   };
   const server = createServer((request, response) => {
-    const { status, kind, body } = answer(new URL(request.url, "http://stage").pathname);
+    const { status, kind, body } = answer(request.url.split("?")[0]);
     response.writeHead(status, { "Content-Type": kind, "Cache-Control": "no-store" });
     response.end(body);
   });
