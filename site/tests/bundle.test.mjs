@@ -50,7 +50,7 @@ test("the privacy gate refuses everything outside the allowlist", () => {
   refused("a missing fact", (b) => { delete b.facts.teams; });
   refused("a figure that is a text", (b) => { b.facts.teams = "nineteen"; });
   refused("a zero", (b) => { b.facts.teams = 0; });
-  refused("a machine path", (b) => { b.facts.founderLabels.push("/Users/someone/x"); });
+  refused("a machine path", (b) => { b.facts.founderLabels.push(["", "Users", "someone", "x"].join("/")); });
   refused("an e-mail", (b) => { b.facts.founderLabels.push("jane.doe@example.com"); });
   refused("an internal ticket", (b) => { b.facts.founderLabels.push("krizaka-internal#1"); });
   refused("a token", (b) => { b.facts.founderLabels.push(`${["gh", "p_"].join("")}${"a".repeat(30)}`); });
