@@ -24,9 +24,9 @@
     "code": "The code of Krizaka Agents is private; this site shows the method."
   },
   "contact": {
-    "label": "Write to us",
-    "promise": "Nothing is for sale today; we answer.",
-    "invite": "Using coding agents in your own company, or curious about the method? Tell us in a few lines what you are working on."
+    "label": "Contact us",
+    "promise": "Tell us about your project: we answer.",
+    "invite": "Using coding agents in your own company, or curious about the method?"
   },
   "share": {
     "title": "Krizaka Agents: how we ship with coding agents",
@@ -67,5 +67,18 @@
   },
   "described": {
     "as": "These pages describe Krizaka Agents as of {day}; its last release is {release}."
+  },
+  "film": {
+    "label": "The console of Krizaka Agents: one ticket, from its launch to its merge",
+    "about": "The real console, filmed with invented projects.",
+    "play": "Play the film",
+    "pause": "Pause the film",
+    "steps": {
+      "launch": "A ticket is launched.",
+      "team": "A team takes it.",
+      "refuse": "A check refuses it once.",
+      "review": "The review passes.",
+      "merge": "The pull request merges."
+    }
   }
 }

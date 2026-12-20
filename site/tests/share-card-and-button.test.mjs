@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { built, root } from "./published-texts.mjs";
 
-// The share card (Open Graph) of every page, and the « Write to us » button on the first screen of the home.
+// The share card (Open Graph) of every page, and the « Contact us » button on the first screen of the home.
 const SLUGS = ["", "flow", "rules", "alerts", "cockpit", "proofs"];
 const SITE = "https://agents.krizaka.com";
 const pageFile = (locale, slug) => join(root, "out", locale === "fr" ? "fr" : "", slug, "index.html");
@@ -37,8 +37,8 @@ test("the card of each language is its own image", { skip: !built() }, () => {
   assert.notDeepEqual(en, fr);
 });
 
-test("the home has the « Write to us » button above the § 1 heading, and every page ends with the invitation", { skip: !built() }, () => {
-  for (const [locale, label] of [["en", "Write to us"], ["fr", "Nous écrire"]]) {
+test("the home has the « Contact us » button above the § 1 heading, and every page ends with the invitation", { skip: !built() }, () => {
+  for (const [locale, label] of [["en", "Contact us"], ["fr", "Nous contacter"]]) {
     const home = readFileSync(pageFile(locale, ""), "utf8");
     const button = home.indexOf('data-write-to-us="top"');
     const heading = home.indexOf("§ 1");

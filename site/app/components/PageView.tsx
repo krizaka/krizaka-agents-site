@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
 import Link from "next/link";
@@ -8,11 +9,14 @@ import { stations } from "@/lib/flow";
 import { NAV_LABELS } from "@/lib/pages";
 import { described } from "@/lib/facts";
 import { piecesOf } from "@/lib/views";
+import Film from "./Film";
 import WriteToUs from "./WriteToUs";
 import ViewFigure from "./ViewFigure";
 import MarginNav from "./MarginNav";
 
-const WRITE_MARK = "<!--write-->";
+/** What the home places between its paragraphs, by a mark of its source: its button, the film, the state it describes. */
+const MARK = /<!--(write|film|described)-->/;
+const DESCRIBED_MARK = "<!--described-->";
 
 export const staticSlugs = () => PAGES.filter((p) => p.slug !== "").map((p) => ({ slug: p.slug }));
 
@@ -62,17 +66,22 @@ function Flow({ locale, caption }: Readonly<{ locale: Locale; caption: string }>
   );
 }
 
-/** A stretch of the page; the home marks with `<!--write-->` where its button goes, above the § 1 heading. */
+/** A stretch of the page: its paragraphs, and what its marks place between them. */
 function Prose({ locale, html }: Readonly<{ locale: Locale; html: string }>) {
-  const [head, ...rest] = html.split(WRITE_MARK);
-  if (rest.length === 0) return <div className="kz-prose" dangerouslySetInnerHTML={{ __html: html }} />;
-  return (
-    <>
-      <div className="kz-prose" dangerouslySetInnerHTML={{ __html: head }} />
-      <WriteToUs locale={locale} />
-      <div className="kz-prose" dangerouslySetInnerHTML={{ __html: rest.join(WRITE_MARK) }} />
-    </>
-  );
+  const placed: Record<string, ReactNode> = {
+    write: <WriteToUs key="write" locale={locale} />,
+    film: <Film key="film" words={getMessages(locale).film} />,
+    described: <Described key="described" locale={locale} />,
+  };
+  let after = "start"; // keyed by the mark it follows
+  return html.split(MARK).map((piece, index) => {
+    if (index % 2 === 1) {
+      after = piece;
+      return placed[piece];
+    }
+    if (piece.trim() === "") return null;
+    return <div key={`after-${after}`} className="kz-prose" dangerouslySetInnerHTML={{ __html: piece }} />;
+  });
 }
 
 /** A stretch of the page with the architecture views its source places (`<!--view:<id>-->`), each between its paragraphs. */
@@ -130,7 +139,7 @@ export default function PageView({ locale, slug }: Readonly<{ locale: Locale; sl
     />
     <article className="kz-article">
       <h1>{page.title}</h1>
-      <Described locale={locale} />
+      {!page.html.includes(DESCRIBED_MARK) && <Described locale={locale} />}
       <Stretch locale={locale} html={before} />
       {page.figure && <Flow locale={locale} caption={page.figure} />}
       {page.figure && <Stretch locale={locale} html={after} />}

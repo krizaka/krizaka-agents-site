@@ -19,6 +19,9 @@ const RETIRED = [
   /(38 things are waiting|38 choses vous attendent)/i,
   /\b(the|a) trains?\b|\b(le|un|les) trains?\b/i,
   /9[0-9] (merged )?pull requests (merged|fusionnées)|190[ ,\u202f]000/i,
+  // « Not for sale » is cancelled (krizaka-internal#7384): the site says « contact us », and still offers nothing.
+  /not for sale|nothing (is )?(for sale|to buy)|neither on sale|self-service/i,
+  /(pas|rien( n'est)?) à vendre|rien à acheter|ni en\s+vente|libre-service/i,
   new RegExp(name("kz", "-run")),
   new RegExp(name("anti", "gravity"), "i"),
   new RegExp(`\\b${name("a", "gy")}\\b`),
@@ -28,7 +31,7 @@ const flat = (text) => text.replaceAll(/\s+/g, " ").replaceAll("&#x27;", "'").re
 const offenders = (entries) => entries.flatMap(([file, text]) => RETIRED.filter((re) => re.test(flat(text))).map((re) => `${file}: ${re}`));
 
 test("the list catches the sentences it retires", () => {
-  for (const sentence of ["a repository already at five open pull requests", "It never writes to GitHub.", "Il n'écrit jamais sur\nGitHub.", "puis la met dans le train du dépôt", "Un coordinateur sans modèle"])
+  for (const sentence of ["a repository already at five open pull requests", "It never writes to GitHub.", "Il n'écrit jamais sur\nGitHub.", "puis la met dans le train du dépôt", "Un coordinateur sans modèle", "Nothing is for sale today; we answer.", "It is not for sale for now.", "there is nothing to buy or to request here", "neither on sale nor self-service", "Rien n'est à vendre aujourd'hui", "Pas à vendre.", "Il n'est pas à vendre pour l'instant", "ni en\nvente ni en libre-service", "rien à acheter ni à demander ici"])
     assert.notDeepEqual(offenders([["sample", sentence]]), [], sentence);
   assert.deepEqual(offenders([["sample", "A pull request is a wagon on the track that leads to main."]]), []);
 });

@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "seconds": 18,
+  "poster": 11.5,
+  "steps": [
+    { "id": "launch", "at": 0 },
+    { "id": "team", "at": 4.1 },
+    { "id": "refuse", "at": 8.1 },
+    { "id": "review", "at": 10.1 },
+    { "id": "merge", "at": 14.1 }
+  ]
+}

@@ -5,9 +5,6 @@
 
 import { footerFor } from "@krizaka/org";
 
-/** The sentence that says there is nothing to buy: the one place the word « buy » (« acheter ») may stand. */
-const DENIAL = /(nothing to buy or to request here|rien à acheter ni à demander ici)/gi;
-
 /** Each pattern is simple on purpose (one idea, linear time): a rule fires when any of its patterns matches. */
 const SECRET_PATTERNS = [
   /gh[pousr]_\w{20,}/,
@@ -89,7 +86,7 @@ export const RULES = [
   {
     id: "offer",
     test: (text) => {
-      const plain = flat(text).replace(DENIAL, "");
+      const plain = flat(text);
       return OFFER_WORDS.test(plain) || anyOf(OFFER_AMOUNTS, plain);
     },
   },
