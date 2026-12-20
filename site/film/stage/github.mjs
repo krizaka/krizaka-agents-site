@@ -38,7 +38,7 @@ function cardOf(data) {
   const chips = element("div", "chips");
   for (const text of [data.lane, PRODUCTS[data.lane], data.priority, data.size].filter(Boolean)) chips.append(chip(text, HUES[text] ?? HUES[data.lane]));
   if (data.milestone) chips.append(chip(data.milestone, "grey", "sign"));
-  chips.append(chip(`krizaka/${TRACKER}`, "grey", "lock"));
+  chips.append(chip(TRACKER, "grey", "lock"));
   box.append(about, element("p", "title", data.title), chips);
   return box;
 }

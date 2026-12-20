@@ -201,3 +201,9 @@ test("the home opens with its title, one sentence, the button, then the film, be
     assert.deepEqual(order, [...order].sort((a, b) => a - b), file);
   }
 });
+
+test("the film never shows the name of the private tracker", () => {
+  const world = BEATS.flatMap((beat) => [worldAt(beat.at, 1_800_000_000, "1.2.0"), flowsAt(beat.at, 1_800_000_000)]);
+  const shown = JSON.stringify([...world, STORY, COLUMNS, PULL, TRACKER]);
+  assert.equal(shown.includes("krizaka-internal"), false);
+});

@@ -1,7 +1,8 @@
 /* The GitHub cards of the film, in the words and the shape of our own board: the columns, the way a ticket is named, its chips.
    Every title, number, count and milestone is invented. The film draws them itself: no GitHub logo, no avatar, no screenshot. */
 
-export const TRACKER = "krizaka-internal";
+/** Where the tickets live, under a neutral name: the film never shows the name of the private tracker. */
+export const TRACKER = "krizaka/board";
 
 /** The ticket of the story, as its card says it. */
 export const STORY = {

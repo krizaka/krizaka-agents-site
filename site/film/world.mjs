@@ -4,12 +4,13 @@
    and calls the tower, the tower writes to the team, and the row closes by itself once its cause is gone.
    The shape is the console's own contract (schemas/console-world.schema.json of krizaka-agents). */
 
+import { TRACKER } from "./stage/board.mjs";
+
 /** The contract of the console this fixture is written for: the console refuses another number, and the recording stops. */
 const CONTRACT = 6;
 /** The ticket of the story, its team and its pull request; then the one the watchdog finds broken. */
 export const TICKET = { number: 9412, team: "folioviv-1", pr: 2041 };
 const BROKEN = { pr: 1960, team: "sovkora-2" };
-const TRACKER = "krizaka-internal";
 const MINUTE = 60;
 /** When the alert opens, and when the tower writes to the team that holds it. */
 const ALERT_AT = 13.2;
