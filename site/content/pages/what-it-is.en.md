@@ -1,19 +1,23 @@
 ---
 title: "Krizaka Agents: how we ship with coding agents"
-description: "We build our products with AI agents. Here is how: one session per ticket, checks that refuse, a person who decides. Not for sale."
+description: "We build our products with AI agents. Here is how: one session per ticket, checks that refuse, a person who decides."
 ---
+
+> It is what we build our products with.
+
+<!--write-->
+
+<!--film-->
+
+<!--described-->
 
 **In short** — AI agents write the changes to our products. Checks can refuse them, another agent reviews them, and a person keeps every decision that cannot be undone.
 
 **For engineers** — What surrounds Claude Code to ship work: one session per ticket, hooks and checks that refuse, a pull request, a review, a merge that GitHub checks.
 
-> **We build our products with it. It is not for sale for now.**
-
 *Status: in development · used internally.*
 
 Today: {{agentTypes}} kinds of agents in {{agentFamilies}} families, {{teams}} teams, {{hooks}} hooks around a session's work and {{denyRules}} rules of what a session may never do. These figures are read from the code of Krizaka Agents, never typed here.
-
-<!--write-->
 
 ### § 1 — What it is
 
@@ -41,8 +45,8 @@ runs the routine: what to start, what to review, what is ready to land. A sessio
 
 ### § 4 — Where we are
 
-This is our own technology, the one we build our products with. It changes every week. It is neither on sale nor self-service,
-and its code stays private. This site shows the method; there is nothing to buy or to request here.
+This is our own technology, the one we build our products with. It changes every week and its code stays private. This site
+shows the method; if it interests you, contact us.
 
 ### What is not proven yet
 - What it saves in time or money: we publish no measure of it.

@@ -56,7 +56,7 @@ test("the rules catch what they must", () => {
       `card ${cardSample}`,
       `card ${cardSample.replaceAll(" ", "")}`,
     ],
-    offer: ["Buy it now", "installation request", "See our pricing", "only $49", "49 €", "Prix et tarifs", "to install it"],
+    offer: ["Buy it now", "installation request", "See our pricing", "only $49", "49 €", "Prix et tarifs", "to install it", "there is nothing to buy here", "rien à acheter ici"],
   };
   for (const [id, samples] of Object.entries(bad))
     for (const s of samples) assert.ok(problems(s).includes(id), `${id}: ${s}`);
@@ -64,8 +64,8 @@ test("the rules catch what they must", () => {
 
 test("the rules leave the honest sentences alone", () => {
   for (const ok of [
-    "This site shows the method; there is nothing to buy or to request here.",
-    "Ce site montre la méthode ; il n'y a rien à acheter ni à demander ici.",
+    "This site shows the method; if it interests you, contact us.",
+    "Ce site montre la méthode ; si elle vous intéresse, contactez-nous.",
     "[The architecture of krizaka-agents](https://blog.krizaka.com/story/the-architecture-of-krizaka-agents/)",
     "https://github.com/krizaka/krizaka-agents-site",
     "332 launches, 0 drift",

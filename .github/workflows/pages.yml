@@ -64,9 +64,11 @@ jobs:
         npm run lint
         npm test
       # The build, then the tests again, now on every built file (those that read the built site are skipped before a build), every
-      # org link answering 200 without a token, and no horizontal overflow (360 to 1440 px, both languages, both themes).
+      # org link answering 200 without a token, and no horizontal overflow (360 to 1440 px, both languages, both themes). The
+      # browser is Playwright's, at the version of the committed lock file that `npm ci` installs.
       build-command: |
         npm run build
+        node_modules/.bin/playwright install --with-deps chromium
         node --test tests/*.test.mjs
         node scripts/check-links.mjs
         mkdir -p "$RUNNER_TEMP/srv"
@@ -75,8 +77,6 @@ jobs:
         server=$!
         trap 'kill "$server" 2>/dev/null || true' EXIT
         sleep 2
-        npm install --ignore-scripts --no-save --no-audit --no-fund playwright@1.64.1
-        node_modules/.bin/playwright install --with-deps chromium
         node scripts/check-overflow.mjs --base "http://localhost:3100${SITE_BASE_PATH:-}"
       expect-files: |
         index.html

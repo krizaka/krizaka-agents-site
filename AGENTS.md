@@ -34,6 +34,7 @@
 - What the site takes from krizaka-agents (private) is the bundle: `site/data/bundle/` and its lock `site/data/bundle.lock.json`, written only by `node scripts/bundle.mjs sync --from <krizaka-agents checkout>`. The factory runs it and opens the pull request; no workflow here holds a secret for it.
 - A figure about Krizaka Agents is never typed: a page writes `{{name}}`, a key of `facts.json`; an unknown one stops the build.
 - The four architecture views are `site/views/views.c4` (English) and `fr.json`, over the bundle's model; `scripts/views.mjs` lays them out at build into `site/.generated/`. A page places one with `<!--view:<id>-->` (ids in `site/lib/views.ts`).
+- The film of the home (`site/public/film/`) is written only by `npm run film -- --from <krizaka-agents checkout>` (`site/film/`): the real console with the invented data of `site/film/world.mjs`, never a live, drawn or generated picture of it; around it, GitHub cards redrawn in code (`site/film/stage/github.mjs`) with the invented cards of `board.mjs`, never a real ticket, logo or avatar. Its captions are messages, timed by `site/film/story.json`.
 - Hierarchy: this root file holds the rules of the whole repository; a sub-folder with its own rules adds a local `AGENTS.md` that says only what differs there. The nearest file wins.
 
 ## Guard-rails & known pitfalls (read before coding)

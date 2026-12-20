@@ -13,7 +13,7 @@ import "../globals.css";
 
 /* The root of one language (the two root layouts, app/(en) and app/fr, are this): the document, the Krizaka faces, the theme
    (dark by default, persisted as `kz-theme`, no flash), the bar with the way back to krizaka.com's products and the blog
-   chapters, « Write to us » and the family footer. No form here, no offer: the one door is krizaka.com's contact form. */
+   chapters, « Contact us » and the family footer. No form here, no offer: the one door is krizaka.com's contact form. */
 export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale; children: ReactNode }>) {
   const t = getMessages(locale);
   const other: Locale = locale === "en" ? "fr" : "en";

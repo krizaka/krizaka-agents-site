@@ -1,19 +1,23 @@
 ---
 title: "Krizaka Agents : comment nous livrons avec des agents"
-description: "Nous construisons nos produits avec des agents IA. Voici comment : une session par ticket, des contrôles qui refusent, une personne qui décide. Pas à vendre."
+description: "Nous construisons nos produits avec des agents IA. Voici comment : une session par ticket, des contrôles qui refusent, une personne qui décide."
 ---
+
+> C'est avec lui que nous construisons nos produits.
+
+<!--write-->
+
+<!--film-->
+
+<!--described-->
 
 **En bref** — Des agents IA écrivent les changements de nos produits. Des contrôles peuvent les refuser, un autre agent les relit, et une personne garde chaque décision qui ne peut pas se défaire.
 
 **Pour les ingénieurs** — Ce qui entoure Claude Code pour livrer : une session par ticket, des hooks et des contrôles qui refusent, une pull request, une relecture, une fusion que GitHub contrôle.
 
-> **Nous construisons nos produits avec. Il n'est pas à vendre pour l'instant.**
-
 *Statut : en développement · utilisé en interne.*
 
 Aujourd'hui : {{agentTypes}} sortes d'agents en {{agentFamilies}} familles, {{teams}} équipes, {{hooks}} hooks autour du travail d'une session et {{denyRules}} règles de ce qu'une session ne peut jamais faire. Ces chiffres sont lus dans le code de Krizaka Agents, jamais écrits ici à la main.
-
-<!--write-->
 
 ### § 1 — Ce que c'est
 
@@ -43,8 +47,8 @@ jamais son propre changement.
 
 ### § 4 — Où nous en sommes
 
-C'est notre propre technologie, celle avec laquelle nous construisons nos produits. Elle évolue chaque semaine. Elle n'est ni en
-vente ni en libre-service, et son code reste privé. Ce site montre la méthode ; il n'y a rien à acheter ni à demander ici.
+C'est notre propre technologie, celle avec laquelle nous construisons nos produits. Elle évolue chaque semaine et son code
+reste privé. Ce site montre la méthode ; si elle vous intéresse, contactez-nous.
 
 ### Ce qui n'est pas encore prouvé
 - Ce qu'elle fait gagner en temps ou en argent : nous n'en publions aucune mesure.
