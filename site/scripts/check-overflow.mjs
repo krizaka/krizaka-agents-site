@@ -7,9 +7,7 @@ import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const WIDTHS = [360, 390, 768, 1024, 1440];
-/** The pages captured with --shots: the ones that draw an architecture view, the proofs and the migration, in both languages. */
-const SHOTS = new Set(["", "flow", "alerts", "proofs", "v1", "migration"].flatMap((s) => [`/${s ? s + "/" : ""}`, `/fr/${s ? s + "/" : ""}`]));
-const PATHS = ["", "flow", "rules", "alerts", "cockpit", "proofs", "v1", "migration"].flatMap((s) => [`/${s ? s + "/" : ""}`, `/fr/${s ? s + "/" : ""}`]);
+const PATHS = ["", "flow", "rules", "alerts", "cockpit", "proofs"].flatMap((s) => [`/${s ? s + "/" : ""}`, `/fr/${s ? s + "/" : ""}`]);
 
 function measure() {
   const width = document.documentElement.clientWidth;
@@ -84,7 +82,7 @@ for (const theme of ["dark", "light"]) {
       }
       for (const issue of await page.evaluate(measure)) problems.push(`${path} @${width} ${theme}: ${issue}`);
       for (const issue of await page.evaluate(figureBounds, width >= 1440)) problems.push(`${path} @${width} ${theme}: ${issue}`);
-      if (shots && SHOTS.has(path) && (width === 390 || width === 1440))
+      if (shots && (width === 390 || width === 1440))
         await page.screenshot({ path: `${shots}/${path.replaceAll("/", "") || "home"}-${width}-${theme}.png`, fullPage: true });
     }
     await context.close();

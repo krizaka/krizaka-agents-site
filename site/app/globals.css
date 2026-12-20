@@ -14,6 +14,9 @@
   --kz-gutter: clamp(16px, 4vw, 32px);
   /* The widest the bar, the page and the footer go: room enough for an architecture view at its kit minimum scale beside the margin. */
   --kz-wide: 80rem;
+  /* The kit's footer stands on the same edges as the bar and the page. */
+  --kz-page-gutter: var(--kz-gutter);
+  --kz-page-max-docs: calc(var(--kz-wide) - 2 * var(--kz-gutter));
 }
 
 @layer base {
@@ -307,7 +310,7 @@ main {
 /* On a desktop the drawings take the room right of the margin: the article is as wide as the page allows, its text stays at the
    reading measure, a view takes the whole width (the kit scales it to its column down to its own minimum). */
 @media (min-width: 1024px) {
-  .kz-article > :not(.kz-view):not(.kz-run):not(.kz-run-cases):not(.kz-hero-proof) {
+  .kz-article > :not(.kz-view) {
     max-width: calc(var(--kz-reading) - 2 * var(--kz-gutter) - 0.5rem - 2px);
   }
   .kz-view {
@@ -315,19 +318,22 @@ main {
   }
 }
 
-/* ─── The footer ─── */
-.kz-footer {
+/* ─── Above the family footer: the status of the project and of its code. The footer itself is the kit's, untouched. ─── */
+.kz-status {
   max-width: var(--kz-wide);
   width: 100%;
   margin: 0 auto;
-  padding: 1.5rem var(--kz-gutter) 2.5rem;
-  border-top: 1px solid var(--kz-border-default);
+  padding: 1.5rem var(--kz-gutter);
   color: var(--kz-text-secondary);
   font-size: 0.875rem;
   line-height: 1.6;
 }
-.kz-footer a {
-  color: var(--kz-accent-text);
+/* The state the page describes, under its title. */
+.kz-described {
+  font-family: var(--kz-font-mono);
+  font-size: 0.875rem;
+  color: var(--kz-text-secondary);
+  margin-bottom: var(--line);
 }
 
 /* ─── 404 ─── */
@@ -511,177 +517,4 @@ main {
     margin: 0;
     max-width: none;
   }
-}
-
-/* ─── A real run from its proof (RunProof.tsx): the stamp above the console, the legend under it (icons of @krizaka/icons with the
-   log's own counts), the cases' table and the « in progress » line. Tokens only; both themes. ─── */
-.kz-run {
-  margin-block: var(--line);
-  min-width: 0;
-}
-.kz-run-stamp {
-  margin: 0 0 0.5rem;
-}
-/* The log's lines are long: they wrap inside the screen instead of scrolling sideways (a phone reads them whole). */
-.kz-run .kz-replay-screen .whitespace-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.kz-run-legend {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
-  color: var(--kz-text-secondary);
-}
-.kz-run-legend ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.kz-run-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  line-height: 1.25;
-}
-.kz-run-count {
-  font-family: var(--kz-font-mono);
-  color: var(--kz-text-primary);
-}
-.kz-run-note {
-  margin: 0.5rem 0 0;
-}
-.kz-run-cases {
-  margin-block: var(--line);
-  overflow-x: auto;
-}
-.kz-run-cases table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-}
-.kz-run-cases caption {
-  margin-bottom: 0.5rem;
-  text-align: start;
-  color: var(--kz-text-secondary);
-  font-size: 0.875rem;
-}
-.kz-run-cases th,
-.kz-run-cases td {
-  padding: 0.5rem 0.625rem;
-  border-bottom: 1px solid var(--kz-border-subtle);
-  text-align: start;
-  vertical-align: top;
-}
-.kz-run-cases td {
-  font-family: var(--kz-font-mono);
-}
-.kz-run-stack {
-  display: block;
-  font-weight: 400;
-  font-size: 0.8125rem;
-  color: var(--kz-text-secondary);
-}
-.kz-run-pending {
-  margin-block: 1rem;
-  color: var(--kz-text-secondary);
-}
-@media (min-width: 1024px) {
-  .kz-run {
-    margin-right: calc(-1 * var(--kz-gutter));
-  }
-}
-
-/* The home's short proof (RunHero): a few figures in the margin's ink, then the log's three lines; no box around words. */
-.kz-hero-proof {
-  margin-block: var(--line);
-  min-width: 0;
-}
-.kz-hero-case {
-  font-style: italic;
-  color: var(--kz-text-secondary);
-}
-.kz-hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  margin: 0 0 0.75rem;
-}
-.kz-hero-facts div {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-.kz-hero-facts dt {
-  font-family: var(--kz-font-mono);
-  font-size: 1.75rem;
-  line-height: 1;
-  color: var(--kz-text-primary);
-}
-.kz-hero-facts dd {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--kz-text-secondary);
-}
-.kz-hero-proof .kz-replay-screen .whitespace-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.kz-hero-links {
-  margin: 0.75rem 0 0;
-}
-
-/* ─── Draft release & migration pages: badge bar, model provenance, the pending measures and alias tables ─── */
-.kz-draft-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
-}
-.kz-draft-bar a {
-  color: var(--kz-accent-text);
-  text-underline-offset: 3px;
-}
-.kz-view-source {
-  margin: 0.35rem 0 0;
-  font-family: var(--kz-font-mono);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--kz-text-secondary);
-}
-.kz-measures,
-.kz-aliases {
-  margin-block: var(--line);
-  min-width: 0;
-}
-.kz-measure-source {
-  margin-top: 0.5rem;
-  font-family: var(--kz-font-mono);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--kz-text-secondary);
-}
-.kz-measure-source code {
-  font-family: var(--kz-font-mono);
-  background: var(--kz-surface-2);
-  padding: 0 0.25rem;
-}
-.kz-measures code,
-.kz-aliases code {
-  font-family: var(--kz-font-mono);
-  font-size: 0.875em;
-}
-.kz-measure-block {
-  margin-top: var(--line);
-}
-.kz-measure-block h4 {
-  font-family: var(--kz-font-display);
-  font-weight: 400;
-  font-size: 1.15rem;
-  line-height: var(--line);
-  margin-bottom: 0.5rem;
 }

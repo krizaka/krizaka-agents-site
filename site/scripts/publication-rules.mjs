@@ -3,6 +3,8 @@
    offer is a build failure, not a review remark. The founder's name itself is checked by founder-name-guard.mjs, against a
    keyed secret: nothing derived from it is written here. */
 
+import { footerFor } from "@krizaka/org";
+
 /** The sentence that says there is nothing to buy: the one place the word « buy » (« acheter ») may stand. */
 const DENIAL = /(nothing to buy or to request here|rien à acheter ni à demander ici)/gi;
 
@@ -36,6 +38,9 @@ const INTERNAL_PATTERNS = [
 const PRIVATE_REPOSITORY_PATTERNS = [/github\.com\/krizaka\/krizaka-agents(?![\w-])/i, /\bkrizaka-(?:internal|restricted)\b/i];
 /** The only addresses a page may show. */
 const PUBLIC_EMAILS = new Set(["contact@krizaka.com", "support@krizaka.com"]);
+/** The company's own accounts, as its data names them: the number in one's address is public, and is no card number. */
+const PUBLIC_ACCOUNTS = footerFor("agents").social.map((s) => s.url);
+const withoutAccounts = (text) => PUBLIC_ACCOUNTS.reduce((t, url) => t.replaceAll(url, ""), text);
 /** An e-mail address: a word with « @ » followed by a domain (split on separators first, so the pattern stays linear). */
 const EMAIL = /^[\w.+-]+@[\w-]+\.[\w.-]+$/;
 /** A phone number, a Canadian postal code, a SIN / NAS, a card number. */
@@ -80,7 +85,7 @@ export const RULES = [
   { id: "founder-attribution", test: (text) => FOUNDER_ATTRIBUTION.test(flat(text)) },
   { id: "internal-path", test: (text) => anyOf(INTERNAL_PATTERNS, text) },
   { id: "private-repository", test: (text) => anyOf(PRIVATE_REPOSITORY_PATTERNS, text) },
-  { id: "personal-data", test: (text) => privateEmail(text) || anyOf(PERSONAL_PATTERNS, text) },
+  { id: "personal-data", test: (text) => privateEmail(text) || anyOf(PERSONAL_PATTERNS, withoutAccounts(text)) },
   {
     id: "offer",
     test: (text) => {
@@ -97,7 +102,7 @@ export const problems = (text) => RULES.filter((r) => r.test(text)).map((r) => r
 export const aiLook = (text) => [...new Set((text.match(AI_LOOK_WORDS) ?? []).map((w) => w.toLowerCase()))];
 
 /** Rule 1 of the plan, the part a public repository can check alone: what a source file of the pages may be. */
-export const SOURCE_TYPES = /** @type {const} */ ([".mdx", ".md", ".json", ".ts", ".tsx", ".css", ".svg", ".png", ".webp", ".txt"]);
+export const SOURCE_TYPES = /** @type {const} */ ([".mdx", ".md", ".json", ".c4", ".ts", ".tsx", ".css", ".svg", ".png", ".webp", ".txt"]);
 export const allowedSourceFile = (path) => path.endsWith("/CNAME") || SOURCE_TYPES.some((ext) => path.endsWith(ext));
 
 /** A fenced code block of a page longer than 8 lines is a copy, unless it is marked `illustrative` (```ts illustrative). */

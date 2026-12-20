@@ -1,51 +1,44 @@
 ---
-title: "The flow: from a ticket to a merged pull request"
-description: "How a ticket becomes a merged pull request with Krizaka Agents: a checked session, refusals before the push, a train, a merge queue."
+title: "The flow: from ticket to merged pull request"
+description: "How a ticket becomes a merged pull request with Krizaka Agents: a plan made by code, one session, refusals, a review, GitHub's merge queue."
 ---
 
 ### § 1 — From ticket to alert, in seven stations
 
-Everything starts from a ticket on a board, with a lane (one session at a time per lane) and a « done when ». The
-ticket follows the need; the **task** is what runs, bounded before it starts: S, 60 turns at most; M, 120; an L task is
-refused with one instruction, split it.
+Everything starts from a ticket, with its « Done when » lines: what must be true once the work is done. A ticket that does not
+say which files it touches is not started. From there, each ticket has one workflow that follows it until it is merged.
 
-*Fig. 1 — The flow: ticket → session built and checked → refusals before the push → pull request → train and merge → acceptance check → alerts.*
+*Fig. 1 — The flow: ticket → plan → session → pull request → review → merge → alerts.*
 
-### § 2 — A session built and checked
+### § 2 — The control tower plans, in code
+
+The control tower is ordinary code, with no model. It makes a pass at least every {{towerPassMinutes}} minutes, and sooner when
+something happens: it reads its messages, picks the tickets that are ready, starts their workflows and asks for the reviews that
+are due. It wakes an agent only for what no rule can decide, and that agent never writes the fix itself.
 
 <!--view:agents_containers-->
 
-A session has no screen and nobody to answer its questions: it has a ticket, a brief and its caps. The launcher starts it
-the same way every time: isolated (it only sees the code index and the declared tools), pinned (the Claude Code version
-moves only by pull request), checked twice (the machine before the start, then what the session really loaded at its
-first message). One difference, and it stops with the reason.
+### § 3 — One session, one ticket
 
-### § 3 — The coordinator
+A session has no screen. It has a ticket, instructions generated from that ticket, a working copy of its own and caps on its
+turns, its budget and its minutes. It always starts the same way: a declared agent, its listed tools, a fixed version of Claude Code.
+When it ends, it reports each « Done when » line with a proof: a test, a run, a link or a capture.
 
-A coordinator with no model assigns tasks, with a lease that expires, a heartbeat renewed by the launcher (not by the
-agent) and a token that goes up with every new lease: a session that froze can no longer deliver. A task's scope is held
-at four places, none inside the agent. Honestly: today one local repository is under the coordinator; for GitHub
-repositories, two sessions are kept apart by one worktree per ticket and by refusing a pull request that touches a file
-another open pull request already touches.
+### § 4 — Review, then GitHub's merge queue
 
-### § 4 — The train and the merge queue
-
-A session never merges. It opens its pull request with one command, then puts it in the repository's train: a queue and a
-script that empties it, with no token. The train takes the head, rebases it on main, waits for the required checks and
-sends it into GitHub's merge queue, which runs the checks again on the real mix with main. A red head is skipped with its
-reason. A red main freezes the repository's merges until a `fix` lands.
+The pull request of Krizaka Agents or of one of our open products waits for a review: first by code, then by a read-only agent
+that did not write the change. The verdict holds for that exact version of the code. A sensitive change (security, a release, a workflow) is judged
+by the CTO session. Our other repositories land on green checks alone.
 
 <!--view:pr_life-->
 
+A change that passes goes to GitHub's merge queue, where the repository has one: the checks run again on the real mix with the
+main branch. A change
+the queue sends back is not queued again as it is: it needs a new version.
+
 ### § 5 — After the merge
 
-An acceptance session checks the ticket after the merge; the launcher is the same, there is no second path. Alerts go
-into one table, with an owner and a proof (page « Alerts and the watchdog »).
+The merge closes the ticket. What breaks later is an alert, with an owner and, to close it, a proof: that is the page
+« Alerts and the watchdog ».
 
-### What is measured
-
-- A file overlap touched nearly half of the open pull requests (826 of 1,782).
-- The trains merged 92 pull requests in 48 hours and skipped 37, each with its reason.
-- A session starts with about 40,000 tokens of context on its first turn, down from about 190,000.
-
-[The full story: agents under a coordinator →](https://blog.krizaka.com/story/agents-under-a-coordinator/)
+[The story as told on 3 December 2026: five simple ideas that hold the factory →](https://blog.krizaka.com/story/before-krizaka-agents-1-3-0/)

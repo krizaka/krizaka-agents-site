@@ -1,35 +1,36 @@
 ---
-title: "Le cockpit : une question par écran"
-description: "Le cockpit de Krizaka Agents montre ce qui attend une personne et ce qui tourne vraiment, chaque chiffre avec sa date."
+title: "La console : toute l'usine sur une page"
+description: "La console web de Krizaka Agents dessine qui travaille, sur quoi, et ce qui est bloqué. Elle ne fait que lire, et dit ce qu'elle n'a pas pu lire."
 ---
 
-### § 1 — Une question par écran
+### § 1 — Une page pour voir le travail
 
-Le cockpit est l'écran d'une personne qui dirige une entreprise d'agents. Chaque vue répond à une question qu'on se pose
-dans la journée : qu'est-ce qui m'attend ? la machine va-t-elle bien ? qu'est-ce qui est cassé, et depuis quand ?
+La console est une page web qui tourne sur notre propre machine. Elle répond aux questions de la journée : qui travaille, sur quel
+ticket, qu'est-ce qui attend, qu'est-ce qui est cassé et depuis quand. Chaque ticket et chaque pull request y est un lien.
 
-### § 2 — Ce qui m'attend
+### § 2 — La carte
 
-Le soir du 15 novembre, la phrase du haut disait « 38 choses vous attendent. Tout le reste avance sans vous. » Elle compte
-ce qui attend une personne, pas ce que font les agents : ce qui limite l'entreprise, c'est la file des décisions que les
-agents ne peuvent pas prendre. Quand rien n'attend, elle le dit.
+Au centre de la page, une carte. Le fondateur, la session CTO et la tour de contrôle tiennent sur un même tronc. En dessous, chaque
+produit est un site, avec les équipes qui y travaillent et le ticket que chacune tient. Une pull request est un wagon sur la voie
+qui mène à la branche principale. Quand il se passe quelque chose, une lumière court le long des liens, de celui qui envoie à celui
+qui reçoit.
 
-### § 3 — Puis-je me fier à ce chiffre ?
+Autour de la carte : le flux de chaque ticket, les alertes ouvertes, les pull requests en route et les derniers événements.
 
-Chaque chiffre porte sa date. Chaque source a sa cadence de collecte (15 minutes pour le tableau, 5 pour les équipes, une
-heure pour les versions) ; un bloc devient « ancien » au-delà du double de sa cadence ; si la dernière collecte a échoué,
-le badge dit « Échec » avec la date des données encore affichées. Le mot « ancien » se lit aussi en noir et blanc : la
-couleur seule ne porte pas l'information.
+### § 3 — Ce qu'elle n'a pas pu lire, elle le dit
 
-### § 4 — La machine va-t-elle bien ?
+Une source que la console n'a pas pu lire n'est jamais montrée comme un zéro. La page dit « non lu », avec la raison, et garde le
+reste dessiné. Un panneau vide n'est jamais pris pour une bonne nouvelle. Une session finie quitte tous les comptes à la lecture
+suivante.
 
-La page répond d'abord par une phrase, oui ou non, puis six lignes dont le détail reste replié. Ce soir-là : 13 sessions
-d'agents au travail, 16 alertes ouvertes, dont 2 graves. Le système se freine aussi quand la machine est surchargée : un
-lancement a attendu pour cette raison.
+### § 4 — Ce qu'elle garde pour elle
 
-### § 5 — Ce qu'il ne fait pas
+La console ne répond que sur la machine où elle tourne, sauf demande contraire. Pour une capture à montrer, un mode public cache
+les coûts et ne donne que le nombre d'alertes.
 
-Le cockpit lit la base d'exploitation et GitHub. Il ne peut lancer qu'une courte liste fixe de commandes locales, depuis
-la machine seulement. Il n'écrit jamais sur GitHub.
+### § 5 — Ce qu'elle ne fait pas
 
-[Le récit complet : un cockpit local pour diriger toute l'entreprise →](https://blog.krizaka.com/fr/story/one-local-cockpit-to-run-the-whole-company/)
+Elle lit, et rien de plus. Elle ne change ni session, ni pull request, ni alerte. Une commande affichée sur la page se copie ; la
+page ne la lance jamais.
+
+[Le récit, tel qu'écrit le 16 novembre 2026, sur l'écran d'avant : un cockpit local →](https://blog.krizaka.com/fr/story/one-local-cockpit-to-run-the-whole-company/)

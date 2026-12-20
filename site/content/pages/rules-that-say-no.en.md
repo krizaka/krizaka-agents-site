@@ -1,44 +1,43 @@
 ---
-title: "Guardrails for coding agents: rules that say no"
-description: "A written rule gets forgotten, a command that refuses does not: how Krizaka Agents stops a mistake before the push."
+title: "Guardrails that refuse, for coding agents"
+description: "A written rule gets lost, a command that refuses stays: how Krizaka Agents stops a mistake before it reaches the main branch."
 ---
 
-### § 1 — A written rule gets forgotten, a command that refuses does not
+### § 1 — A written rule is forgotten, a command that refuses is not
 
-Our rules first lived in a long text every session read at the start. A little further in, it forgot it. So we moved them
-where the work has to go through: into the commands. A command refuses a badly formed title, a pull request without a
-ticket, or a repository that already has five open pull requests. Its message says what to do next: the agent does not
-have to remember the rule, the command does.
+An agent reads a long text of rules at the start, and loses it along the way. So our rules live where the work has to pass: in
+the commands and around the tools. The command that opens a pull request refuses a title in the wrong form, a change with no
+ticket, or a second pull request for the same ticket. The refusal says what to do next: the agent does not have to remember the rule.
 
-### § 2 — Four places that refuse
+### § 2 — Where a change can be refused
 
-- **At every tool call**: a hook refuses (a secrets file printed, a GitHub write without an app's identity, code read before the index); the edited file is formatted and checked on its own, in a few seconds.
-- **At commit and push**: secrets and the author's identity; at push, the format and the workflow checkers.
-- **The pre-check, before the push**: the repository's fast loop on what changed (lint, types, tests of the touched packages).
-- **In CI**: the repository's required checks, plus two about the method: a `fix` must change a guard, and the ratchets.
+- **At every tool call.** Hooks read the call before it runs. Showing a secret, copying a repository, forcing a push or reading code before asking the code index are refused.
+- **When the session reports.** A « Done when » line with no proof, or with a sentence in place of a proof, is refused.
+- **Before the push.** Formatting, secrets and the fast checks of what changed run on the machine.
+- **On GitHub.** The required checks run on the pull request, then again in the merge queue where there is one.
+- **At the review.** Code checks the proofs first; then an agent that did not write the change answers pass or changes.
 
-A guard refuses and says why; it does not fix things silently, because a silent fix hides the cause.
+A guardrail refuses and says why. The cheapest check comes first, so a mistake can be met on the machine, before GitHub.
 
-### § 3 — Shift left, and the ratchets
+### § 3 — What a session can never do
 
-What can be seen on the machine does not wait for CI: of 4 pull requests red in CI, 3 failed on a check that existed
-locally and had not run. A **ratchet** counts a debt (lint warnings, duplicated code, exceptions to the architecture
-rules) in a file that CI lets go down, never up.
+{{denyRules}} rules close the way to what no session needs: the vault of secrets, the settings that hold the rules themselves,
+personal folders, deleting a folder by force, rewriting the published history. {{hooks}} hooks stand around the
+rest. Both lists are data in one file, checked like code.
 
-### § 4 — Every drift leaves a guard
+### § 4 — A refusal leaves a trace
 
-A bug means a guard was missing. One day sessions started the same train up to four times: a second train for a pull
-request that already has one now refuses to start. Every refusal of a gate is written to one log; a rule stays when its
-count shows an effect.
+A refusal at a gate is recorded as an event, with the tool and the rule that said no. A piece of work keeps one identifier from its
+ticket to its merge, so its whole story can be read in order.
 
-### § 5 — A guard can exist and see nothing
+### § 5 — What stays with a person
 
-The « code index first » guard had been in place for days; out of 101 sessions, 86 never asked the index: it looked only at
-the beginning of the command. The chapter says it, and so do we.
+Money, legal matters, anything irreversible, and the actions and decisions that only the founder can take. A ticket marked with one of
+these five subjects is never started by the control tower: it waits for a person.
 
-### § 6 — What stays with a person
+### § 6 — A guardrail only sees what it was written for
 
-The direction, money, accounts, legal matters and everything that cannot be undone. Facing one of them, a session does not
-guess: it moves the card to « Blocked » with one sentence.
+A rule can exist, run every day and miss the case that matters. We have met it, and we told it with its figures in a dated chapter.
+That is why each check of a pull request comes with an example it must refuse.
 
-[The full story: working with agents, rules that say no →](https://blog.krizaka.com/story/working-with-agents-rules-that-refuse/)
+[The story as told on 31 October 2026: working with agents, rules that say no →](https://blog.krizaka.com/story/working-with-agents-rules-that-refuse/)

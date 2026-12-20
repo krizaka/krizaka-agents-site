@@ -48,46 +48,10 @@ jobs:
           FOUNDER_NAME_GUARD_REQUIRED: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) }}
         run: node --test tests/public-no-founder-name.test.mjs
 
-  # The architecture views (site/lib/architecture.json) were laid out from krizaka/.github's model as it is on its main: the model,
-  # the org base and the French words, compared by sha256 (krizaka-internal#4184). Red when the model moved: lay it out again with
-  # `node scripts/architecture.mjs layout <krizaka/.github checkout>`.
-  architecture:
-    name: Architecture views
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    defaults:
-      run:
-        working-directory: site
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: krizaka/.github
-          ref: main
-          path: org-model
-          persist-credentials: false
-          sparse-checkout: docs/architecture
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      # The CLI is a tool of this check only, pinned here like playwright below (bundle-require: a module LikeC4's config loads)
-      - run: npm install --ignore-scripts --no-save --no-audit --no-fund @krizaka/architecture@0.4.0 bundle-require@5.1.0
-      - run: node scripts/architecture.mjs check ../org-model
-      # The 1.0 draft's views (site/lib/release-architecture.json): the copied krizaka-agents model and the site's views, on the
-      # same org base; red when one moved: `node scripts/release-architecture.mjs layout <krizaka/.github checkout>`.
-      - run: node scripts/release-architecture.mjs check ../org-model
-
   site:
     name: Static site
     needs: founder-name
-    uses: krizaka/.github/.github/workflows/pages-site.yml@f5409f90b57b3313186c375bfb135e0deaf07b78 # main
+    uses: krizaka/.github/.github/workflows/pages-site.yml@650979092cb3fbae1bc3d71dd76ff0e51ac41c45 # main
     permissions:
       contents: read
       pages: write # deploys to GitHub Pages
@@ -99,12 +63,11 @@ jobs:
       test-command: |
         npm run lint
         npm test
-      # The build, then what needs the built site: the publication and decided-words checks (skipped by `npm test`, which runs before any build) on every built file, every org link answering 200
-      # without a token, and no horizontal overflow
-      # (360 to 1440 px, both languages, both themes).
+      # The build, then the tests again, now on every built file (those that read the built site are skipped before a build), every
+      # org link answering 200 without a token, and no horizontal overflow (360 to 1440 px, both languages, both themes).
       build-command: |
         npm run build
-        node --test tests/publication.test.mjs tests/words-and-contact.test.mjs tests/no-base-path.test.mjs
+        node --test tests/*.test.mjs
         node scripts/check-links.mjs
         mkdir -p "$RUNNER_TEMP/srv"
         if [ -n "${SITE_BASE_PATH:-}" ]; then ln -sfn "$PWD/out" "$RUNNER_TEMP/srv/${SITE_BASE_PATH#/}"; else cp -R "$PWD/out/." "$RUNNER_TEMP/srv/"; fi

@@ -5,10 +5,10 @@
   "license": "Apache-2.0",
   "description": "The information site of Krizaka Agents: six pages, French and English, a static export for GitHub Pages.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "lint": "tsc --noEmit && node scripts/proofs.mjs check",
-    "test": "node --test tests/*.test.mjs"
+    "dev": "node scripts/views.mjs && next dev",
+    "build": "node scripts/views.mjs && next build",
+    "lint": "tsc --noEmit && node scripts/bundle.mjs check",
+    "test": "node scripts/views.mjs && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@krizaka/fonts": "^0.5.4",
@@ -23,10 +23,12 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@krizaka/architecture": "0.4.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "bundle-require": "5.1.0",
     "parse5": "^8.1.1",
     "tailwindcss": "^4",
     "typescript": "^7"

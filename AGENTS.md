@@ -13,9 +13,9 @@
 ## Essential commands
 
 ```bash
-(cd site && npm run lint)   # tsc --noEmit && node scripts/proofs.mjs check
-(cd site && npm run test)   # node --test tests/*.test.mjs
-(cd site && npm run build)  # next build
+(cd site && npm run lint)   # types, then the bundle against its lock
+(cd site && npm run test)   # lays the views out, then node --test
+(cd site && npm run build)  # lays the views out, then next build (a static export in site/out)
 ```
 
 - `npm run dev` (`next dev`) serves the site locally.
@@ -31,16 +31,16 @@
 - A closed set is a type (`as const` object, Java enum or sealed interface), never strings compared by hand.
 - Name things by what they do (`media-store.ts`, never `postgres.ts`); no `utils`, `helpers`, `manager`.
 - Type errors with a stable code, mapped to HTTP once; user messages come from the catalogues.
-- Architecture views are drawn from the org model `krizaka-agents.c4` of krizaka/.github into `site/lib/architecture.json` by `site/scripts/architecture.mjs`; a page places one with `<!--view:<id>-->` and a replayed real run with `<!--run:<id>-->` (ids listed in `site/lib/views.ts`; an unknown id stops the build).
-- The 1.0 draft pages (`/v1/`, `/migration/`, `noindex`) draw the model of krizaka-agents copied into `site/data/release/` (never edited by hand: copy it again and update `model-source.json`), laid out into `site/lib/release-architecture.json` by `site/scripts/release-architecture.mjs` and checked by the same CI job; their measures show no figure until one is recorded.
-- Run proofs live in `site/content/proofs/`, described by `sources.json` (repository, path, commit, sha256).
+- What the site takes from krizaka-agents (private) is the bundle: `site/data/bundle/` and its lock `site/data/bundle.lock.json`, written only by `node scripts/bundle.mjs sync --from <krizaka-agents checkout>`. The factory runs it and opens the pull request; no workflow here holds a secret for it.
+- A figure about Krizaka Agents is never typed: a page writes `{{name}}`, a key of `facts.json`; an unknown one stops the build.
+- The four architecture views are `site/views/views.c4` (English) and `fr.json`, over the bundle's model; `scripts/views.mjs` lays them out at build into `site/.generated/`. A page places one with `<!--view:<id>-->` (ids in `site/lib/views.ts`).
 - Hierarchy: this root file holds the rules of the whole repository; a sub-folder with its own rules adds a local `AGENTS.md` that says only what differs there. The nearest file wins.
 
 ## Guard-rails & known pitfalls (read before coding)
 
 - The checks are the judge ([ADR-015](https://github.com/krizaka/krizaka-internal/blob/main/docs/adr/.github/ADR-015-ai-code-audit-measured-and-enforced.md), [guards](https://github.com/krizaka/.github/blob/main/docs/standards/guards.md)): never `--no-verify`, never a new `eslint-disable`, never a raised ratchet or baseline; a rule is never silenced to get green.
-- Never edit a file of `site/content/proofs/` by hand: it is a byte-for-byte copy of a run proof of krizaka-agents; resync with `node scripts/proofs.mjs sync <id> --from <krizaka-agents checkout>` (the lint fails on a copy that differs from its recorded sha256, and on a pending proof that already has a copy).
-- Never edit `site/lib/architecture.json` by hand: regenerate it with `node scripts/architecture.mjs layout <krizaka/.github checkout>` (the CI job « Architecture views » checks it against the model; it needs `@krizaka/architecture` installed with `--no-save`).
+- Never edit `site/data/` by hand: the lint compares each file with the lock and runs the privacy gate. A new fact or element is first a line of `FACTS` or `ELEMENTS` in `site/scripts/bundle.mjs`, read by a person: it becomes public.
+- Never soften a sentence that krizaka-agents no longer proves: remove it, and add it to `site/tests/retired-claims.test.mjs`.
 - Keep workflow tokens read-only by default; every `uses:` stays pinned by full commit SHA and the org workflow pins move only with krizaka/.github.
 - Start a fix with a failing test; every bug gets its guard; the journey (end to end) proves the feature.
 - Never invent a URL, a law article, a price or a figure you did not read; write `TO VALIDATE` and say who decides.
