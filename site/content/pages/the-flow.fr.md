@@ -1,51 +1,45 @@
 ---
 title: "Le flux : du ticket à la pull request fusionnée"
-description: "Comment un ticket devient une pull request fusionnée avec Krizaka Agents : une session vérifiée, des refus avant le push, un train, une merge queue."
+description: "Comment un ticket devient une pull request fusionnée avec Krizaka Agents : un plan fait par du code, une session, des refus, une relecture, la file de fusion de GitHub."
 ---
 
 ### § 1 — Du ticket à l'alerte, en sept stations
 
-Tout part d'un ticket, rangé sur un tableau, avec une voie (une session à la fois par voie) et un « terminé quand ».
-Le ticket suit le besoin ; la **tâche** est ce qui s'exécute, bornée avant de commencer : S, 60 tours au plus ; M, 120 ;
-une tâche L est refusée avec une seule consigne, la découper.
+Tout part d'un ticket, avec ses lignes « Terminé quand » : ce qui doit être vrai une fois le travail fait. Un ticket qui ne dit
+pas quels fichiers il touche n'est pas démarré. Ensuite, chaque ticket a un flux qui le suit jusqu'à la fusion.
 
-*Fig. 1 — Le flux : ticket → session construite et vérifiée → refus avant le push → pull request → train et fusion → recette → alertes.*
+*Fig. 1 — Le flux : ticket → plan → session → pull request → relecture → fusion → alertes.*
 
-### § 2 — Une session construite et vérifiée
+### § 2 — La tour de contrôle planifie, en code
+
+La tour de contrôle est du code ordinaire, sans modèle. Elle fait une passe au moins toutes les {{towerPassMinutes}} minutes, et
+plus tôt quand il se passe quelque chose : elle lit ses messages, prend les tickets prêts, démarre leurs flux et demande les
+relectures attendues. Elle ne réveille un agent que pour ce qu'aucune règle ne peut décider, et cet agent n'écrit jamais lui-même
+le correctif.
 
 <!--view:agents_containers-->
 
-Une session n'a pas d'écran et personne à qui poser une question : elle a un ticket, une consigne et des plafonds. Le
-lanceur la démarre toujours pareil : isolée (elle ne voit que l'index du code et les outils déclarés), épinglée (la
-version de Claude Code ne bouge que par pull request), vérifiée deux fois (la machine avant le départ, puis ce que la
-session a vraiment chargé à son premier message). Un écart, et elle s'arrête avec la raison.
+### § 3 — Une session, un ticket
 
-### § 3 — Le coordinateur
+Une session n'a pas d'écran. Elle a un ticket, une consigne générée à partir de ce ticket, sa propre copie de travail et des
+plafonds de tours, de budget et de minutes. Elle démarre toujours de la même façon : un agent déclaré, ses outils listés, une
+version fixe de Claude Code. À la fin, elle rend compte de chaque ligne « Terminé quand » avec une preuve : un test, une
+exécution, un lien ou une capture.
 
-Un coordinateur sans modèle attribue les tâches, avec un bail qui expire, un battement de cœur renouvelé par le lanceur
-(pas par l'agent) et un jeton qui monte à chaque nouveau bail : une session figée ne peut plus livrer. Le périmètre d'une
-tâche est tenu à quatre endroits, aucun dans l'agent. Honnêtement : aujourd'hui, un seul dépôt local est sous
-coordinateur ; pour les dépôts GitHub, deux sessions sont tenues à part par un worktree par ticket et par le refus
-d'ouvrir une pull request qui touche un fichier déjà touché par une autre.
+### § 4 — La relecture, puis la file de fusion de GitHub
 
-### § 4 — Le train et la merge queue
-
-Une session ne fusionne jamais. Elle ouvre sa pull request avec une commande, puis la met dans le train du dépôt : une
-file et un script qui la vide, sans jeton. Le train prend la tête, la rebase sur main, attend les contrôles requis et
-l'envoie dans la merge queue de GitHub, qui rejoue les contrôles sur le vrai mélange avec main. Une tête rouge est sautée,
-avec sa raison. Un main rouge gèle les fusions du dépôt jusqu'à ce qu'un `fix` passe.
+La pull request de Krizaka Agents ou d'un de nos produits ouverts attend une relecture : d'abord par du code, puis par un agent en lecture
+seule qui n'a pas écrit le changement. Le verdict vaut pour cette version exacte du code. Un changement sensible (la sécurité, une
+version publiée, un workflow) est jugé par la session CTO. Nos autres dépôts fusionnent sur des contrôles verts, sans relecture.
 
 <!--view:pr_life-->
 
+Un changement accepté part dans la file de fusion de GitHub, là où le dépôt en a une : les contrôles sont rejoués sur le vrai
+mélange avec la branche principale. Un changement que la file renvoie n'y retourne pas tel quel : il lui faut une nouvelle version.
+
 ### § 5 — Après la fusion
 
-Une session de recette vérifie le ticket après la fusion ; le lanceur est le même, il n'y a pas de second chemin. Les
-alertes vont dans une seule table, avec un propriétaire et une preuve (page « Alertes et le veilleur »).
+La fusion ferme le ticket. Ce qui casse plus tard devient une alerte, avec un propriétaire et, pour la fermer, une preuve : c'est
+la page « Alertes et veilleur ».
 
-### Ce qui est mesuré
-
-- Un chevauchement de fichiers touchait près de la moitié des pull requests ouvertes (826 sur 1 782).
-- Les trains ont fusionné 92 pull requests en 48 heures, et en ont sauté 37, chacune avec sa raison.
-- Une session démarre avec environ 40 000 jetons de contexte au premier tour, contre environ 190 000 avant.
-
-[Le récit complet : des agents sous un coordinateur →](https://blog.krizaka.com/fr/story/agents-under-a-coordinator/)
+[Le récit, tel qu'écrit le 3 décembre 2026 : cinq idées simples qui tiennent l'usine →](https://blog.krizaka.com/fr/story/before-krizaka-agents-1-3-0/)

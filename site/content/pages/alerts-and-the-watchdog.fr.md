@@ -1,44 +1,42 @@
 ---
 title: "Alertes et veilleur : chaque alerte a un propriétaire"
-description: "Un veilleur sans modèle lit la machine et GitHub ; chaque alerte reste dans une table jusqu'à ce qu'une personne la prenne et qu'une preuve la ferme."
+description: "Un veilleur sans modèle lit la machine et GitHub ; chaque alerte reste dans une table jusqu'à ce que quelqu'un la prenne ou qu'une preuve la ferme."
 ---
 
 ### § 1 — Une alerte qui s'efface n'a jamais existé
 
-Une alerte ne vaut que si elle reste jusqu'à ce qu'une personne s'en occupe. Le 9 novembre, une tâche planifiée s'est
-arrêtée environ six heures et demie ; le veilleur l'a vue dix minutes plus tard, mais en fenêtre que personne n'a lue. Une notification apparaît et disparaît : il manquait un endroit
-où l'alerte reste tant que personne ne s'en est occupé.
+Une notification apparaît, puis disparaît, et personne ne sait si elle a été lue. Les nôtres n'envoient rien à l'écran. Une alerte
+est une ligne dans une seule table, et elle y reste jusqu'à ce qu'on s'en occupe.
 
-### § 2 — Une table, un propriétaire, une preuve
+### § 2 — Une table, trois états
 
-Depuis le 10 novembre, toute alerte est une ligne d'une seule table de notre base d'exploitation, et aucune notification
-n'est plus envoyée. Une alerte est ouverte ; une personne (ou une session) la prend avec une note, qui l'a
-regardée et ce qui a été compris ; elle est résolue avec une preuve. Prendre une alerte ne la ferme pas : le veilleur la
-résout lui-même quand sa lecture complète suivante ne voit plus le problème, et garde cette lecture comme preuve. La base
-refuse une résolution sans preuve. Une alerte ouverte n'est jamais purgée ; les autres le sont sept jours après leur
-prise en compte.
+Une alerte est ouverte, prise ou résolue. La prendre demande un nom et une note : qui a regardé, et ce qui a été décidé. La
+résoudre demande une preuve : ce qui montre que c'est réparé. Le même problème vu deux fois reste une seule ligne. Une alerte
+ouverte n'est jamais supprimée.
+
+Prendre une alerte n'est pas un moyen de l'enterrer : après {{ackHours}} heures, si elle n'est pas résolue, elle se rouvre. Et celle qui reste
+ouverte {{staleDays}} jours sans personne est elle-même signalée.
 
 <!--view:alert_life-->
 
-### § 3 — Le veilleur lit, il ne répare pas
+### § 3 — Trois chemins, pour que le bon lecteur la voie
 
-Le veilleur est du code, sans modèle, donc sans jeton. Toutes les 15 minutes, il lance ses contrôles locaux (tâches
-planifiées qui échouent ou se taisent, sessions bloquées ou qui tournent en boucle). Au plus une fois par heure, il lit
-GitHub : un main rouge, une pull request rouge sans responsable depuis une heure, un dépôt gelé. Il n'écrit jamais sur
-GitHub.
+- **La session CTO, tout de suite.** Les quelques cas qui ne peuvent pas attendre, comme une tour de contrôle qui ne répond plus ou la même panne sur beaucoup de pull requests.
+- **La tour de contrôle.** Un changement arrêté en route vers la branche principale, ou qui attend sa relecture.
+- **Le résumé de l'heure.** Tout le reste, réuni en un résumé par domaine de travail plutôt qu'une interruption chacun.
 
-### § 4 — La base ne décide jamais
+Le chemin de chaque sorte d'alerte est écrit dans un fichier, pas choisi sur le moment.
 
-Le matin du 11 novembre, 43 des 71 alertes ouvertes étaient périmées (pull requests déjà fusionnées, branches de
-nouveau vertes). La base sert à ne rien rater, jamais à décider : avant de fusionner ou d'écrire « fait », on vérifie sur
-GitHub.
+### § 4 — Le veilleur lit, il ne répare pas
 
-### § 5 — Des événements plutôt que l'horloge
+Le veilleur est du code ordinaire, sans modèle. Toutes les {{watchdogMinutes}} minutes, il lit la machine : les tâches
+planifiées, les sessions, les services. Il lit GitHub moins souvent, à {{watchdogGithubMinutes}} minutes d'intervalle au moins.
+Il n'écrit sur GitHub que dans un cas : quand un contrôle a échoué pour une raison passagère connue, comme un service qui n'a pas
+répondu, il le relance, une fois.
 
-Le 10 novembre, nous avons relu les 20 dernières exécutions de chaque tâche planifiée : la plupart répondaient « rien à
-faire ». Les tâches partent maintenant sur un événement (une fusion, la fin d'une session), pas sur l'horloge.
+### § 5 — La table ne décide jamais
 
-### Ce qui n'est pas encore prouvé
-- L'historique des alertes n'est pas encore rejouable à partir des journaux ; il n'existe qu'en local.
+La table sert à ne rien rater. C'est une copie, et une copie peut être en retard. Avant de fusionner ou de dire « fait », la
+réponse se lit sur GitHub.
 
-[Le récit complet : comment nos équipes d'agents se parlent →](https://blog.krizaka.com/fr/story/how-our-agent-teams-talk/)
+[Le récit, tel qu'écrit le 13 novembre 2026 : comment nos équipes d'agents se parlent →](https://blog.krizaka.com/fr/story/how-our-agent-teams-talk/)

@@ -1,8 +1,9 @@
-/* The six pages: content/pages/<file>.<locale>.md (extracted from the private drafts by scripts/extract-pages.mjs), rendered at
-   build. The words are ours and committed, never fetched; the output is checked by tests/publication.test.mjs. */
+/* The six pages: content/pages/<file>.<locale>.md rendered at build. The words are ours and
+   committed, never fetched; a figure is `{{name}}`, filled from the bundle (lib/facts.ts); the output is checked by tests/publication.test.mjs. */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { marked } from "marked";
+import { fillFacts } from "./facts.ts";
 import type { Locale } from "./i18n";
 
 export const PAGES = [
@@ -76,7 +77,7 @@ export function readPage(locale: Locale, slug: PageSlug): Page {
   const entry = PAGES.find((p) => p.slug === slug);
   if (!entry) throw new Error(`no page ${slug}`);
   const { title, description, body } = parseFrontmatter(
-    readFileSync(join(process.cwd(), "content", "pages", `${entry.file}.${locale}.md`), "utf8"),
+    fillFacts(readFileSync(join(process.cwd(), "content", "pages", `${entry.file}.${locale}.md`), "utf8")),
   );
   const numbered = renderMarkdownBody(body);
   const html = numbered.html;
@@ -86,8 +87,8 @@ export function readPage(locale: Locale, slug: PageSlug): Page {
 
 /** The title of a page in the bar: its first words, short. */
 export const NAV_LABELS: Record<Locale, Record<PageSlug, string>> = {
-  en: { "": "What it is", flow: "The flow", rules: "Rules that say no", alerts: "Alerts", cockpit: "The cockpit", proofs: "Proofs" },
-  fr: { "": "Ce que c'est", flow: "Le flux", rules: "Règles qui disent non", alerts: "Alertes", cockpit: "Le cockpit", proofs: "Preuves" },
+  en: { "": "What it is", flow: "The flow", rules: "Rules that say no", alerts: "Alerts", cockpit: "The console", proofs: "Proofs" },
+  fr: { "": "Ce que c'est", flow: "Le flux", rules: "Règles qui disent non", alerts: "Alertes", cockpit: "La console", proofs: "Preuves" },
 };
 
 /** The page before and the page after one, in the order of PAGES (the order of the left nav); null at either end. */

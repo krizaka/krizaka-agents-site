@@ -32,8 +32,8 @@ for (const locale of ["en", "fr"]) {
 for (const locale of ["en", "fr"]) {
   test(`${locale}: the footer groups are columns from 1024 px, and the stylesheet carries those rules`, { skip: !built }, () => {
     const page = html(path(locale, ""));
-    const footer = page.slice(page.indexOf("kz-footer"));
-    assert.match(footer, /<nav[^>]*class="[^"]*lg:grid[^"]*lg:grid-cols-\[/);
+    const footer = page.slice(page.indexOf("<footer"));
+    assert.match(footer, /<div class="[^"]*lg:grid-cols-\[repeat/);
     assert.match(footer, /<ul[^>]*class="[^"]*lg:flex-col/);
     const dir = out("_next/static/chunks/").pathname;
     const css = readdirSync(dir).filter((f) => f.endsWith(".css")).map((f) => readFileSync(dir + f, "utf8")).join("");

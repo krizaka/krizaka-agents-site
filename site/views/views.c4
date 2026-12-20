@@ -1,0 +1,138 @@
+// The four views the site draws, and their public words. The boxes and their names come from the public part of krizaka-agents'
+// model (data/bundle/model.json): a box that is no longer there stops the build. French words: fr.json, next to this file.
+views {
+  view agents_context {
+    title 'Krizaka Agents · who works with it'
+    include founder with {
+      description 'Sets the direction and keeps what cannot be undone: money, legal, accounts.'
+    }
+    include agents with {
+      description 'What we put around AI models so their work can be trusted: the sessions, the checks that refuse, the review and the watch.'
+    }
+    include github with {
+      description 'The tickets, the pull requests, the checks and the merge queue. The source of truth.'
+    }
+    include models with {
+      description 'The models every agent session runs on.'
+    }
+    include founder -> agents with {
+      title 'decides, and watches'
+    }
+    include agents -> github with {
+      title 'opens pull requests and lands them'
+    }
+    include agents -> models with {
+      title 'runs its sessions on'
+    }
+    style * {
+      size xsmall
+    }
+    autoLayout TopBottom 90 60
+  }
+
+  view agents_containers of agents {
+    title 'Krizaka Agents · the parts'
+    include agents.cto with {
+      description 'An agent in conversation with the founder. Files the tickets and settles the sensitive questions.'
+    }
+    include agents.tower with {
+      description 'Plain code that plans, launches and follows every ticket. It wakes an agent only when no rule can decide.'
+    }
+    include agents.builder with {
+      description 'Plain code. Starts every session the same way, with its caps.'
+    }
+    include agents.sessions with {
+      description 'One agent, one ticket, one working copy.'
+    }
+    include agents.hooks with {
+      description 'Read every tool call before it runs, and refuse.'
+    }
+    include agents.commands with {
+      description 'One command, kg, for every step. It refuses what breaks a rule.'
+    }
+    include agents.reviewGate with {
+      description 'A reviewer who never wrote the change, then one verdict.'
+    }
+    include agents.watchdog with {
+      description 'Plain code. Reads the machine and GitHub, raises the alerts.'
+    }
+    include agents.ops with {
+      description 'Runs the durable workflows; keeps the events and the alerts.'
+    }
+    include agents.console with {
+      description 'A web page that only reads.'
+    }
+    include agents.cto -> agents.tower with {
+      title 'hands over the plan'
+    }
+    include agents.tower -> agents.cto with {
+      title 'reports'
+    }
+    include agents.tower -> agents.builder with {
+      title 'asks for a session'
+    }
+    include agents.builder -> agents.sessions with {
+      title 'starts and follows'
+    }
+    include agents.sessions -> agents.hooks with {
+      title 'every tool call'
+    }
+    include agents.sessions -> agents.commands with {
+      title 'reports its work'
+    }
+    include agents.commands -> agents.reviewGate with {
+      title 'asks for the review'
+    }
+    include agents.tower -> agents.reviewGate with {
+      title 'gives the verdict'
+    }
+    include agents.watchdog -> agents.ops with {
+      title 'raises, resolves'
+    }
+    include agents.watchdog -> agents.tower with {
+      title 'wakes it'
+    }
+    include agents.console -> agents.ops with {
+      title 'reads'
+    }
+    // Said in the text, and left out so the drawing fits a page: the CTO session also runs the commands, the team runner and a
+    // sensitive review; the watchdog also reads the live sessions.
+    exclude agents.cto -> agents.builder, agents.cto -> agents.commands, agents.cto -> agents.reviewGate, agents.watchdog -> agents.builder
+    style * {
+      size xsmall
+    }
+    autoLayout TopBottom 90 40
+  }
+
+  dynamic view pr_life {
+    title 'The life of a ticket, up to main'
+    agents.cto -> agents.commands 'files the ticket'
+    agents.tower -> agents.builder 'picks it, asks for a session'
+    agents.builder -> agents.sessions 'starts one session for it'
+    agents.sessions -> agents.hooks 'every tool call passes here'
+    agents.sessions -> agents.commands 'reports, with its proofs'
+    agents.commands -> github 'opens the pull request, or refuses it'
+    agents.commands -> agents.reviewGate 'asks for the review'
+    agents.tower -> agents.reviewGate 'gives the verdict: pass or changes'
+    agents.commands -> github 'hands the approved change to the merge queue'
+    style * {
+      size xsmall
+    }
+    autoLayout TopBottom 70 30
+  }
+
+  dynamic view alert_life {
+    title 'The life of an alert'
+    agents.watchdog -> github 'reads the checks'
+    agents.watchdog -> agents.ops 'raises the alert'
+    agents.watchdog -> agents.tower 'wakes it, if the alert is for it'
+    agents.tower -> agents.builder 'asks for a session on the cause'
+    agents.commands -> github 'opens the fix'
+    agents.watchdog -> github 'reads them again'
+    agents.watchdog -> agents.ops 'closes it, with that proof'
+    style * {
+      size xsmall
+    }
+    autoLayout TopBottom 80 130
+  }
+}

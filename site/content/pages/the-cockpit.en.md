@@ -1,35 +1,34 @@
 ---
-title: "The cockpit: one screen per question"
-description: "The Krizaka Agents cockpit shows what waits for a person and what is really running, every figure with its date."
+title: "The console: the whole factory on one page"
+description: "The web console of Krizaka Agents draws who is at work, on what, and what is stuck. It only reads, and says what it could not read."
 ---
 
-### § 1 — One question per screen
+### § 1 — One page to see the work
 
-The cockpit is the screen of a person who runs a company of agents. Each view answers one question asked during the day:
-what is waiting for me? is the machine healthy? what is broken, and since when?
+The console is a web page that runs on our own machine. It answers the questions one asks in the day: who is working, on which
+ticket, what is waiting, what is broken and since when. Every ticket and every pull request on it is a link.
 
-### § 2 — What is waiting for me
+### § 2 — The map
 
-On the evening of 15 November the top sentence said « 38 things are waiting for you. Everything else moves without you. »
-It counts what waits for a person, not what the agents are doing: what limits the company is the queue of decisions the
-agents cannot take. When nothing waits, it says so.
+The centre of the page is a map. The founder, the CTO session and the control tower stand on one trunk. Below it, each product
+is a site, with the teams at work on it and the ticket each one holds. A pull request is a wagon on the track that leads to the main branch.
+When something happens, a light runs along the links, from who sent it to who receives it.
 
-### § 3 — Can I trust this figure?
+Around the map: the workflow of each ticket, the open alerts, the pull requests on their way, and the latest events.
 
-Every figure carries its date. Each source has its gathering cadence (15 minutes for the board, 5 for the teams, one hour
-for the releases); a block turns « old » once it has gone past twice its cadence; if the last gathering failed, the
-badge says « Failed » with the date of the data still shown. The word « old » reads in black and white too: colour alone
-does not carry the information.
+### § 3 — What it could not read, it says
 
-### § 4 — Is the machine healthy?
+A source the console could not read is never shown as zero. The page says « not read », with the reason, and keeps the rest
+drawn. A panel with nothing in it is never taken for good news. A session that has ended leaves every count at the next reading.
 
-The page answers first with one sentence, yes or no, then six rows whose detail stays folded. That evening: 13 agent
-sessions at work, 16 open alerts, 2 of them serious. The system also slows itself down when the machine is overloaded: one
-launch waited for that reason.
+### § 4 — What it keeps to itself
+
+The console answers only on the machine it runs on, unless it is told otherwise. For a capture meant to be shown, a public mode
+hides the costs and gives the alerts as a count.
 
 ### § 5 — What it does not do
 
-The cockpit reads the operations database and GitHub. It can run only a short, fixed list of local commands, from the
-machine itself. It never writes to GitHub.
+It reads, and nothing more. It changes no session, no pull request, no alert. A command shown on the page can be copied; the
+page never runs it.
 
-[The full story: one local cockpit to run the whole company →](https://blog.krizaka.com/story/one-local-cockpit-to-run-the-whole-company/)
+[The story as told on 16 November 2026, about the screen that came before: one local cockpit →](https://blog.krizaka.com/story/one-local-cockpit-to-run-the-whole-company/)

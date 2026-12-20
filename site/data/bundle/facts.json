@@ -1,0 +1,24 @@
+{
+  "agentTypes": 17,
+  "agentFamilies": 4,
+  "teams": 19,
+  "hooks": 25,
+  "denyRules": 19,
+  "towerPassMinutes": 15,
+  "watchdogMinutes": 15,
+  "watchdogGithubMinutes": 50,
+  "ackHours": 24,
+  "staleDays": 3,
+  "alertRoutes": [
+    "cto-now",
+    "digest",
+    "tower"
+  ],
+  "founderLabels": [
+    "founder-action",
+    "founder-decision",
+    "irreversible",
+    "legal",
+    "money"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "krizaka.site-bundle/1",
+  "sources": [
+    {
+      "repository": "krizaka-agents",
+      "release": "v1.2.0",
+      "commit": "ac768fcc947556aede14ebfe43cd4041b5be69db",
+      "date": "2026-12-20T12:31:52Z"
+    },
+    {
+      "repository": ".github",
+      "commit": "650979092cb3fbae1bc3d71dd76ff0e51ac41c45",
+      "date": "2026-12-20T12:07:47Z"
+    }
+  ],
+  "files": {
+    "facts.json": "5af3725b07847f76efc144fea66203c16a77d682473f56f1b8472dca80079739",
+    "model.json": "5b122bf8be8931e06263ba5edf80997b7dec7bfa9cdd373ec7a92315ae32ba97"
+  }
+}

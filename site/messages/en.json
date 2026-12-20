@@ -1,5 +1,8 @@
 {
-  "site": { "name": "Krizaka Agents", "tagline": "Coding agents held by guardrails" },
+  "site": {
+    "name": "Krizaka Agents",
+    "tagline": "Coding agents held by guardrails"
+  },
   "bar": {
     "aria": "Main navigation",
     "skip": "Skip to the content",
@@ -11,11 +14,13 @@
     "themeToLight": "Switch to the light theme",
     "themeToDark": "Switch to the dark theme"
   },
-  "chapterFoot": { "label": "Site pages", "previous": "previous", "next": "next" },
+  "chapterFoot": {
+    "label": "Site pages",
+    "previous": "previous",
+    "next": "next"
+  },
   "footer": {
-    "aria": "Site footer",
-    "status": "In development · used internally every day.",
-    "source": "Source code",
+    "status": "In development · used internally.",
     "code": "The code of Krizaka Agents is private; this site shows the method."
   },
   "contact": {
@@ -25,135 +30,42 @@
   },
   "share": {
     "title": "Krizaka Agents: how we ship with coding agents",
-    "strip": ["ticket", "session", "refusals", "pull request", "merge", "check", "alerts"],
-    "line": "92 pull requests merged in 48 hours · 37 skipped, each with its reason",
-    "alt": "From ticket to alert in seven stations, with 92 pull requests merged in 48 hours."
+    "strip": [
+      "ticket",
+      "plan",
+      "session",
+      "pull request",
+      "review",
+      "merge",
+      "alerts"
+    ],
+    "line": "One session per ticket · checks that refuse · a person who decides",
+    "alt": "From ticket to alert in seven stations: ticket, plan, session, pull request, review, merge, alerts."
   },
-  "notFound": { "title": "This page does not exist", "back": "Back to the home" },
-  "figure": { "label": "Fig. 1", "flow": "From ticket to alert, seven stations" },
+  "notFound": {
+    "title": "This page does not exist",
+    "back": "Back to the home"
+  },
+  "figure": {
+    "label": "Fig. 1",
+    "flow": "From ticket to alert, seven stations"
+  },
   "views": {
     "scrollCue": "Scroll sideways to see the whole drawing, or read it in words below.",
-    "words": { "summary": "The diagram in words", "elements": "Elements", "relations": "Relations", "steps": "Steps, in order" },
+    "words": {
+      "summary": "The diagram in words",
+      "elements": "Elements",
+      "relations": "Relations",
+      "steps": "Steps, in order"
+    },
     "captions": {
-      "agents_context": "Krizaka Agents sits between a ticket and a merged pull request: agents propose, checks refuse, a person decides.",
-      "agents_containers": "The parts that carry a ticket to a merge; none of them is a model except the sessions themselves.",
-      "pr_life": "The life of a pull request in twelve steps; at three of them something can refuse it.",
-      "alert_life": "An alert stays in one table until a person takes it and a proof closes it."
+      "agents_context": "Krizaka Agents stands between a ticket and a merged pull request: a person decides, GitHub keeps the truth.",
+      "agents_containers": "The parts that carry a ticket to its merge. Only the sessions, the CTO session and the reviewer run on a model; the rest is ordinary code.",
+      "pr_life": "A ticket reaches the main branch in nine steps; it can be refused at several of them.",
+      "alert_life": "An alert stays in one table until a proof closes it."
     }
   },
-  "runProof": {
-    "hero": {
-      "aria": "A short proof: the real run of two agent teams on the same files",
-      "stamp": "real run, {date}",
-      "case": "one case, not a rate",
-      "sharedFiles": "shared files, seen before the second PR",
-      "replayed": "stacked PR replayed alone by the train",
-      "manualPushes": "manual pushes",
-      "command": "the log, three lines of the run that passed",
-      "console": "Console: three lines of the real run’s log",
-      "title": "verikora — log extract (UTC)",
-      "play": "Play the extract",
-      "pause": "Pause",
-      "replay": "Replay the extract",
-      "see": "see the proof",
-      "proofHref": "/proofs/#s3",
-      "story": "the blog chapter",
-      "storyHref": "https://blog.krizaka.com/story/two-agent-teams-on-the-same-files/"
-    },
-    "stamp": "real run, {date}",
-    "title": "verikora — the run’s log (UTC)",
-    "label": "Console: the log of the real run of {date}, replayed line by line",
-    "play": "Play the log",
-    "pause": "Pause",
-    "replay": "Replay the log",
-    "note": "The lines are the log’s, as the tool wrote them. Three touches only: the names of our internal tools are said in public words, a branch is called “the branch”, and the cost of a session is taken out.",
-    "legend": "What the log holds, by kind of line",
-    "segments": {
-      "start": "two teams start, each on its own ticket",
-      "overlap": "the gate sees the overlap",
-      "stack": "a pull request stacked on the first",
-      "land": "the train lands the first two",
-      "conflict": "the stacked one meets a conflict"
-    },
-    "kinds": {
-      "session": "team session",
-      "guard": "guard",
-      "tool": "commit",
-      "pr": "pull request opened",
-      "train": "train",
-      "overlap": "overlap seen",
-      "alert": "alert",
-      "push": "push",
-      "merged": "merge",
-      "conflict": "conflict",
-      "stack-replayed": "stack replayed"
-    },
-    "cases": {
-      "caption": "Each pull request, from the run’s proof file",
-      "pendingBadge": "in progress",
-      "pending": "the run is not over; its figures will come from its proof file.",
-      "columns": {
-        "pr": "pull request",
-        "team": "team",
-        "conflicts": "conflicts",
-        "rework": "rework pushes",
-        "minutes": "minutes, opened to merged",
-        "verdict": "verdict"
-      },
-      "teams": {
-        "team A": "team A",
-        "team B": "team B"
-      },
-      "verdicts": {
-        "pass": "passed",
-        "fail": "failed",
-        "replayed": "passed, replayed by the train"
-      },
-      "stackedOn": "stacked on {pr}"
-    }
-  },
-  "release": {
-    "draftBadge": "Draft · 1.0 · not published",
-    "navLabels": {
-      "v1": "1.0 (draft)",
-      "migration": "Migration (draft)"
-    },
-    "switchLanguage": {
-      "v1": "Lire le brouillon en français",
-      "migration": "Lire la migration en français"
-    },
-    "modelSource": "Laid out from {repo} {path} (copied {date}) by @krizaka/architecture.",
-    "captions": {
-      "v1_c1": "System context (C1): who uses Krizaka Agents and what it reaches.",
-      "v1_c2": "Containers, the core (C2): the session builder, the commands, the trains, the coordinator and the watchdog import only the service ports.",
-      "v1_adapters": "Containers, the adapters (C2): each port has one adapter, and the vendor lives there.",
-      "v1_tower": "The tower: what watches the sessions, the trains and the alerts, and where the founder looks.",
-      "v1_events": "The event flow: every producer writes one event format, into one sink, exported as OpenTelemetry logs."
-    },
-    "measures": {
-      "heading": "Measures before and after",
-      "pending": "Not measured yet: this section waits for the alert series of ticket {issue}. No figure is shown until it is recorded.",
-      "names": {
-        "alertsPerDay": "alerts sent per day",
-        "ctoWakeups": "CTO wake-ups per day",
-        "ciMinutes": "CI minutes"
-      },
-      "recordedBy": "Recorded by"
-    }
-  },
-  "migration": {
-    "sourceLabel": "Contract source: {repo} {file} · snapshot {date}",
-    "summary": {
-      "total": "total aliases",
-      "prefixRename": "organisation-prefix renames",
-      "providerToRole": "provider-to-role renames"
-    },
-    "providerHeading": "Provider names moved to neutral role names",
-    "prefixHeading": "Organisation prefixes moved to role prefixes",
-    "columns": {
-      "oldName": "Old variable name",
-      "newName": "New role name",
-      "rolePrefix": "Role prefix"
-    }
+  "described": {
+    "as": "These pages describe Krizaka Agents as of {day}; its last release is {release}."
   }
 }

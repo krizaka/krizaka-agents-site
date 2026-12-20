@@ -1,5 +1,8 @@
 {
-  "site": { "name": "Krizaka Agents", "tagline": "Des agents de code encadrés" },
+  "site": {
+    "name": "Krizaka Agents",
+    "tagline": "Des agents de code encadrés"
+  },
   "bar": {
     "aria": "Navigation principale",
     "skip": "Aller au contenu",
@@ -11,11 +14,13 @@
     "themeToLight": "Passer au thème clair",
     "themeToDark": "Passer au thème sombre"
   },
-  "chapterFoot": { "label": "Pages du site", "previous": "précédent", "next": "suivant" },
+  "chapterFoot": {
+    "label": "Pages du site",
+    "previous": "précédent",
+    "next": "suivant"
+  },
   "footer": {
-    "aria": "Pied de page",
-    "status": "En développement · utilisé chaque jour en interne.",
-    "source": "Code source",
+    "status": "En développement · utilisé en interne.",
     "code": "Le code de Krizaka Agents est privé ; ce site montre la méthode."
   },
   "contact": {
@@ -25,135 +30,42 @@
   },
   "share": {
     "title": "Krizaka Agents : comment nous livrons avec des agents",
-    "strip": ["ticket", "session", "refus", "pull request", "fusion", "recette", "alertes"],
-    "line": "92 pull requests fusionnées en 48 h · 37 écartées, chacune avec sa raison",
-    "alt": "Du ticket à l'alerte en sept stations, avec 92 pull requests fusionnées en 48 heures."
+    "strip": [
+      "ticket",
+      "plan",
+      "session",
+      "pull request",
+      "relecture",
+      "fusion",
+      "alertes"
+    ],
+    "line": "Une session par ticket · des contrôles qui refusent · une personne qui décide",
+    "alt": "Du ticket à l'alerte en sept stations : ticket, plan, session, pull request, relecture, fusion, alertes."
   },
-  "notFound": { "title": "Cette page n'existe pas", "back": "Retour à l'accueil" },
-  "figure": { "label": "Fig. 1", "flow": "Du ticket à l'alerte, sept stations" },
+  "notFound": {
+    "title": "Cette page n'existe pas",
+    "back": "Retour à l'accueil"
+  },
+  "figure": {
+    "label": "Fig. 1",
+    "flow": "Du ticket à l'alerte, sept stations"
+  },
   "views": {
     "scrollCue": "Faites défiler sur le côté pour voir tout le schéma, ou lisez-le en mots ci-dessous.",
-    "words": { "summary": "Le schéma en mots", "elements": "Éléments", "relations": "Relations", "steps": "Étapes, dans l'ordre" },
+    "words": {
+      "summary": "Le schéma en mots",
+      "elements": "Éléments",
+      "relations": "Relations",
+      "steps": "Étapes, dans l'ordre"
+    },
     "captions": {
-      "agents_context": "Krizaka Agents se place entre un ticket et une pull request fusionnée : les agents proposent, les contrôles refusent, une personne décide.",
-      "agents_containers": "Les pièces qui portent un ticket jusqu'à la fusion ; aucune n'est un modèle, sauf les sessions elles-mêmes.",
-      "pr_life": "La vie d'une pull request en douze étapes ; à trois d'entre elles, quelque chose peut la refuser.",
-      "alert_life": "Une alerte reste dans une table jusqu'à ce qu'une personne la prenne et qu'une preuve la ferme."
+      "agents_context": "Krizaka Agents se place entre un ticket et une pull request fusionnée : une personne décide, GitHub garde la vérité.",
+      "agents_containers": "Les pièces qui portent un ticket jusqu'à sa fusion. Seules les sessions, la session CTO et la relecture utilisent un modèle ; le reste est du code ordinaire.",
+      "pr_life": "Un ticket rejoint la branche principale en neuf étapes ; il peut être refusé à plusieurs d'entre elles.",
+      "alert_life": "Une alerte reste dans une seule table jusqu'à ce qu'une preuve la ferme."
     }
   },
-  "runProof": {
-    "hero": {
-      "aria": "Une preuve courte : l’exécution réelle de deux équipes d’agents sur les mêmes fichiers",
-      "stamp": "exécution réelle, {date}",
-      "case": "un cas, pas un taux",
-      "sharedFiles": "fichiers partagés, vus avant la seconde PR",
-      "replayed": "stacked PR rejouée seule par le train",
-      "manualPushes": "poussée manuelle",
-      "command": "le journal, trois lignes de l’exécution réussie",
-      "console": "Console : trois lignes du journal de l’exécution réelle",
-      "title": "verikora — extrait du journal (heure UTC)",
-      "play": "Lire l’extrait",
-      "pause": "Mettre en pause",
-      "replay": "Rejouer l’extrait",
-      "see": "voir la preuve",
-      "proofHref": "/fr/proofs/#s3",
-      "story": "le chapitre du blog",
-      "storyHref": "https://blog.krizaka.com/fr/story/two-agent-teams-on-the-same-files/"
-    },
-    "stamp": "exécution réelle, {date}",
-    "title": "verikora — le journal de l’exécution (heure UTC)",
-    "label": "Console : le journal de l’exécution réelle du {date}, rejoué ligne par ligne",
-    "play": "Lire le journal",
-    "pause": "Mettre en pause",
-    "replay": "Rejouer le journal",
-    "note": "Les lignes sont celles du journal, telles que l’outil les a écrites, en anglais. Trois retouches seulement : nos noms d’outils internes sont dits en mots publics, une branche s’appelle « the branch », et le coût d’une session est retiré.",
-    "legend": "Ce que contient le journal, par type de ligne",
-    "segments": {
-      "start": "deux équipes démarrent, chacune son ticket",
-      "overlap": "la porte voit le chevauchement",
-      "stack": "une pull request empilée sur la première",
-      "land": "le train fait atterrir les deux premières",
-      "conflict": "l’empilée rencontre un conflit"
-    },
-    "kinds": {
-      "session": "session d’équipe",
-      "guard": "garde",
-      "tool": "commit",
-      "pr": "pull request ouverte",
-      "train": "train",
-      "overlap": "chevauchement vu",
-      "alert": "alerte",
-      "push": "poussée",
-      "merged": "fusion",
-      "conflict": "conflit",
-      "stack-replayed": "empilée rejouée"
-    },
-    "cases": {
-      "caption": "Chaque pull request, depuis le fichier de preuve de l’exécution",
-      "pendingBadge": "en cours",
-      "pending": "l’exécution n’est pas terminée ; ses chiffres viendront de son fichier de preuve.",
-      "columns": {
-        "pr": "pull request",
-        "team": "équipe",
-        "conflicts": "conflits",
-        "rework": "poussées de reprise",
-        "minutes": "minutes, de l’ouverture à la fusion",
-        "verdict": "verdict"
-      },
-      "teams": {
-        "team A": "équipe A",
-        "team B": "équipe B"
-      },
-      "verdicts": {
-        "pass": "réussi",
-        "fail": "échoué",
-        "replayed": "réussi, rejoué par le train"
-      },
-      "stackedOn": "empilée sur {pr}"
-    }
-  },
-  "release": {
-    "draftBadge": "Brouillon · 1.0 · non publié",
-    "navLabels": {
-      "v1": "1.0 (brouillon)",
-      "migration": "Migration (brouillon)"
-    },
-    "switchLanguage": {
-      "v1": "Read the draft in English",
-      "migration": "Read the migration in English"
-    },
-    "modelSource": "Disposé depuis {repo} {path} (copié le {date}) par @krizaka/architecture.",
-    "captions": {
-      "v1_c1": "Contexte du système (C1) : qui se sert de Krizaka Agents et ce qu’il atteint.",
-      "v1_c2": "Conteneurs, le cœur (C2) : le constructeur de sessions, les commandes, les trains, le coordinateur et le watchdog n’importent que les ports de service.",
-      "v1_adapters": "Conteneurs, les adaptateurs (C2) : chaque port a un adaptateur, et le fournisseur vit là.",
-      "v1_tower": "La tour : ce qui surveille les sessions, les trains et les alertes, et où regarde le fondateur.",
-      "v1_events": "Le flux d’événements : chaque producteur écrit un seul format d’événement, dans un seul puits, exporté en journaux OpenTelemetry."
-    },
-    "measures": {
-      "heading": "Les mesures avant et après",
-      "pending": "Pas encore mesuré : cette section attend la série d’alertes du ticket {issue}. Aucun chiffre n’est affiché avant qu’elle soit enregistrée.",
-      "names": {
-        "alertsPerDay": "alertes envoyées par jour",
-        "ctoWakeups": "réveils du CTO par jour",
-        "ciMinutes": "minutes de CI"
-      },
-      "recordedBy": "Enregistré par"
-    }
-  },
-  "migration": {
-    "sourceLabel": "Source du contrat : {repo} {file} · extrait du {date}",
-    "summary": {
-      "total": "alias au total",
-      "prefixRename": "renommages de préfixe d’organisation",
-      "providerToRole": "renommages fournisseur vers rôle"
-    },
-    "providerHeading": "Noms de fournisseurs déplacés vers des noms de rôle neutres",
-    "prefixHeading": "Préfixes d’organisation déplacés vers des préfixes de rôle",
-    "columns": {
-      "oldName": "Ancien nom",
-      "newName": "Nouveau nom de rôle",
-      "rolePrefix": "Préfixe de rôle"
-    }
+  "described": {
+    "as": "Ces pages décrivent Krizaka Agents au {day} ; sa dernière version publiée est la {release}."
   }
 }

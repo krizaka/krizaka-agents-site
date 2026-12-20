@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { footerFor } from "@krizaka/org";
 import { join } from "node:path";
 import { aiLook, allowedSourceFile, longCodeBlocks, problems } from "../scripts/publication-rules.mjs";
 import { repositoryLinks, refusedLinks } from "../scripts/check-links.mjs";
@@ -32,7 +33,7 @@ test("the rules catch what they must", () => {
       "in ~/.config",
       "run $(kz-config tools)",
       "in ~/.local/bin",
-      "tools/train-queue.py add",
+      `run ${["tools", "example.py"].join("/")}`,
       "http://localhost:3000/fr",
       "on 127.0.0.1",
       "bound to 0.0.0.0",
@@ -51,6 +52,7 @@ test("the rules catch what they must", () => {
       "call +1 (514) 555-0199",
       "H2X 1Y4",
       "SIN 046 454 286",
+      `https://www.facebook.com/${"12345".repeat(3)}1`,
       `card ${cardSample}`,
       `card ${cardSample.replaceAll(" ", "")}`,
     ],
@@ -71,6 +73,7 @@ test("the rules leave the honest sentences alone", () => {
     "Le 9 novembre à 18 h 20, puis à 18 h 30.",
     "Write to contact@krizaka.com or support@krizaka.com.",
     "The founder decides; the agents propose.",
+    footerFor("agents").social.map((s) => s.url).join(" "),
     '<polygon points="568,622 552.8352719385211,616.8979393553784"></polygon>',
   ])
     assert.deepEqual(problems(ok), [], ok);

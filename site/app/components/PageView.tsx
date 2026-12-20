@@ -6,11 +6,11 @@ import { PAGES, neighbours, readPage, type PageSlug } from "@/lib/pages";
 import { SITE_URL, SHARE_SIZE, shareImagePath } from "@/lib/site";
 import { stations } from "@/lib/flow";
 import { NAV_LABELS } from "@/lib/pages";
+import { described } from "@/lib/facts";
 import { piecesOf } from "@/lib/views";
 import WriteToUs from "./WriteToUs";
 import ViewFigure from "./ViewFigure";
 import MarginNav from "./MarginNav";
-import RunProof from "./RunProof";
 
 const WRITE_MARK = "<!--write-->";
 
@@ -83,10 +83,6 @@ function Stretch({ locale, html }: Readonly<{ locale: Locale; html: string }>) {
       after = piece.view;
       return <ViewFigure key={piece.view} locale={locale} id={piece.view} />;
     }
-    if ("run" in piece) {
-      after = piece.run;
-      return <RunProof key={piece.run} run={piece.run} labels={getMessages(locale).runProof} />;
-    }
     return <Prose key={`prose-after-${after}`} locale={locale} html={piece.html} />;
   });
 }
@@ -107,6 +103,19 @@ function PageFoot({ locale, slug }: Readonly<{ locale: Locale; slug: PageSlug }>
   );
 }
 
+/** Which state of Krizaka Agents the page describes: the day its facts were read, and its last release. */
+function Described({ locale }: Readonly<{ locale: Locale }>) {
+  const { day, iso, release } = described(locale);
+  const [before, after] = getMessages(locale).described.as.replace("{release}", release).split("{day}");
+  return (
+    <p className="kz-described">
+      {before}
+      <time dateTime={iso}>{day}</time>
+      {after}
+    </p>
+  );
+}
+
 export default function PageView({ locale, slug }: Readonly<{ locale: Locale; slug: string | undefined }>) {
   const t = getMessages(locale);
   const page = readPage(locale, entry(slug));
@@ -121,6 +130,7 @@ export default function PageView({ locale, slug }: Readonly<{ locale: Locale; sl
     />
     <article className="kz-article">
       <h1>{page.title}</h1>
+      <Described locale={locale} />
       <Stretch locale={locale} html={before} />
       {page.figure && <Flow locale={locale} caption={page.figure} />}
       {page.figure && <Stretch locale={locale} html={after} />}
