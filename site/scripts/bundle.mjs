@@ -49,7 +49,8 @@ function everyMinutes(source, id) {
   const [, n] = /^\*\/(\d+) \* \* \* \*$/.exec(json(source, "tools/data/schedules.json").schedules[id]?.cron) ?? [];
   return Number(n);
 }
-const closedSet = (values) => [...new Set(values)].sort();
+const byText = (a, b) => a.localeCompare(b, "en");
+const closedSet = (values) => [...new Set(values)].sort(byText);
 
 /** Every fact the pages may say, and where it is read. */
 const FACTS = {
@@ -107,7 +108,7 @@ async function modelOf(agents, org) {
   };
 }
 
-const keysAre = (value, keys) => Object.keys(value).sort().join() === [...keys].sort().join();
+const keysAre = (value, keys) => Object.keys(value).sort(byText).join() === [...keys].sort(byText).join();
 
 function elementProblem(e) {
   if (!Object.hasOwn(ELEMENTS, e.id)) return `model: ${e.id} is not an element the site may show`;
@@ -205,6 +206,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   try {
     console.log(JSON.stringify(await main(process.argv.slice(2))));
   } catch (error) {
-    console.error(`bundle: ${error.message}${error.cause ? ` (${error.cause.message})` : ""}`);
+    const cause = error.cause ? ` (${error.cause.message})` : "";
+    console.error(`bundle: ${error.message}${cause}`);
     process.exit(1);
   }
