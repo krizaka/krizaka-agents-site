@@ -38,7 +38,8 @@
   "overrides": {
     "@krizaka/ui": "$@krizaka/ui",
     "@krizaka/tokens": "$@krizaka/tokens",
-    "@krizaka/tailwind": "$@krizaka/tailwind"
+    "@krizaka/tailwind": "$@krizaka/tailwind",
+    "fast-xml-parser": "5.12.1"
   },
   "engines": {
     "node": ">=22"
