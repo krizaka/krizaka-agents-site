@@ -55,7 +55,7 @@ test("refuses each kind of internal, and leaves what the site does say", () => {
 
 test("no architecture view, runtime or private repository comes back", () => {
   const words = sourceTexts().filter(([path]) => PUBLIC_WORDS.some((dir) => path.startsWith(dir)));
-  assert.equal(words.length, 14, "six pages and the messages, in two languages");
+  assert.equal(words.length, 12, "five pages and the messages, in two languages");
   const pages = built() ? builtTexts() : [];
   const offenders = [...words, ...pages].flatMap(([path, text]) => internalKinds(text).map((kind) => `${path}: ${kind}`));
   assert.deepEqual(offenders, []);

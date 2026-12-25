@@ -38,7 +38,7 @@ test("the list catches the sentences it retires", () => {
 
 test("no page and no word of the site says what is retired", () => {
   const published = sourceTexts().filter(([f]) => /^(content|messages|data)\//.test(f));
-  assert.ok(published.length >= 16);
+  assert.ok(published.length >= 14);
   assert.deepEqual(offenders(published), []);
 });
 
@@ -47,10 +47,10 @@ test("no figure of Krizaka Agents is typed in a page: it comes from the bundle, 
   for (const [file, text] of sourceTexts().filter(([f]) => f.startsWith("content/"))) assert.doesNotMatch(text, typed, file);
 });
 
-test("every built page says which state of Krizaka Agents it describes", { skip: !built() }, () => {
+test("every built page after the home says which state of Krizaka Agents it describes", { skip: !built() }, () => {
   const { sources } = JSON.parse(readFileSync(join(root, "data", "bundle.lock.json"), "utf8"));
-  const pages = builtTexts().filter(([f]) => f.endsWith("index.html") && !f.includes("404") && !f.includes("_not-found"));
-  assert.equal(pages.length, 12);
+  const pages = builtTexts().filter(([f]) => /^out\/(?:fr\/)?(?:flow|rules|alerts|cockpit|proofs)\/index\.html$/.test(f));
+  assert.equal(pages.length, 10);
   for (const [file, html] of pages) {
     assert.ok(html.includes(`dateTime="${sources[0].date}"`), `${file}: the date`);
     assert.ok(flat(html).includes(sources[0].release), `${file}: the release`);

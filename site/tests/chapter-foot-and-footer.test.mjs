@@ -2,21 +2,21 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
-// Every page ends with a link to the next one in the nav order; the footer says who publishes the site, as on the validated boards.
+// Every page after the home ends with a link to the next one in the nav order; the footer says who publishes the site, as on the validated boards.
 const built = existsSync(new URL("../out/flow/index.html", import.meta.url));
 const out = (f) => new URL(`../out/${f}`, import.meta.url);
 const html = (f) => readFileSync(out(f), "utf8");
 const pagesSource = readFileSync(new URL("../lib/pages.ts", import.meta.url), "utf8");
 const slugs = [...pagesSource.slice(pagesSource.indexOf("PAGES = ["), pagesSource.indexOf("] as const")).matchAll(/slug: "([a-z]*)"/g)].map((m) => m[1]);
-const path = (locale, slug) => `${locale === "fr" ? "fr/" : ""}${slug ? `${slug}/` : ""}index.html`;
-const url = (locale, slug) => `${locale === "fr" ? "/fr" : ""}/${slug ? `${slug}/` : ""}`;
+const path = (locale, slug) => `${locale === "fr" ? "fr/" : ""}${slug}/index.html`;
+const url = (locale, slug) => `${locale === "fr" ? "/fr" : ""}/${slug}/`;
 const foot = (page) => /<nav[^>]*kz-page-foot[\s\S]*?<\/nav>/.exec(page)?.[0] ?? "";
 
-test("the nav order has six pages", () => assert.equal(slugs.length, 6));
+test("the nav order has five pages, the flow first", () => assert.deepEqual(slugs, ["flow", "rules", "alerts", "cockpit", "proofs"]));
 
 for (const locale of ["en", "fr"]) {
   slugs.forEach((slug, i) => {
-    test(`${locale}/${slug || "home"}: ends with the link to the next page, and the previous one`, { skip: !built }, () => {
+    test(`${locale}/${slug}: ends with the link to the next page, and the previous one`, { skip: !built }, () => {
       const nav = foot(html(path(locale, slug)));
       assert.match(nav, /^<nav[^>]*aria-label="[^"]+"/, "a named nav");
       const next = slugs[i + 1];

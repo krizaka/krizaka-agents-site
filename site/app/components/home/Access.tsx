@@ -1,5 +1,4 @@
 import { Button } from "@krizaka/ui/button";
-import { cn } from "@krizaka/ui/cn";
 import { getMessages, type Locale } from "@/lib/i18n";
 import { contactUrl } from "@/lib/site";
 
@@ -15,9 +14,9 @@ export function ContactButton({ locale }: Readonly<{ locale: Locale }>) {
 
 /** Who can use it today, in the page's own type. Its sentences break between them, never inside one.
     Gap 8 of Krizaka UI: no notice of a closed access that a public page can show. */
-export function AccessState({ sentences, className }: Readonly<{ sentences: readonly string[]; className?: string }>) {
+export function AccessState({ sentences }: Readonly<{ sentences: readonly string[] }>) {
   return (
-    <p className={cn("m-0 text-body-sm text-fg-secondary", className)}>
+    <p className="m-0 text-body-sm text-fg-secondary">
       {sentences.map((sentence, index) => (
         <span key={sentence}>
           {index > 0 && " "}

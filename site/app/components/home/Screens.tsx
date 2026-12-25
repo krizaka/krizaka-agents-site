@@ -32,6 +32,7 @@ function ScreenLabel({ id, children }: Readonly<{ id: string; children: string }
     </h3>
   );
 }
+/** Never through `cn`: it takes a text size and a text colour for two values of one thing, and drops the first. */
 const LINE = "mt-1.5 mb-0 max-w-[52ch] text-body-md text-fg-secondary";
 /** From 64rem, a screen spans the two lines both screens share. */
 const SCREEN = "min-w-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid";
@@ -62,8 +63,8 @@ export default function Screens({ words }: Readonly<{ words: Messages["home"]["s
           </div>
           <div className="min-w-0">
             <ScreenLabel id="ecran-web">{web.label}</ScreenLabel>
-            <p className={cn(LINE, "md:hidden")}>{web.lineColumn}</p>
-            <p className={cn(LINE, "max-md:hidden")}>{web.line}</p>
+            <p className={`${LINE} md:hidden`}>{web.lineColumn}</p>
+            <p className={`${LINE} max-md:hidden`}>{web.line}</p>
           </div>
         </div>
         {/* Between 48 and 64rem the phone has the page's whole width: its words sit beside it, on its last line. */}

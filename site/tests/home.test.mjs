@@ -71,20 +71,22 @@ test("the home has the same words in both languages", () => {
 async function picturesIn(page, block) {
   const seen = page.locator(`[data-media=${block}] img:visible`);
   await seen.first().scrollIntoViewIfNeeded();
-  const pictures = await seen.evaluateAll((list) =>
+  return seen.evaluateAll((list) =>
     Promise.all(list.map(async (one) => {
       await one.decode();
       return { source: new URL(one.currentSrc).pathname, alt: one.alt };
     })),
   );
-  return pictures;
 }
 
 test("each moment shows its console", skip, () =>
   withSite(async (open) => {
     const { steps } = catalogue("fr").home.path;
-    const showsOnly = async (page, moment, how) =>
-      assert.deepEqual(await picturesIn(page, "parcours"), [{ source: capture(moment, "wide", "dark"), alt: steps[moment].alt }], `${moment} ${how}`);
+    const showsOnly = async (page, moment, how) => {
+      const source = capture(moment, "wide", "dark");
+      await page.locator(`[data-media=parcours] img[src="${source}"]:visible`).waitFor();
+      assert.deepEqual(await picturesIn(page, "parcours"), [{ source, alt: steps[moment].alt }], `${moment} ${how}`);
+    };
     const page = await open({ path: "/fr/", colorScheme: "dark" });
     await showsOnly(page, "refused", "as the page opens");
     for (const moment of MOMENTS) {
@@ -214,6 +216,7 @@ test("the media never move the page", skip, () =>
         // The page as it was built, before any script: what a visitor sees at the first paint.
         const still = await open({ width, height, colorScheme, javaScriptEnabled: false });
         const first = await placesOf(still);
+        assert.equal(first.length, 4, `${where}: the path, the two screens and the refusal`);
         await still.context().close();
         const page = await open({ width, height, colorScheme });
         await page.locator("main video").first().waitFor({ state: "attached" });

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { addressOf, withSite } from "./built-site.mjs";
 
-// The docs layout: the six pages and the current page's sections in the left margin; the bar keeps the page when the language changes.
+// The docs layout: the five pages after the home and the current page's sections in the left margin; the bar keeps the page when the language changes.
 const built = existsSync(new URL("../out/flow/index.html", import.meta.url));
 const html = (f) => readFileSync(new URL(`../out/${f}`, import.meta.url), "utf8");
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
@@ -22,10 +22,10 @@ for (const [locale, prefix, current, sections] of [
   ["en", "flow/index.html", "The flow", 5],
   ["fr", "fr/proofs/index.html", "Preuves", 4],
 ]) {
-  test(`${locale}: the nav lists the six pages, marks the current one and lists its sections`, { skip: !built }, () => {
+  test(`${locale}: the nav lists the five pages, marks the current one and lists its sections`, { skip: !built }, () => {
     const page = html(prefix);
     const nav = /<nav[^>]*kz-margin-nav[\s\S]*?<\/nav>/.exec(page)?.[0] ?? "";
-    assert.equal((nav.match(/<a [^>]*href="[^"#]*"/g) ?? []).length, 6, "six pages");
+    assert.equal((nav.match(/<a [^>]*href="[^"#]*"/g) ?? []).length, 5, "five pages");
     assert.match(nav, new RegExp(`aria-current="page"[^>]*>${current}<`));
     assert.equal((nav.match(/href="#s\d+"/g) ?? []).length, sections, "its sections");
     assert.match(nav, /<button[^>]*aria-expanded/);

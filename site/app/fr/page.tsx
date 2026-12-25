@@ -1,4 +1,4 @@
-import Home, { homeMetadata } from "../components/home/Home";
+import Home, { homeMetadata } from "../components/home";
 
 export const generateMetadata = () => homeMetadata("fr");
 export default function Page() {

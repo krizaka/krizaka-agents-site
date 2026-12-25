@@ -64,7 +64,7 @@ function Refusals({ words }: Readonly<{ words: Messages["home"]["refuse"] }>) {
   );
 }
 
-/** The home of the validated boards (krizaka-internal#8080), section for section. Only its picker and its recordings run in the browser. */
+/** The home of the validated boards, section for section. Only its picker and its recordings run in the browser. */
 export default function Home({ locale }: Readonly<{ locale: Locale }>) {
   const { path, decide, screens, refuse, work, limits, closing, state } = getMessages(locale).home;
   return (
@@ -84,7 +84,9 @@ export default function Home({ locale }: Readonly<{ locale: Locale }>) {
       </Split>
       <Section id="contact" title={closing.title} lead={closing.lead}>
         <ContactButton locale={locale} />
-        <AccessState sentences={state} className="mt-5" />
+        <div className="mt-5">
+          <AccessState sentences={state} />
+        </div>
       </Section>
     </>
   );

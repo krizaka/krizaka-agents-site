@@ -119,8 +119,8 @@ test("the built pages are read without their scripts, whatever their case or clo
   assert.equal(withoutScripts("no script here"), "no script here");
 });
 
-test("the six pages exist in both languages", () => {
-  for (const file of ["what-it-is", "the-flow", "rules-that-say-no", "alerts-and-the-watchdog", "the-cockpit", "proofs"])
+test("the five pages after the home exist in both languages", () => {
+  for (const file of ["the-flow", "rules-that-say-no", "alerts-and-the-watchdog", "the-cockpit", "proofs"])
     for (const l of ["en", "fr"]) assert.ok(existsSync(join(root, "content/pages", `${file}.${l}.md`)), `${file}.${l}`);
 });
 

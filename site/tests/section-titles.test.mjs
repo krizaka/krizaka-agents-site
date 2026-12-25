@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { anchorSections, readPage } from "../lib/pages.ts";
+import { anchorSections, PAGES, readPage } from "../lib/pages.ts";
 import { addressOf, INNER_SLUGS, LOCALES } from "./built-site.mjs";
 import { built, root } from "./published-texts.mjs";
 
@@ -19,12 +19,13 @@ test("a section title is plain text: entities decoded, inline tags dropped, the 
 
 test("no section title of a real page holds an entity", () => {
   for (const locale of ["fr", "en"])
-    for (const s of readPage(locale, "").sections) assert.doesNotMatch(s.title, /&(#\d+|[a-z]+);/i, s.title);
+    for (const s of PAGES.flatMap(({ slug }) => readPage(locale, slug).sections)) assert.doesNotMatch(s.title, /&(#\d+|[a-z]+);/i, s.title);
 });
 
-/** The anchors the pages had before their titles became `h2`: an address someone kept still leads to its section. */
+/** The anchors of each page: those of the home are the ones its bar leads to; the others are older than their `h2`, and an address
+    someone kept still leads to its section. */
 const ANCHORS = {
-  "": { en: ["s1", "s2", "s3", "s4", "s-what-is-not-proven-yet"], fr: ["s1", "s2", "s3", "s4", "s-ce-qui-n-est-pas-encore-prouve"] },
+  "": ["parcours", "decide", "console-titre", "refus", "travail", "limites", "contact"],
   flow: ["s1", "s2", "s3", "s4", "s5"],
   rules: ["s1", "s2", "s3", "s4", "s5", "s6"],
   alerts: ["s1", "s2", "s3", "s4", "s5"],
@@ -41,7 +42,7 @@ test("every section is an h2 with its anchor", { skip: !built() }, () => {
       const levels = headings.map((one) => one.level);
       assert.equal(levels[0], 1, `${path}: the title first`);
       levels.slice(1).forEach((level, i) => assert.ok(level > 1 && level <= levels[i] + 1, `${path}: an h${levels[i]} is followed by an h${level}`));
-      assert.deepEqual(headings.filter((one) => one.level === 2).map((one) => one.id), ANCHORS[slug][locale] ?? ANCHORS[slug], path);
+      assert.deepEqual(headings.filter((one) => one.level === 2).map((one) => one.id), ANCHORS[slug], path);
     }
   }
 });

@@ -262,7 +262,7 @@ main {
   color: var(--kz-text-secondary);
 }
 
-/* ─── The first screen of the home (components/home/Home.tsx) ───
+/* ─── The first screen of the home (components/home/) ───
    Gap 3 of Krizaka UI: PageHero puts its `aside` above the title under 720 px (it was made for a picture), and keeps two columns down
    to 721 px. Here the aside is the lead, the state and the action: it stays after the title, and the two columns start where each
    sentence of the title holds on one line beside it. */
