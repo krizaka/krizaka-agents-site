@@ -33,7 +33,7 @@ son ticket à sa fusion : toute son histoire se lit dans l'ordre.
 
 ### § 5 — Ce qui reste à une personne
 
-L'argent, le juridique, l'irréversible, et les actions et les décisions que seul le fondateur peut prendre. Un ticket marqué d'un de ces
+L'argent, le juridique, l'irréversible, et les actions et les décisions que seule une personne peut prendre. Un ticket marqué d'un de ces
 cinq sujets n'est jamais démarré par la tour de contrôle : il attend une personne.
 
 ### § 6 — Un garde-fou ne voit que ce pour quoi il est écrit

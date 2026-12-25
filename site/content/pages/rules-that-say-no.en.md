@@ -32,7 +32,7 @@ ticket to its merge, so its whole story can be read in order.
 
 ### § 5 — What stays with a person
 
-Money, legal matters, anything irreversible, and the actions and decisions that only the founder can take. A ticket marked with one of
+Money, legal matters, anything irreversible, and the actions and decisions that only a person can take. A ticket marked with one of
 these five subjects is never started by the control tower: it waits for a person.
 
 ### § 6 — A guardrail only sees what it was written for

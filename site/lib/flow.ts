@@ -1,4 +1,4 @@
-/* The seven stations of the flow page (Fig. 1), each with the section of this site that tells it. */
+/* The seven stations drawn on the flow page, each with the section of this site that tells it. */
 import { localizedPath, type Locale } from "./i18n";
 
 const STATIONS: Record<Locale, readonly string[]> = {

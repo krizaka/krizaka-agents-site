@@ -1,57 +1,48 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { KrizakaLogo } from "@krizaka/ui";
 import { ThemeProvider, ThemeScript } from "@krizaka/ui/theme";
 import { SkipLink } from "@krizaka/ui/skip-link";
 import { cn } from "@krizaka/ui/cn";
 import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
-import { KRIZAKA_URL, BLOG_URL, contactUrl } from "@/lib/site";
-import { displayFace, monoFace, textFace } from "../fonts";
-import ThemeToggle from "./ThemeToggle";
-import FamilyFooterBlock from "./FamilyFooterBlock";
+import { PAGES, type PageSlug } from "@/lib/pages";
+import { contactUrl } from "@/lib/site";
+import { textFace, titleFace } from "../fonts";
+import SiteBar from "./SiteBar";
+import SiteFoot from "./SiteFoot";
 import "../globals.css";
 
-/* The root of one language (the two root layouts, app/(en) and app/fr, are this): the document, the Krizaka faces, the theme
-   (dark by default, persisted as `kz-theme`, no flash), the bar with the way back to krizaka.com's products and the blog
-   chapters, « Contact us » and the family footer. No form here, no offer: the one door is krizaka.com's contact form. */
+/** The ground of the product register (`--kz-surface-0`), for the browser's own bar: a meta cannot read a token. */
+const GROUNDS = [
+  { scheme: "light", colour: "#fbfbfa" },
+  { scheme: "dark", colour: "#111318" },
+];
+
+const addressesOf = (slug: PageSlug) => ({ en: localizedPath("en", `/${slug}`), fr: localizedPath("fr", `/${slug}`) });
+const [home, ...inner] = PAGES;
+
+/* The root of one language (the two root layouts, app/(en) and app/fr, are this): the document in the product register, the
+   theme of the system unless the visitor chose one (`kz-theme`, no flash), the bar and the publisher's footer. No form here,
+   no offer: the one door is krizaka.com's contact form. */
 export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale; children: ReactNode }>) {
   const t = getMessages(locale);
-  const other: Locale = locale === "en" ? "fr" : "en";
-  const company = `${KRIZAKA_URL}/${locale}`;
   return (
-    <html
-      lang={locale}
-      className={cn(textFace.variable, displayFace.variable, monoFace.variable, "h-full dark")}
-      suppressHydrationWarning
-    >
+    <html lang={locale} data-surface="product" className={cn(textFace.variable, titleFace.variable)} suppressHydrationWarning>
       <head>
-        <ThemeScript defaultMode="dark" />
-        <meta name="theme-color" content="#0d0d0f" />
+        <ThemeScript defaultMode="system" />
+        {GROUNDS.map(({ scheme, colour }) => (
+          <meta key={scheme} name="theme-color" media={`(prefers-color-scheme: ${scheme})`} content={colour} />
+        ))}
       </head>
       <body>
-        <ThemeProvider defaultMode="dark">
+        <ThemeProvider defaultMode="system">
           <SkipLink href="#content">{t.bar.skip}</SkipLink>
-          <header className="kz-bar">
-            <div className="kz-bar-row">
-              <Link href={localizedPath(locale, "/")} className="kz-brand">
-                <KrizakaLogo size={24} />
-                <span>{t.site.name}</span>
-              </Link>
-              <div className="kz-bar-links">
-                <a href={`${company}#products`}>{t.bar.products}</a>
-                <a className="kz-bar-write" href={contactUrl(locale)}>
-                  {t.contact.label}
-                </a>
-                <a href={`${BLOG_URL}/${locale === "fr" ? "fr/" : ""}`}>{t.bar.blog}</a>
-                <Link href={localizedPath(other, "/")} lang={other} hrefLang={other}>
-                  {t.bar.language}
-                </Link>
-                <ThemeToggle toLight={t.bar.themeToLight} toDark={t.bar.themeToDark} />
-              </div>
-            </div>
-          </header>
+          <SiteBar
+            locale={locale}
+            words={t.bar}
+            links={[{ href: contactUrl(locale), label: t.contact.label }]}
+            pages={[addressesOf(home.slug), ...inner.map((page) => addressesOf(page.slug))]}
+          />
           <main id="content">{children}</main>
-          <FamilyFooterBlock locale={locale} />
+          <SiteFoot locale={locale} />
         </ThemeProvider>
       </body>
     </html>

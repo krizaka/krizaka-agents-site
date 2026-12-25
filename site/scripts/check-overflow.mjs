@@ -8,6 +8,8 @@ import { createRequire } from "node:module";
 
 const WIDTHS = [360, 390, 768, 1024, 1440];
 const PATHS = ["", "flow", "rules", "alerts", "cockpit", "proofs"].flatMap((s) => [`/${s ? s + "/" : ""}`, `/fr/${s ? s + "/" : ""}`]);
+/** The one menu of the bar on a phone: its button shows under 768 px. */
+const BAR_MENU = "header button[aria-expanded]:visible";
 
 function measure() {
   const width = document.documentElement.clientWidth;
@@ -60,6 +62,11 @@ for (const theme of ["dark", "light"]) {
         for (const issue of await page.evaluate(measure)) problems.push(`${path} @${width} ${theme} (contents open): ${issue}`);
       }
       for (const issue of await page.evaluate(measure)) problems.push(`${path} @${width} ${theme}: ${issue}`);
+      if (width < 768) {
+        await page.click(BAR_MENU);
+        for (const issue of await page.evaluate(measure)) problems.push(`${path} @${width} ${theme} (menu open): ${issue}`);
+        await page.click(BAR_MENU);
+      }
       if (shots && (width === 390 || width === 1440))
         await page.screenshot({ path: `${shots}/${path.replaceAll("/", "") || "home"}-${width}-${theme}.png`, fullPage: true });
     }

@@ -1,13 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { extname, join } from "node:path";
-import { chromium } from "playwright";
+import { join } from "node:path";
 import { FILM_SIZES, FILM_STEPS, posterOf, sourcesOf, stepAt } from "../lib/film.ts";
 import { BEATS, TICKET, beatAt, flowsAt, worldAt } from "../film/world.mjs";
 import { COLUMNS, PRODUCTS as PRODUCTS_OF_LANES, PULL, STORY, TRACKER } from "../film/stage/board.mjs";
 import { problems } from "../scripts/publication-rules.mjs";
+import { withPage } from "./built-site.mjs";
 import { built, root } from "./published-texts.mjs";
 
 // The film of the home (krizaka-internal#7384): its files, its invented data, its captions, and how the built page plays it.
@@ -97,42 +96,8 @@ test("the alert runs its real way: the watchdog calls the tower, then the tower 
   assert.deepEqual(seen.filter(Boolean).map((one) => [one.from, one.to]), [["watchers", "tower"], ["tower", "sovkora-2"]]);
 });
 
-const KINDS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".webm": "video/webm", ".mp4": "video/mp4", ".woff2": "font/woff2" };
-
-/** The built site on the loopback; `asked` lists each address in the order the browser asked for it. */
-async function serveBuilt() {
-  const asked = [];
-  const server = createServer((request, response) => {
-    const { pathname } = new URL(request.url, "http://site");
-    asked.push(pathname);
-    const path = join(root, "out", pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-    if (!existsSync(path)) return response.writeHead(404).end();
-    const body = readFileSync(path);
-    const range = /bytes=(\d+)-(\d*)/.exec(request.headers.range ?? "");
-    const kind = { "Content-Type": KINDS[extname(path)] ?? "application/octet-stream", "Accept-Ranges": "bytes" };
-    if (!range) return response.writeHead(200, kind).end(body);
-    const [from, to] = [Number(range[1]), range[2] === "" ? body.length - 1 : Number(range[2])];
-    return response.writeHead(206, { ...kind, "Content-Range": `bytes ${from}-${to}/${body.length}` }).end(body.subarray(from, to + 1));
-  });
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  return { asked, url: `http://127.0.0.1:${server.address().port}`, stop: () => server.close() };
-}
-
-async function withHome({ path = "/", theme = "dark", width = 1440, height = 900, reducedMotion = "no-preference" }, check) {
-  const site = await serveBuilt();
-  const browser = await chromium.launch();
-  try {
-    const context = await browser.newContext({ viewport: { width, height }, reducedMotion });
-    await context.addInitScript((value) => localStorage.setItem("kz-theme", value), theme);
-    const page = await context.newPage();
-    page.setDefaultTimeout(10_000);
-    await page.goto(site.url + path, { waitUntil: "load" });
-    await check(page, site.asked);
-  } finally {
-    await browser.close();
-    site.stop();
-  }
-}
+/** The home on a computer in the dark theme, where nothing else is asked. */
+const withHome = (options, check) => withPage({ theme: "dark", ...options }, check);
 const films = (asked) => asked.filter((path) => /\.(webm|mp4)$/.test(path));
 const shownPoster = (page) => page.locator(".kz-film-poster img:visible").evaluate((img) => new URL(img.currentSrc || img.src).pathname);
 

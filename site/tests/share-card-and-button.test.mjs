@@ -37,12 +37,12 @@ test("the card of each language is its own image", { skip: !built() }, () => {
   assert.notDeepEqual(en, fr);
 });
 
-test("the home has the « Contact us » button above the § 1 heading, and every page ends with the invitation", { skip: !built() }, () => {
+test("the home has the « Contact us » button above its first section, and every page ends with the invitation", { skip: !built() }, () => {
   for (const [locale, label] of [["en", "Contact us"], ["fr", "Nous contacter"]]) {
     const home = readFileSync(pageFile(locale, ""), "utf8");
     const button = home.indexOf('data-write-to-us="top"');
-    const heading = home.indexOf("§ 1");
-    assert.ok(button > 0 && heading > 0 && button < heading, `${locale}: the button comes before § 1`);
+    const heading = home.indexOf('<h2 id="s1"');
+    assert.ok(button > 0 && heading > 0 && button < heading, `${locale}: the button comes before the first section`);
     assert.ok(home.slice(button, heading).includes(label), `${locale}: the button says ${label}`);
     for (const slug of SLUGS) {
       assert.ok(readFileSync(pageFile(locale, slug), "utf8").includes('data-write-to-us="end"'), `${locale}/${slug}: the invitation at the end`);

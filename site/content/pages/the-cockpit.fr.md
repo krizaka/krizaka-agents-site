@@ -10,7 +10,7 @@ ticket, qu'est-ce qui attend, qu'est-ce qui est cassé et depuis quand. Chaque t
 
 ### § 2 — La carte
 
-Au centre de la page, une carte. Le fondateur, la session CTO et la tour de contrôle tiennent sur un même tronc. En dessous, chaque
+Au centre de la page, une carte. Une personne, la session CTO et la tour de contrôle tiennent sur un même tronc. En dessous, chaque
 produit est un site, avec les équipes qui y travaillent et le ticket que chacune tient. Une pull request est un wagon sur la voie
 qui mène à la branche principale. Quand il se passe quelque chose, une lumière court le long des liens, de celui qui envoie à celui
 qui reçoit.

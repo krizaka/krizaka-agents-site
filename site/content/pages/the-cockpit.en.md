@@ -10,7 +10,7 @@ ticket, what is waiting, what is broken and since when. Every ticket and every p
 
 ### § 2 — The map
 
-The centre of the page is a map. The founder, the CTO session and the control tower stand on one trunk. Below it, each product
+The centre of the page is a map. A person, the CTO session and the control tower stand on one trunk. Below it, each product
 is a site, with the teams at work on it and the ticket each one holds. A pull request is a wagon on the track that leads to the main branch.
 When something happens, a light runs along the links, from who sent it to who receives it.
 

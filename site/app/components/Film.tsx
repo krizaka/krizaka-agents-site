@@ -78,7 +78,7 @@ function Moving({ words, onScreen, onStep }: MovingProps) {
           <source key={source.src} {...source} />
         ))}
       </video>
-      <button type="button" className="kz-icon-button kz-film-button" aria-label={wanted ? words.pause : words.play} onClick={() => setWanted(!wanted)}>
+      <button type="button" className="kz-film-button" aria-label={wanted ? words.pause : words.play} onClick={() => setWanted(!wanted)}>
         <Icon size={18} aria-hidden />
       </button>
     </>

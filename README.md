@@ -49,7 +49,7 @@ npm run film -- --from <krizaka-agents checkout>
 ### Work on it
 
 Node 22 or later. `npm run dev` serves the site; `npm run lint`, `npm test` and `npm run build` are the checks, all in `site/`. After a
-build, `npm test` also opens the built home in Playwright's Chromium.
+build, `npm test` also opens the built pages in Playwright's Chromium.
 The rules of the repository are in [AGENTS.md](AGENTS.md).
 
 ## Français

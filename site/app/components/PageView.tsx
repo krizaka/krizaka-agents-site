@@ -2,12 +2,10 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
 import Link from "next/link";
-import { ChapterFoot } from "@krizaka/ui/chapter";
-import "@krizaka/ui/blocks.css"; // the styles of ChapterFoot
-import { PAGES, neighbours, readPage, type PageSlug } from "@/lib/pages";
+import { Page } from "@krizaka/ui/page";
+import { NAV_LABELS, PAGES, neighbours, readPage, type PageSlug } from "@/lib/pages";
 import { SITE_URL, SHARE_SIZE, shareImagePath } from "@/lib/site";
 import { stations } from "@/lib/flow";
-import { NAV_LABELS } from "@/lib/pages";
 import { described } from "@/lib/facts";
 import Film from "./Film";
 import WriteToUs from "./WriteToUs";
@@ -83,19 +81,25 @@ function Prose({ locale, html }: Readonly<{ locale: Locale; html: string }>) {
   });
 }
 
+/** The page before and the page after, at the foot of each page. */
 function PageFoot({ locale, slug }: Readonly<{ locale: Locale; slug: PageSlug }>) {
-  const t = getMessages(locale);
-  const link = (target: PageSlug | null) =>
-    target === null ? undefined : { title: NAV_LABELS[locale][target], href: localizedPath(locale, `/${target}`) };
+  const t = getMessages(locale).pageFoot;
   const { previous, next } = neighbours(slug);
+  const links = [
+    { rel: "prev", target: previous, label: t.previous },
+    { rel: "next", target: next, label: t.next },
+  ];
   return (
-    <ChapterFoot
-      label={t.chapterFoot.label}
-      labels={{ previous: t.chapterFoot.previous, next: t.chapterFoot.next }}
-      previous={link(previous)}
-      next={link(next)}
-      linkAs={Link}
-    />
+    <nav aria-label={t.label} className="kz-page-foot">
+      {links.map(({ rel, target, label }) =>
+        target === null ? null : (
+          <Link key={rel} href={localizedPath(locale, `/${target}`)} rel={rel}>
+            <span>{label}</span>
+            {NAV_LABELS[locale][target]}
+          </Link>
+        ),
+      )}
+    </nav>
   );
 }
 
@@ -117,22 +121,22 @@ export default function PageView({ locale, slug }: Readonly<{ locale: Locale; sl
   const page = readPage(locale, entry(slug));
   const [before, after] = page.figure ? page.html.split("<!--figure-->") : [page.html, ""];
   return (
-    <div className="kz-doc">
-    <MarginNav
-      label={t.bar.pages}
-      contents={t.bar.contents}
-      pages={PAGES.map((p) => ({ href: localizedPath(locale, `/${p.slug}`), label: NAV_LABELS[locale][p.slug], current: p.slug === page.slug }))}
-      sections={page.sections}
-    />
-    <article className="kz-article">
-      <h1>{page.title}</h1>
-      {!page.html.includes(DESCRIBED_MARK) && <Described locale={locale} />}
-      <Prose locale={locale} html={before} />
-      {page.figure && <Flow locale={locale} caption={page.figure} />}
-      {page.figure && <Prose locale={locale} html={after} />}
-      <WriteToUs locale={locale} invite />
-      <PageFoot locale={locale} slug={page.slug} />
-    </article>
-    </div>
+    <Page className="kz-doc">
+      <MarginNav
+        label={t.bar.pages}
+        contents={t.bar.contents}
+        pages={PAGES.map((p) => ({ href: localizedPath(locale, `/${p.slug}`), label: NAV_LABELS[locale][p.slug], current: p.slug === page.slug }))}
+        sections={page.sections}
+      />
+      <article className="kz-article">
+        <h1>{page.title}</h1>
+        {!page.html.includes(DESCRIBED_MARK) && <Described locale={locale} />}
+        <Prose locale={locale} html={before} />
+        {page.figure && <Flow locale={locale} caption={page.figure} />}
+        {page.figure && <Prose locale={locale} html={after} />}
+        <WriteToUs locale={locale} invite />
+        <PageFoot locale={locale} slug={page.slug} />
+      </article>
+    </Page>
   );
 }

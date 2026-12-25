@@ -16,11 +16,12 @@ export const PAGES = [
 ] as const;
 export type PageSlug = (typeof PAGES)[number]["slug"];
 
-/** A § section of a page: its anchor, its number in the margin (null for an unnumbered heading) and its text. */
-export type Section = { id: string; n: number | null; title: string };
+/** A section of a page: its anchor and its text. */
+export type Section = { id: string; title: string };
 export type Page = { slug: PageSlug; title: string; description: string; html: string; figure: string | null; sections: Section[] };
 
-const FIGURE = /<p><em>(Fig\. 1[\s\S]*?)<\/em><\/p>/;
+/** The caption of a page's figure; « Fig. 1 — » says where the source draws it, and is not shown. */
+const FIGURE = /<p><em>Fig\. 1 — ([\s\S]*?)<\/em><\/p>/;
 
 /** Parses YAML frontmatter (`title` and `description`) from a page markdown file. */
 export function parseFrontmatter(source: string) {
@@ -29,12 +30,12 @@ export function parseFrontmatter(source: string) {
   return { title: JSON.parse(m[1]) as string, description: JSON.parse(m[2]) as string, body: m[3] };
 }
 
-/** Renders markdown body to HTML, wrapping tables in scrollable Cahier containers and numbering `§` headings. */
+/** Renders markdown body to HTML, wrapping tables in a scroller and giving each section its title and its anchor. */
 export function renderMarkdownBody(body: string): { html: string; sections: Section[] } {
   const withTables = (marked.parse(body, { async: false }) as string)
     .replaceAll("<table>", '<div class="kz-table-scroll"><table class="kz-table">')
     .replaceAll("</table>", "</table></div>");
-  return numberHeadings(withTables);
+  return anchorSections(withTables);
 }
 
 /* marked escapes exactly these five characters, so these five are all a heading can hold; `&amp;` is decoded last. */
@@ -57,15 +58,15 @@ const plainText = (html: string) => ENTITIES.reduce((t, [from, to]) => t.replace
 
 const HEADING = /<h3>(?:§ (\d+) — )?([\s\S]*?)<\/h3>/g;
 
-/** The « § N — » of a heading moves into the margin: the heading keeps its text, gets an anchor and a `data-n` the styles draw. */
-export function numberHeadings(html: string): { html: string; sections: Section[] } {
+/** The sections of a page: a heading of the source becomes an `h2` under the page's title, and its « § N — » becomes its anchor
+    (`#s1`), never a word on the page. An unnumbered heading is anchored by its words. */
+export function anchorSections(html: string): { html: string; sections: Section[] } {
   const sections: Section[] = [];
   const out = html.replace(HEADING, (_all, n: string | undefined, title: string) => {
     const text = plainText(title);
     const id = n ? `s${n}` : `s-${slugOf(text)}`;
-    sections.push({ id, n: n ? Number(n) : null, title: text });
-    const marker = n ? ` data-n="§ ${n}"` : "";
-    return `<h3 id="${id}"${marker}>${title}</h3>`;
+    sections.push({ id, title: text });
+    return `<h2 id="${id}">${title}</h2>`;
   });
   return { html: out, sections };
 }
@@ -79,13 +80,12 @@ export function readPage(locale: Locale, slug: PageSlug): Page {
   const { title, description, body } = parseFrontmatter(
     fillFacts(readFileSync(join(process.cwd(), "content", "pages", `${entry.file}.${locale}.md`), "utf8")),
   );
-  const numbered = renderMarkdownBody(body);
-  const html = numbered.html;
+  const { html, sections } = renderMarkdownBody(body);
   const caption = FIGURE.exec(html);
-  return { slug, title, description, html: caption ? html.replace(FIGURE, "<!--figure-->") : html, figure: caption ? caption[1] : null, sections: numbered.sections };
+  return { slug, title, description, html: caption ? html.replace(FIGURE, "<!--figure-->") : html, figure: caption ? caption[1] : null, sections };
 }
 
-/** The title of a page in the bar: its first words, short. */
+/** The title of a page in the margin and at the foot of its neighbours: its first words, short. */
 export const NAV_LABELS: Record<Locale, Record<PageSlug, string>> = {
   en: { "": "What it is", flow: "The flow", rules: "Rules that say no", alerts: "Alerts", cockpit: "The console", proofs: "Proofs" },
   fr: { "": "Ce que c'est", flow: "Le flux", rules: "Règles qui disent non", alerts: "Alertes", cockpit: "La console", proofs: "Preuves" },
