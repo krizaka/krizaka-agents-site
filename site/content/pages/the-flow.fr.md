@@ -17,8 +17,6 @@ plus tôt quand il se passe quelque chose : elle lit ses messages, prend les tic
 relectures attendues. Elle ne réveille un agent que pour ce qu'aucune règle ne peut décider, et cet agent n'écrit jamais lui-même
 le correctif.
 
-<!--view:agents_containers-->
-
 ### § 3 — Une session, un ticket
 
 Une session n'a pas d'écran. Elle a un ticket, une consigne générée à partir de ce ticket, sa propre copie de travail et des
@@ -28,11 +26,9 @@ exécution, un lien ou une capture.
 
 ### § 4 — La relecture, puis la file de fusion de GitHub
 
-La pull request de Krizaka Agents ou d'un de nos produits ouverts attend une relecture : d'abord par du code, puis par un agent en lecture
+La pull request de Krizaka Agents, de Verikora ou de Sovkora attend une relecture : d'abord par du code, puis par un agent en lecture
 seule qui n'a pas écrit le changement. Le verdict vaut pour cette version exacte du code. Un changement sensible (la sécurité, une
 version publiée, un workflow) est jugé par la session CTO. Nos autres dépôts fusionnent sur des contrôles verts, sans relecture.
-
-<!--view:pr_life-->
 
 Un changement accepté part dans la file de fusion de GitHub, là où le dépôt en a une : les contrôles sont rejoués sur le vrai
 mélange avec la branche principale. Un changement que la file renvoie n'y retourne pas tel quel : il lui faut une nouvelle version.

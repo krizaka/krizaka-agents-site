@@ -33,6 +33,11 @@ const INTERNAL_PATTERNS = [
 ];
 /** The private repositories: the harness (a link to it) and the private issue repositories (their name anywhere). */
 const PRIVATE_REPOSITORY_PATTERNS = [/github\.com\/krizaka\/krizaka-agents(?![\w-])/i, /\bkrizaka-(?:internal|restricted)\b/i];
+/** The repositories a page may link to: the ones that stay public in krizaka/.github `repos.json`. A product's is never one of
+    them, its code turns private; scripts/check-links.mjs then opens each one as a visitor would. */
+export const PUBLIC_REPOSITORIES = new Set(["krizaka/krizaka-ui", "krizaka/krizaka-blog"]);
+/** The repositories a text links to, as `owner/name`, once each; the page of an organisation names none. */
+export const linkedRepositories = (text) => [...new Set([...text.matchAll(/https:\/\/github\.com\/([\w-]+\/[\w.-]+)/g)].map(([, repository]) => repository.toLowerCase()))];
 /** The only addresses a page may show. */
 const PUBLIC_EMAILS = new Set(["contact@krizaka.com", "support@krizaka.com"]);
 /** The company's own accounts, as its data names them: the number in one's address is public, and is no card number. */
@@ -99,7 +104,7 @@ export const problems = (text) => RULES.filter((r) => r.test(text)).map((r) => r
 export const aiLook = (text) => [...new Set((text.match(AI_LOOK_WORDS) ?? []).map((w) => w.toLowerCase()))];
 
 /** Rule 1 of the plan, the part a public repository can check alone: what a source file of the pages may be. */
-export const SOURCE_TYPES = /** @type {const} */ ([".mdx", ".md", ".json", ".c4", ".ts", ".tsx", ".css", ".svg", ".png", ".webp", ".txt"]);
+export const SOURCE_TYPES = /** @type {const} */ ([".mdx", ".md", ".json", ".ts", ".tsx", ".css", ".svg", ".png", ".webp", ".txt"]);
 export const allowedSourceFile = (path) => path.endsWith("/CNAME") || SOURCE_TYPES.some((ext) => path.endsWith(ext));
 
 /** A fenced code block of a page longer than 8 lines is a copy, unless it is marked `illustrative` (```ts illustrative). */

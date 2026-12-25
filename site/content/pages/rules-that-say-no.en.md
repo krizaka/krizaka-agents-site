@@ -23,7 +23,7 @@ A guardrail refuses and says why. The cheapest check comes first, so a mistake c
 
 {{denyRules}} rules close the way to what no session needs: the vault of secrets, the settings that hold the rules themselves,
 personal folders, deleting a folder by force, rewriting the published history. {{hooks}} hooks stand around the
-rest. Both lists are data in one file, checked like code.
+rest.
 
 ### § 4 — A refusal leaves a trace
 

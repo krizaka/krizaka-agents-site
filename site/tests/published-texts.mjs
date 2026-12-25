@@ -1,11 +1,11 @@
-/* What the site publishes, as texts to check: the sources of the pages (content, messages, lib, app, views, the bundle) and, once built, every
+/* What the site publishes, as texts to check: the sources of the pages (content, messages, lib, app, the bundle) and, once built, every
    file of out/ (the words of the page, not the Next runtime's inline scripts). Shared by the publication checks. */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 export const root = new URL("..", import.meta.url).pathname;
-export const SOURCE_DIRS = ["content", "messages", "lib", "app", "views", "data"];
-const TEXT_SOURCE = /\.(md|mdx|json|c4|ts|tsx|css|txt|svg)$/;
+export const SOURCE_DIRS = ["content", "messages", "lib", "app", "data"];
+const TEXT_SOURCE = /\.(md|mdx|json|ts|tsx|css|txt|svg)$/;
 
 export const walk = (dir) =>
   readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));

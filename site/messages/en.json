@@ -50,21 +50,6 @@
     "label": "Fig. 1",
     "flow": "From ticket to alert, seven stations"
   },
-  "views": {
-    "scrollCue": "Scroll sideways to see the whole drawing, or read it in words below.",
-    "words": {
-      "summary": "The diagram in words",
-      "elements": "Elements",
-      "relations": "Relations",
-      "steps": "Steps, in order"
-    },
-    "captions": {
-      "agents_context": "Krizaka Agents stands between a ticket and a merged pull request: a person decides, GitHub keeps the truth.",
-      "agents_containers": "The parts that carry a ticket to its merge. Only the sessions, the CTO session and the reviewer run on a model; the rest is ordinary code.",
-      "pr_life": "A ticket reaches the main branch in nine steps; it can be refused at several of them.",
-      "alert_life": "An alert stays in one table until a proof closes it."
-    }
-  },
   "described": {
     "as": "These pages describe Krizaka Agents as of {day}; its last release is {release}."
   },

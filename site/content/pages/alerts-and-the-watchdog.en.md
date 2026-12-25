@@ -16,15 +16,13 @@ requires a proof: what shows it is fixed. The same problem seen twice stays one 
 Taking an alert is not a way to bury it: after {{ackHours}} hours, one that is still not resolved opens again. And one that stays open for {{staleDays}}
 days with nobody on it is itself reported.
 
-<!--view:alert_life-->
-
 ### § 3 — Three routes, so the right reader sees it
 
 - **The CTO session, at once.** The few cases that cannot wait, such as a control tower that no longer answers or the same failure on many pull requests.
 - **The control tower.** A change stopped on its way to the main branch, or one that waits for its review.
 - **The hourly digest.** Everything else, gathered in one summary per line of work rather than one interruption each.
 
-The route of each kind of alert is written in a file, not chosen on the spot.
+The route of each kind of alert is decided in advance, not chosen on the spot.
 
 ### § 4 — The watchdog reads, it does not repair
 

@@ -14,8 +14,8 @@
 
 ```bash
 (cd site && npm run lint)   # types, then the bundle against its lock
-(cd site && npm run test)   # lays the views out, then node --test
-(cd site && npm run build)  # lays the views out, then next build (a static export in site/out)
+(cd site && npm run test)   # node --test
+(cd site && npm run build)  # next build (a static export in site/out)
 ```
 
 - `npm run dev` (`next dev`) serves the site locally.
@@ -33,7 +33,7 @@
 - Type errors with a stable code, mapped to HTTP once; user messages come from the catalogues.
 - What the site takes from krizaka-agents (private) is the bundle: `site/data/bundle/` and its lock `site/data/bundle.lock.json`, written only by `node scripts/bundle.mjs sync --from <krizaka-agents checkout>`. The factory runs it and opens the pull request; no workflow here holds a secret for it.
 - A figure about Krizaka Agents is never typed: a page writes `{{name}}`, a key of `facts.json`; an unknown one stops the build.
-- The four architecture views are `site/views/views.c4` (English) and `fr.json`, over the bundle's model; `scripts/views.mjs` lays them out at build into `site/.generated/`. A page places one with `<!--view:<id>-->` (ids in `site/lib/views.ts`).
+- The pages say what Krizaka Agents does, never how it is built: no architecture view, runtime, package or file of it, and no link to a repository outside `PUBLIC_REPOSITORIES` (`site/scripts/publication-rules.mjs`); `site/tests/public-no-internals.test.mjs` refuses them.
 - The film of the home (`site/public/film/`) is written only by `npm run film -- --from <krizaka-agents checkout>` (`site/film/`): the real console with the invented data of `site/film/world.mjs`, never a live, drawn or generated picture of it; around it, GitHub cards redrawn in code (`site/film/stage/github.mjs`) with the invented cards of `board.mjs`, never a real ticket, logo or avatar. Its captions are messages, timed by `site/film/story.json`.
 - The console's stills and loops (`site/public/media/`, named by `site/lib/media.ts`) are written only by `node film/stills.mjs` and `node film/loops.mjs`, each with `--from <krizaka-agents checkout>`: the real console, answered with the demo data of `site/film/demo-world.mjs`, which names nothing of ours.
 - Hierarchy: this root file holds the rules of the whole repository; a sub-folder with its own rules adds a local `AGENTS.md` that says only what differs there. The nearest file wins.
@@ -41,7 +41,7 @@
 ## Guard-rails & known pitfalls (read before coding)
 
 - The checks are the judge ([ADR-015](https://github.com/krizaka/krizaka-internal/blob/main/docs/adr/.github/ADR-015-ai-code-audit-measured-and-enforced.md), [guards](https://github.com/krizaka/.github/blob/main/docs/standards/guards.md)): never `--no-verify`, never a new `eslint-disable`, never a raised ratchet or baseline; a rule is never silenced to get green.
-- Never edit `site/data/` by hand: the lint compares each file with the lock and runs the privacy gate. A new fact or element is first a line of `FACTS` or `ELEMENTS` in `site/scripts/bundle.mjs`, read by a person: it becomes public.
+- Never edit `site/data/` by hand: the lint compares each file with the lock and runs the privacy gate. A new fact is first a line of `FACTS` in `site/scripts/bundle.mjs`, read by a person: it becomes public.
 - Never soften a sentence that krizaka-agents no longer proves: remove it, and add it to `site/tests/retired-claims.test.mjs`.
 - Keep workflow tokens read-only by default; every `uses:` stays pinned by full commit SHA and the org workflow pins move only with krizaka/.github.
 - Start a fix with a failing test; every bug gets its guard; the journey (end to end) proves the feature.
