@@ -7,6 +7,10 @@
     "label": "Main navigation",
     "skip": "Skip to content",
     "home": "Krizaka Agents, home",
+    "path": "The path",
+    "decide": "Who decides",
+    "console": "The console",
+    "limits": "Limits",
     "theme": "Change the theme",
     "language": "Language",
     "open": "Open the menu",
@@ -53,19 +57,131 @@
   "described": {
     "as": "These pages describe Krizaka Agents as of {day}; its last release is {release}."
   },
-  "film": {
-    "label": "The console of Krizaka Agents: one ticket, from the GitHub board to its merge",
-    "about": "The real console and the way we really name things; the tickets and the figures are invented.",
-    "play": "Play the film",
-    "pause": "Pause the film",
-    "steps": {
-      "ready": "A ticket is ready on the GitHub board.",
-      "team": "The control tower takes it and starts a team.",
-      "refuse": "A check refuses it; the team corrects.",
-      "alert": "An alert opens, with its owner.",
-      "resolved": "The cause is fixed: the alert closes.",
-      "review": "Another agent reviews and accepts.",
-      "merge": "The pull request merges on GitHub."
+  "home": {
+    "meta": {
+      "title": "Krizaka Agents: agents that ship, a person who decides"
+    },
+    "hero": {
+      "title": [
+        "Agents that ship.",
+        "A person who decides."
+      ],
+      "lead": "For the team that already lets a coding agent propose changes. What cannot be undone waits for a person."
+    },
+    "state": [
+      "In development, used in-house.",
+      "Access is by invitation: write to us."
+    ],
+    "path": {
+      "title": "The path of one change.",
+      "label": "The four moments of the path",
+      "caption": "The real console of Krizaka Agents. The products, the teams, the tickets, the stage names and the figures are demo examples.",
+      "steps": {
+        "session": {
+          "title": "A session takes a ticket.",
+          "line": "One ticket, one session, its own working copy.",
+          "alt": "The console’s map: three demo products, Shop, Booking and Docs. Under Booking, the team booking-1 holds ticket 112 and starts its work.",
+          "altPhone": "The console’s map, for the demo product Booking: the team booking-1 holds ticket 112 and starts its work. Pull request 38 waits on the track that leads to the main branch."
+        },
+        "refused": {
+          "title": "A check refuses its change.",
+          "line": "The pull request, that is the proposed change, leaves the track. The session fixes it.",
+          "alt": "The same map: under Booking, pull request 41 is framed in red, set under the track that leads to the main branch.",
+          "altPhone": "The same map, for Booking: pull request 41 is framed in red, set under the track that leads to the main branch."
+        },
+        "review": {
+          "title": "Another agent reviews.",
+          "line": "It did not write the change. It answers accepted, or to redo.",
+          "alt": "The same map: above the products, a reviewer holds pull request 41 of Booking, which is back on the track.",
+          "altPhone": "The same map, for Booking: the team booking-1 is in review, and pull request 41 is back on the track."
+        },
+        "merged": {
+          "title": "The change is merged.",
+          "line": "Its checks are green: it joins the main branch.",
+          "alt": "The same map: Booking counts eight tasks done out of eight, and pull request 41 is no longer on the track.",
+          "altPhone": "The same map, for Booking: eight tasks done out of eight, and pull request 41 is no longer on the track."
+        }
+      }
+    },
+    "decide": {
+      "title": "What stays with a person.",
+      "lead": "Agents propose. Some decisions are never handed to them.",
+      "rows": [
+        "Money, legal matters, accounts and anything that cannot be undone stay with a person.",
+        "A ticket that carries one of these subjects is never started automatically: it waits for a person.",
+        "A session proposes; it never merges its own change.",
+        "The console shows the work and changes nothing: no session, no pull request, no alert."
+      ]
+    },
+    "screens": {
+      "title": "The console, in motion.",
+      "lead": "One web page, the same on a computer and on a phone. Krizaka Agents has no phone app and no macOS app.",
+      "web": {
+        "label": "Web",
+        "line": "On a computer, three products side by side. A check refuses change 41; the session fixes it, another agent reviews, the change is merged.",
+        "lineColumn": "On a computer, seen close up: one of the products. A check refuses change 41; the session fixes it, another agent reviews, the change is merged.",
+        "alt": "A recording of the console on a computer: three demo products, Shop, Booking and Docs. Under Booking, a team takes a ticket; its pull request 41 is refused and leaves the track, comes back, is reviewed by another agent, then merged.",
+        "altColumn": "A recording of the console on a computer, for the demo product Booking: a team takes a ticket; its pull request 41 is refused and leaves the track, comes back, is reviewed, then merged."
+      },
+      "phone": {
+        "label": "Phone",
+        "line": "At the size of a phone screen, the products go one under the other; change 41 follows the same track.",
+        "alt": "A recording of the console at the size of a phone screen: the demo products Shop, Booking and Docs one under the other. Under Booking, pull request 41 is refused and leaves the track, comes back, then is merged."
+      },
+      "caption": "Recordings of the real console. The products, the teams, the tickets, the stage names and the figures are demo examples. Time is sped up.",
+      "pause": "Pause the recording",
+      "play": "Play the recording"
+    },
+    "refuse": {
+      "title": "Where a change can be refused.",
+      "lead": "The cheapest check runs first: an error can be met on the machine, before GitHub.",
+      "label": "The five places of a refusal",
+      "pairs": [
+        [
+          "At every action of a session",
+          "Printing a secret, copying a repository or forcing a push: refused before it leaves."
+        ],
+        [
+          "When the session hands in its work",
+          "Each result the ticket promises comes with its proof. No proof, refused."
+        ],
+        [
+          "Before the push",
+          "Format, secrets and the quick checks of what changed run on the machine."
+        ],
+        [
+          "On GitHub",
+          "The required checks run on the pull request."
+        ],
+        [
+          "At review",
+          "On Verikora and Sovkora, an agent that did not write the change answers accepted or to redo."
+        ]
+      ],
+      "note": "A refusal says why, and what to do next.",
+      "caption": "The same refusal, in the console’s list of tracks. Demo data.",
+      "alt": "The console: for the demo product Booking, pull request 38 waits for its turn on the track to the main branch; pull request 41 is off the track, marked in red."
+    },
+    "work": {
+      "title": "Already at work.",
+      "rows": [
+        "We build Verikora, Folioviv, Sovkora and Kridoc with Krizaka Agents.",
+        "Our interface library and our blog go through it too."
+      ]
+    },
+    "limits": {
+      "title": "What is neither proven nor offered.",
+      "rows": [
+        "What it saves in time or money: we publish no measure of it.",
+        "It works with one coding agent. With another, nothing is proven.",
+        "Access stays by invitation until our goal is reached. No date is promised.",
+        "No set-up for your team is offered today.",
+        "Its console exists in English only."
+      ]
+    },
+    "closing": {
+      "title": "How far do you let your agents go?",
+      "lead": "A question about the method, or about access?"
     }
   }
 }

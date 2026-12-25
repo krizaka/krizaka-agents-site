@@ -7,6 +7,10 @@
     "label": "Navigation principale",
     "skip": "Aller au contenu",
     "home": "Krizaka Agents, accueil",
+    "path": "Le parcours",
+    "decide": "Qui décide",
+    "console": "La console",
+    "limits": "Limites",
     "theme": "Changer de thème",
     "language": "Langue",
     "open": "Ouvrir le menu",
@@ -53,19 +57,131 @@
   "described": {
     "as": "Ces pages décrivent Krizaka Agents au {day} ; sa dernière version publiée est la {release}."
   },
-  "film": {
-    "label": "La console de Krizaka Agents : un ticket, du tableau GitHub à sa fusion",
-    "about": "La vraie console et notre vraie façon de nommer ; les tickets et les chiffres sont inventés.",
-    "play": "Lancer le film",
-    "pause": "Mettre le film en pause",
-    "steps": {
-      "ready": "Un ticket est prêt sur le tableau GitHub.",
-      "team": "La tour de contrôle le prend et lance une équipe.",
-      "refuse": "Un contrôle le refuse ; l'équipe corrige.",
-      "alert": "Une alerte s'ouvre, avec son responsable.",
-      "resolved": "La cause est réparée : l'alerte se ferme.",
-      "review": "Un autre agent relit et accepte.",
-      "merge": "La pull request est fusionnée sur GitHub."
+  "home": {
+    "meta": {
+      "title": "Krizaka Agents : des agents qui livrent, une personne qui décide"
+    },
+    "hero": {
+      "title": [
+        "Des agents qui livrent.",
+        "Une personne qui décide."
+      ],
+      "lead": "Pour l’équipe qui laisse déjà un agent de code proposer des changements. Ce qui ne se défait pas attend une personne."
+    },
+    "state": [
+      "En développement, utilisé chez nous.",
+      "Accès sur invitation : écrivez-nous."
+    ],
+    "path": {
+      "title": "Le parcours d’un changement.",
+      "label": "Les quatre moments du parcours",
+      "caption": "La console réelle de Krizaka Agents, en anglais. Les produits, les équipes, les tickets, les étapes et les chiffres sont des exemples de démonstration.",
+      "steps": {
+        "session": {
+          "title": "Une session prend un ticket.",
+          "line": "Un ticket, une session, sa propre copie de travail.",
+          "alt": "La carte de la console : trois produits de démonstration, Shop, Booking et Docs. Sous Booking, l’équipe booking-1 tient le ticket 112 et commence son travail.",
+          "altPhone": "La carte de la console, pour le produit de démonstration Booking : l’équipe booking-1 tient le ticket 112 et commence son travail. La pull request 38 attend sur la voie qui mène à la branche principale."
+        },
+        "refused": {
+          "title": "Un contrôle refuse son changement.",
+          "line": "La pull request, c’est-à-dire la proposition de changement, quitte la voie. La session corrige.",
+          "alt": "La même carte : sous Booking, la pull request 41 est encadrée de rouge, posée sous la voie qui mène à la branche principale.",
+          "altPhone": "La même carte, pour Booking : la pull request 41 est encadrée de rouge, posée sous la voie qui mène à la branche principale."
+        },
+        "review": {
+          "title": "Un autre agent relit.",
+          "line": "Il n’a pas écrit le changement. Il répond accepté, ou à reprendre.",
+          "alt": "La même carte : au-dessus des produits, un relecteur porte la pull request 41 de Booking, qui est revenue sur la voie.",
+          "altPhone": "La même carte, pour Booking : l’équipe booking-1 est en relecture, et la pull request 41 est revenue sur la voie."
+        },
+        "merged": {
+          "title": "Le changement est fusionné.",
+          "line": "Ses contrôles sont verts : il rejoint la branche principale.",
+          "alt": "La même carte : Booking compte huit tâches faites sur huit, et la pull request 41 n’est plus sur la voie.",
+          "altPhone": "La même carte, pour Booking : huit tâches faites sur huit, et la pull request 41 n’est plus sur la voie."
+        }
+      }
+    },
+    "decide": {
+      "title": "Ce qui reste à une personne.",
+      "lead": "Les agents proposent. Certaines décisions ne leur sont jamais confiées.",
+      "rows": [
+        "L’argent, le juridique, les comptes et tout ce qui ne se défait pas restent à une personne.",
+        "Un ticket qui porte un de ces sujets n’est jamais démarré automatiquement : il attend une personne.",
+        "Une session propose ; elle ne fusionne jamais son propre changement.",
+        "La console montre le travail et ne change rien : ni session, ni pull request, ni alerte."
+      ]
+    },
+    "screens": {
+      "title": "La console, en mouvement.",
+      "lead": "Une page web, la même sur un ordinateur et sur un téléphone. Krizaka Agents n’a ni application de téléphone ni application macOS.",
+      "web": {
+        "label": "Web",
+        "line": "Sur un ordinateur, trois produits côte à côte. Un contrôle refuse le changement 41 ; la session corrige, un autre agent relit, le changement est fusionné.",
+        "lineColumn": "Sur un ordinateur, vu de près : un des produits. Un contrôle refuse le changement 41 ; la session corrige, un autre agent relit, le changement est fusionné.",
+        "alt": "Enregistrement de la console sur un ordinateur : trois produits de démonstration, Shop, Booking et Docs. Sous Booking, une équipe prend un ticket ; sa pull request 41 est refusée et quitte la voie, y revient, est relue par un autre agent, puis fusionnée.",
+        "altColumn": "Enregistrement de la console sur un ordinateur, pour le produit de démonstration Booking : une équipe prend un ticket ; sa pull request 41 est refusée et quitte la voie, y revient, est relue, puis fusionnée."
+      },
+      "phone": {
+        "label": "Téléphone",
+        "line": "À la taille d’un écran de téléphone, les produits passent l’un sous l’autre ; le changement 41 suit la même voie.",
+        "alt": "Enregistrement de la console à la taille d’un écran de téléphone : les produits de démonstration Shop, Booking et Docs l’un sous l’autre. Sous Booking, la pull request 41 est refusée et quitte la voie, y revient, puis est fusionnée."
+      },
+      "caption": "Enregistrements de la console réelle, en anglais. Les produits, les équipes, les tickets, les étapes et les chiffres sont des exemples de démonstration. Le temps est accéléré.",
+      "pause": "Mettre l’enregistrement en pause",
+      "play": "Relancer l’enregistrement"
+    },
+    "refuse": {
+      "title": "Où un changement peut être refusé.",
+      "lead": "Le contrôle le moins cher passe en premier : une erreur peut se rencontrer sur la machine, avant GitHub.",
+      "label": "Les cinq endroits d’un refus",
+      "pairs": [
+        [
+          "À chaque geste d’une session",
+          "Afficher un secret, copier un dépôt ou forcer un envoi : refusé avant de partir."
+        ],
+        [
+          "Quand la session rend son travail",
+          "Chaque résultat promis par le ticket vient avec sa preuve. Sans preuve, refusé."
+        ],
+        [
+          "Avant l’envoi",
+          "Le format, les secrets et les contrôles rapides de ce qui a changé passent sur la machine."
+        ],
+        [
+          "Sur GitHub",
+          "Les contrôles requis tournent sur la pull request."
+        ],
+        [
+          "À la relecture",
+          "Sur Verikora et Sovkora, un agent qui n’a pas écrit le changement répond accepté ou à reprendre."
+        ]
+      ],
+      "note": "Un refus dit pourquoi, et quoi faire ensuite.",
+      "caption": "Le même refus, dans la liste des voies de la console. Données de démonstration.",
+      "alt": "La console : pour le produit de démonstration Booking, la pull request 38 attend son tour sur la voie vers la branche principale ; la pull request 41 est hors de la voie, marquée en rouge."
+    },
+    "work": {
+      "title": "Déjà au travail.",
+      "rows": [
+        "Nous construisons Verikora, Folioviv, Sovkora et Kridoc avec Krizaka Agents.",
+        "Notre bibliothèque d’interface et notre blogue passent par lui aussi."
+      ]
+    },
+    "limits": {
+      "title": "Ce qui n’est ni prouvé ni offert.",
+      "rows": [
+        "Ce qu’il fait gagner en temps ou en argent : nous n’en publions aucune mesure.",
+        "Il fonctionne avec un seul agent de code. Avec un autre, rien n’est prouvé.",
+        "L’accès reste sur invitation tant que notre objectif n’est pas atteint. Aucune date n’est promise.",
+        "Aucune mise en place chez vous n’est offerte aujourd’hui.",
+        "Sa console n’existe qu’en anglais."
+      ]
+    },
+    "closing": {
+      "title": "Jusqu’où laissez‑vous aller vos agents ?",
+      "lead": "Une question sur la méthode, ou sur l’accès ?"
     }
   }
 }

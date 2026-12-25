@@ -10,9 +10,9 @@ Its code is private: this repository holds only the site.
 
 ### How the site stays true
 
-- The words are ours, in `site/content/pages/` and `site/messages/`.
+- The words are ours, in `site/content/pages/` and, for the home, `site/messages/`.
 - The figures are read from Krizaka Agents. `site/data/bundle/` holds that small public extract, and `site/data/bundle.lock.json`
-  names the commit it was read at and its sha256. Every page shows that date.
+  names the commit it was read at and its sha256. Every page but the home shows that date.
 - The pages say what Krizaka Agents does, not how it is built. The tests refuse an architecture view, the name of its runtime and
   a link to a repository that is not public.
 - One command refreshes it, and changes nothing when nothing public changed:
@@ -25,11 +25,10 @@ Its code is private: this repository holds only the site.
 - Only an explicit list of figures and closed sets of words can enter the extract. The tests refuse anything else, and refuse the sentences
   that stopped being true. The founder's name is checked apart, against a keyed secret (`site/scripts/founder-name-guard.mjs`).
 
-### The film of the home page
+### The console on the home page
 
-The home follows one ticket, from the GitHub board to its merge and back to the real console. The console is the real one; the GitHub
-cards are redrawn on paper with our real way of naming. The tickets and the figures are invented. Record it again at each release of
-Krizaka Agents, after the bundle is refreshed (the console's header shows the release of the lock):
+The home shows the real console of Krizaka Agents, as stills and as short silent recordings, answered with neutral demo data: the
+products, the teams, the tickets and the figures are examples. Make them again when the console changes:
 
 ```bash
 cd site && npm ci && npx playwright install chromium
@@ -37,14 +36,12 @@ npm run film -- --from <krizaka-agents checkout>
 ```
 
 - It reads the checkout and changes nothing in it; no live service is reached. It needs `ffmpeg` with libx264 and libsvtav1, and
-  takes a few minutes. `--only wide-dark` records one version, `--stills <dir>` writes pictures to look at and no film,
-  `--master <dir>` keeps the lossless film and the files made from it there and leaves the site as it is.
-- `site/film/story.json` holds the times of the seven steps, `site/film/world.mjs` the console's invented data,
-  `site/film/stage/board.mjs` the invented cards of the board, `site/film/stage/` the paper, the birds and the camera,
-  `site/film/record.mjs` the recording.
-- The result is `site/public/film/`: a wide and a phone framing, in both themes, each as AV1, as MP4 and as a poster. The captions
-  are page text (`site/messages/`), in step with `story.json`; look at the pictures before you commit them.
-- The film has no sound. A voice would be one sound file per language, cut on the times of `story.json`, and never turned on by itself.
+  takes a few minutes. It runs `site/film/loops.mjs`, then `site/film/stills.mjs`; `node film/loops.mjs --stills <dir>` writes
+  pictures to look at and no recording.
+- `site/film/demo-world.mjs` holds the story and its demo data, `site/film/server.mjs` answers the console with it.
+- The result is `site/public/media/`, named by `site/lib/media.ts`: each picture in both themes, and in a wide and a narrow cut;
+  each recording as AV1, as MP4 and as a poster. Look at the pictures before you commit them.
+- A visitor fetches only the recordings of the theme and the cut on the screen, and none under reduced motion.
 
 ### Work on it
 
@@ -60,20 +57,21 @@ interne. Son code est privé : ce dépôt ne contient que le site.
 
 ### Comment le site reste vrai
 
-- Les mots sont les nôtres, dans `site/content/pages/` et `site/messages/`.
+- Les mots sont les nôtres, dans `site/content/pages/` et, pour l'accueil, `site/messages/`.
 - Les chiffres sont lus dans Krizaka Agents. `site/data/bundle/` garde ce petit extrait public, et `site/data/bundle.lock.json`
-  nomme le commit lu et son sha256. Chaque page montre cette date.
+  nomme le commit lu et son sha256. Chaque page, sauf l'accueil, montre cette date.
 - Les pages disent ce que fait Krizaka Agents, pas comment il est construit. Les tests refusent une vue d'architecture, le nom de
   son moteur et un lien vers un dépôt qui n'est pas public.
 - Une commande le rafraîchit (ci-dessus), et ne change rien quand rien de public n'a changé.
 - Seule une liste explicite de chiffres et d'ensembles fermés de mots peut entrer dans l'extrait. Les tests refusent tout le reste, et les phrases
   qui ne sont plus vraies.
 
-### Le film de l'accueil
+### La console sur l'accueil
 
-L'accueil suit un ticket, du tableau GitHub à sa fusion puis à la vraie console. La console est la vraie ; les cartes GitHub sont
-redessinées sur papier avec notre vraie façon de nommer ; les tickets et les chiffres sont inventés. On refait le film à chaque version de Krizaka Agents avec la commande ci-dessus (`npm run film`) ; elle ne touche à aucun service en marche. Les légendes sont
-le texte de la page, dans les deux langues.
+L'accueil montre la vraie console de Krizaka Agents, en images et en courts enregistrements sans son, avec des données de
+démonstration neutres : les produits, les équipes, les tickets et les chiffres sont des exemples. On les refait quand la console
+change, avec la commande ci-dessus (`npm run film`) ; elle ne touche à aucun service en marche. Un visiteur ne charge que les
+enregistrements du thème et de la taille d'écran affichés, et aucun s'il demande moins de mouvement.
 
 ## License
 

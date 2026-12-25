@@ -2,11 +2,12 @@
    at a page as a visitor does; each skips itself before a build (published-texts.mjs `built`). */
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { extname, join } from "node:path";
 import { chromium } from "playwright";
 import { root } from "./published-texts.mjs";
 
-const KINDS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".webm": "video/webm", ".mp4": "video/mp4", ".woff2": "font/woff2" };
+const KINDS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webm": "video/webm", ".mp4": "video/mp4", ".woff2": "font/woff2" };
 
 /** The addresses of the pages, in both languages: the home first. */
 export const LOCALES = ["en", "fr"];
@@ -45,8 +46,8 @@ export async function serveBuilt() {
 export async function withSite(check) {
   const site = await serveBuilt();
   const browser = await chromium.launch();
-  const open = async ({ path = "/", theme, colorScheme = "light", width = 1440, height = 900, reducedMotion = "no-preference" }) => {
-    const context = await browser.newContext({ viewport: { width, height }, reducedMotion, colorScheme });
+  const open = async ({ path = "/", theme, colorScheme = "light", width = 1440, height = 900, reducedMotion = "no-preference", javaScriptEnabled = true }) => {
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion, colorScheme, javaScriptEnabled });
     if (theme) await context.addInitScript((value) => localStorage.setItem("kz-theme", value), theme);
     const page = await context.newPage();
     page.setDefaultTimeout(10_000);
@@ -63,3 +64,12 @@ export async function withSite(check) {
 
 /** One page of the built site: `check(page, asked)`. */
 export const withPage = (options, check) => withSite(async (open, asked) => check(await open(options), asked));
+
+const AXE = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+
+/** What axe finds in an open page, one line per rule broken. */
+export async function axeFindings(page) {
+  await page.addScriptTag({ path: AXE });
+  const { violations } = await page.evaluate(() => globalThis.axe.run());
+  return violations.map(({ id, nodes }) => `${id} — ${nodes.map((node) => node.target).join(", ")}`);
+}

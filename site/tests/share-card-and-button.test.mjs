@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { built, root } from "./published-texts.mjs";
 
-// The share card (Open Graph) of every page, and the « Contact us » button on the first screen of the home.
+// The share card (Open Graph) of every page, and the way to write to us: the button of the home, the invitation of the other pages.
 const SLUGS = ["", "flow", "rules", "alerts", "cockpit", "proofs"];
 const SITE = "https://agents.krizaka.com";
 const pageFile = (locale, slug) => join(root, "out", locale === "fr" ? "fr" : "", slug, "index.html");
@@ -37,14 +37,16 @@ test("the card of each language is its own image", { skip: !built() }, () => {
   assert.notDeepEqual(en, fr);
 });
 
-test("the home has the « Contact us » button above its first section, and every page ends with the invitation", { skip: !built() }, () => {
+test("the home has the « Contact us » button above its first section, and every other page ends with the invitation", { skip: !built() }, () => {
   for (const [locale, label] of [["en", "Contact us"], ["fr", "Nous contacter"]]) {
     const home = readFileSync(pageFile(locale, ""), "utf8");
-    const button = home.indexOf('data-write-to-us="top"');
-    const heading = home.indexOf('<h2 id="s1"');
-    assert.ok(button > 0 && heading > 0 && button < heading, `${locale}: the button comes before the first section`);
+    const main = home.indexOf("<main");
+    const button = home.indexOf(`/${locale}/contact?`, main);
+    const heading = home.indexOf("<h2", main);
+    assert.ok(main > 0 && button > main && button < heading, `${locale}: the button comes before the first section`);
     assert.ok(home.slice(button, heading).includes(label), `${locale}: the button says ${label}`);
-    for (const slug of SLUGS) {
+    assert.ok(!home.includes("data-write-to-us"), `${locale}: the home closes with its own question`);
+    for (const slug of SLUGS.filter((one) => one !== "")) {
       assert.ok(readFileSync(pageFile(locale, slug), "utf8").includes('data-write-to-us="end"'), `${locale}/${slug}: the invitation at the end`);
     }
   }

@@ -12,33 +12,39 @@ import type { Locale, Messages } from "@/lib/i18n";
 /** The address of one page in each language. */
 type Addresses = Readonly<Record<Locale, string>>;
 
+type BarLink = Readonly<{ href: string; label: string }>;
+
 type SiteBarProps = Readonly<{
   locale: Locale;
   words: Messages["bar"];
-  /** The bar's links: the way to write to us. */
-  links: readonly Readonly<{ href: string; label: string }>[];
+  /** The bar's links on the home: its sections. */
+  homeLinks: readonly BarLink[];
+  /** The bar's links everywhere else: the way to write to us. */
+  links: readonly BarLink[];
   /** The pages of the site, the home first, so the switch leads to the same page in the other language. */
   pages: readonly [Addresses, ...Addresses[]];
 }>;
 
-/** The page being read; an address the site does not know counts as the home. */
-function usePage(locale: Locale, pages: SiteBarProps["pages"]): Addresses {
+/** The page being read; none for an address the site does not know. */
+function usePage(locale: Locale, pages: SiteBarProps["pages"]): Addresses | undefined {
   const pathname = usePathname();
   const address = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  return pages.find((page) => page[locale] === address) ?? pages[0];
+  return pages.find((page) => page[locale] === address);
 }
 
 /** The floating bar of the validated boards: the mark and the name, the links, the theme and the language; on a phone, one menu. */
-export default function SiteBar({ locale, words, links, pages }: SiteBarProps) {
+export default function SiteBar({ locale, words, homeLinks, links: innerLinks, pages }: SiteBarProps) {
+  const [home] = pages;
   const page = usePage(locale, pages);
-  const languages = Object.entries(page).map(([code, href]) => ({ code, name: languageNames[code] ?? code, href }));
+  const links = page === home ? homeLinks : innerLinks;
+  const languages = Object.entries(page ?? home).map(([code, href]) => ({ code, name: languageNames[code] ?? code, href }));
   const theme = <ThemeToggle variant="ghost" label={words.theme} className="size-11" />;
   const language = <NavBar.Language label={words.language} current={locale} languages={languages} linkAs={Link} />;
   return (
     <Page className="sticky top-3 z-40 pt-3">
       <NavBar.Root label={words.label} compactAfter={false} className="max-w-none">
         <NavBar.Brand asChild className="min-h-11">
-          <Link href={pages[0][locale]} aria-label={words.home}>
+          <Link href={home[locale]} aria-label={words.home}>
             <ProductLogo id="agents" size={24} animated={false} />
             Krizaka Agents
           </Link>

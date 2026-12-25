@@ -3,7 +3,7 @@ import { ThemeProvider, ThemeScript } from "@krizaka/ui/theme";
 import { SkipLink } from "@krizaka/ui/skip-link";
 import { cn } from "@krizaka/ui/cn";
 import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
-import { PAGES, type PageSlug } from "@/lib/pages";
+import { PAGES } from "@/lib/pages";
 import { contactUrl } from "@/lib/site";
 import { textFace, titleFace } from "../fonts";
 import SiteBar from "./SiteBar";
@@ -16,8 +16,7 @@ const GROUNDS = [
   { scheme: "dark", colour: "#111318" },
 ];
 
-const addressesOf = (slug: PageSlug) => ({ en: localizedPath("en", `/${slug}`), fr: localizedPath("fr", `/${slug}`) });
-const [home, ...inner] = PAGES;
+const addressesOf = (slug: string) => ({ en: localizedPath("en", `/${slug}`), fr: localizedPath("fr", `/${slug}`) });
 
 /* The root of one language (the two root layouts, app/(en) and app/fr, are this): the document in the product register, the
    theme of the system unless the visitor chose one (`kz-theme`, no flash), the bar and the publisher's footer. No form here,
@@ -38,8 +37,14 @@ export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale
           <SiteBar
             locale={locale}
             words={t.bar}
+            homeLinks={[
+              { href: "#parcours", label: t.bar.path },
+              { href: "#decide", label: t.bar.decide },
+              { href: "#console", label: t.bar.console },
+              { href: "#limites", label: t.bar.limits },
+            ]}
             links={[{ href: contactUrl(locale), label: t.contact.label }]}
-            pages={[addressesOf(home.slug), ...inner.map((page) => addressesOf(page.slug))]}
+            pages={[addressesOf(""), ...PAGES.map((page) => addressesOf(page.slug))]}
           />
           <main id="content">{children}</main>
           <SiteFoot locale={locale} />

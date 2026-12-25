@@ -1,48 +1,25 @@
-/* The film's own small server, on the loopback and a free port: the console's built page and files, read from a krizaka-agents
-   checkout and never changed, answered with an invented world (the film's world.mjs, or the one it is given); and the stage the
-   console is filmed on. It reaches no live service: an address it does not know is a 404.
-   For the recorders of the media (loops.mjs, stills.mjs), it also opens the console alone in a browser and says where its parts are. */
+/* The recorders' own small server, on the loopback and a free port: the console's built page and files, read from a krizaka-agents
+   checkout and never changed, answered with the invented world it is given. It reaches no live service: an address it does not know
+   is a 404. For the recorders of the media (loops.mjs, stills.mjs), it also opens the console in a browser and says where its parts are. */
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join, normalize, resolve } from "node:path";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { Mascot } from "@krizaka/ui/mascots";
-import * as filmWorld from "./world.mjs";
 
 const here = new URL(".", import.meta.url).pathname;
-const KIT = join(here, "..", "node_modules", "@krizaka");
 const CONSOLE = "src/krizaka_agents/console/web";
+/** The address the console asks its built files at. */
+const BUILT = "/static/app/";
 const appOf = (checkout) => join(checkout, CONSOLE, "static", "app");
-const KINDS = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".json": "application/json", ".html": "text/html" };
+const KINDS = { ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
 const NOT_FOUND = { status: 404, kind: "text/plain", body: "not found" };
-
-/** The bird of each step of the story, in its mood: who carries the ticket, builds, refuses, watches, repairs, reads, counts. */
-const BIRDS = [
-  ["pigeon", "welcome"],
-  ["duck", "welcome"],
-  ["owl", "error"],
-  ["falcon", "error"],
-  ["duck", "success"],
-  ["owl", "thinking"],
-  ["magpie", "success"],
-];
 
 /** The console's page as its own server writes it: the manifest of the built app names the script and the style sheets. */
 function consolePage(app) {
   const manifest = Object.values(JSON.parse(readFileSync(join(app, "manifest.json"), "utf8")));
   const entry = manifest.find((one) => one.isEntry);
-  const styles = (entry.css ?? []).map((name) => `<link rel="stylesheet" href="/static/app/${name}">`).join("");
-  return `<!doctype html><html lang="en" data-surface="product"><head><meta charset="utf-8"><title>Krizaka Agents</title>${styles}<script type="module" src="/static/app/${entry.file}"></script></head><body><div id="root"></div></body></html>`;
+  const styles = (entry.css ?? []).map((name) => `<link rel="stylesheet" href="${BUILT}${name}">`).join("");
+  return `<!doctype html><html lang="en" data-surface="product"><head><meta charset="utf-8"><title>Krizaka Agents</title>${styles}<script type="module" src="${BUILT}${entry.file}"></script></head><body><div id="root"></div></body></html>`;
 }
-
-const stagePage = () => {
-  const birds = BIRDS.map(([bird, mood], index) => {
-    const drawn = renderToStaticMarkup(createElement(Mascot, { bird, mood, size: 200, animated: false }));
-    return `<div class="bird" data-bird="${index}">${drawn}</div>`;
-  }).join("");
-  return readFileSync(join(here, "stage", "stage.html"), "utf8").replace("<!--birds-->", birds);
-};
 
 /** A file under a folder, or the 404: a path never leaves its folder. */
 function fileIn(folder, name) {
@@ -53,27 +30,21 @@ function fileIn(folder, name) {
 
 /** Starts the server; `film` is the recorder's clock (`second` of the story, `now` in epoch seconds), read at each request;
     `world` is what the console is answered with: a `worldAt` and a `flowsAt`. */
-export async function startServer(checkout, film, version, world = filmWorld) {
+export async function startServer(checkout, film, version, world) {
   const app = appOf(checkout);
   const json = (value) => ({ status: 200, kind: "application/json", body: JSON.stringify(value) });
-  const html = (body) => ({ status: 200, kind: "text/html; charset=utf-8", body });
-  const folders = [["/static/app/", app], ["/kit/", KIT], ["/stage/", join(here, "stage")]];
   const answer = (path) => {
     switch (path) {
       case "/":
-        return html(consolePage(app));
-      case "/stage":
-        return html(stagePage());
+        return { status: 200, kind: "text/html; charset=utf-8", body: consolePage(app) };
       case "/world.json":
         return json(world.worldAt(film.second, film.now, version));
       case "/flows.json":
         return json(world.flowsAt(film.second, film.now));
       case "/favicon.svg":
         return fileIn(join(checkout, CONSOLE), "favicon.svg");
-      default: {
-        const found = folders.find(([prefix]) => path.startsWith(prefix));
-        return found ? fileIn(found[1], path.slice(found[0].length)) : NOT_FOUND;
-      }
+      default:
+        return path.startsWith(BUILT) ? fileIn(app, path.slice(BUILT.length)) : NOT_FOUND;
     }
   };
   const server = createServer((request, response) => {
