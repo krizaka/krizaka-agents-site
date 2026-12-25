@@ -1,13 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join, relative } from "node:path";
 import { parse } from "parse5";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { KrizakaLogo, ProductLogo } from "@krizaka/ui";
-import { addressOf, INNER_SLUGS, LOCALES, withPage, withSite } from "./built-site.mjs";
+import { addressOf, axeFindings, INNER_SLUGS, LOCALES, withPage, withSite } from "./built-site.mjs";
 import { built, root, walk } from "./published-texts.mjs";
 
 // The product register (krizaka-internal#8079): every page wears the bar, the footer, the faces and the theme of the validated
@@ -153,17 +152,13 @@ test("the targets of the bar are large enough", skip, () =>
     }
   }));
 
-const AXE = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
-
 test("the inner pages pass axe in both themes", skip, () =>
   withSite(async (open) => {
     const found = [];
     for (const colorScheme of BOTH) {
       for (const path of LOCALES.flatMap((locale) => INNER_SLUGS.map((slug) => addressOf(locale, slug)))) {
         const page = await open({ path, colorScheme, reducedMotion: "reduce" });
-        await page.addScriptTag({ path: AXE });
-        const { violations } = await page.evaluate(() => globalThis.axe.run());
-        found.push(...violations.map(({ id, nodes }) => `${path} ${colorScheme}: ${id} — ${nodes.map((node) => node.target).join(", ")}`));
+        found.push(...(await axeFindings(page)).map((finding) => `${path} ${colorScheme}: ${finding}`));
         await page.context().close();
       }
     }

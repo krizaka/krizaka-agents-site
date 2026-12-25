@@ -5,7 +5,7 @@ import type { Section } from "@/lib/pages";
 
 export type MarginNavPage = { href: string; label: string; current: boolean };
 
-/* The margin of a docs page: the six pages as a list, the sections of the current one under it, the one being read marked.
+/* The margin of a docs page: the five pages as a list, the sections of the current one under it, the one being read marked.
    From 1024 px it is the left column; under that it sits behind one « Contents » control under the bar. */
 export default function MarginNav({
   pages,

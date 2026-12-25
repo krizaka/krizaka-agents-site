@@ -1,4 +1,4 @@
-/* The six pages: content/pages/<file>.<locale>.md rendered at build. The words are ours and
+/* The five pages after the home (app/components/home/): content/pages/<file>.<locale>.md rendered at build. The words are ours and
    committed, never fetched; a figure is `{{name}}`, filled from the bundle (lib/facts.ts); the output is checked by tests/publication.test.mjs. */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -7,7 +7,6 @@ import { fillFacts } from "./facts.ts";
 import type { Locale } from "./i18n";
 
 export const PAGES = [
-  { slug: "", file: "what-it-is" },
   { slug: "flow", file: "the-flow" },
   { slug: "rules", file: "rules-that-say-no" },
   { slug: "alerts", file: "alerts-and-the-watchdog" },
@@ -87,8 +86,8 @@ export function readPage(locale: Locale, slug: PageSlug): Page {
 
 /** The title of a page in the margin and at the foot of its neighbours: its first words, short. */
 export const NAV_LABELS: Record<Locale, Record<PageSlug, string>> = {
-  en: { "": "What it is", flow: "The flow", rules: "Rules that say no", alerts: "Alerts", cockpit: "The console", proofs: "Proofs" },
-  fr: { "": "Ce que c'est", flow: "Le flux", rules: "Règles qui disent non", alerts: "Alertes", cockpit: "La console", proofs: "Preuves" },
+  en: { flow: "The flow", rules: "Rules that say no", alerts: "Alerts", cockpit: "The console", proofs: "Proofs" },
+  fr: { flow: "Le flux", rules: "Règles qui disent non", alerts: "Alertes", cockpit: "La console", proofs: "Preuves" },
 };
 
 /** The page before and the page after one, in the order of PAGES (the order of the left nav); null at either end. */

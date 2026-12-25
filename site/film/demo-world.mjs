@@ -2,7 +2,7 @@
    in the stills (stills.mjs) and the loops (loops.mjs). Every word here is a neutral demo word: three example products, their
    teams, their tickets, the labels of a ticket's stages and every number. Nothing names a product, a repository, a tracker or a
    role of ours, and nothing is read from a live console, a database or GitHub. The story has no alert and no message: one change,
-   refused once, then merged. The shapes of the console's own contract are exported: world.mjs fills them with the film's story. */
+   refused once, then merged. */
 
 /** The contract of the console this fixture is written for: the console refuses another number. */
 const CONTRACT = 6;
@@ -43,13 +43,13 @@ export const SECONDS = 24;
 export const beatAt = (second) => BEATS.findLast((beat) => beat.at <= second) ?? BEATS[0];
 
 /** A pull request on a track; `why` says what stopped it. */
-export const wagon = (repo, pr, state, why = "") => {
+const wagon = (repo, pr, state, why = "") => {
   const [mark, role] = CHIPS[state];
   return { id: `${repo}#${pr}`, pr, repo, state, mark, role, why, holder: "", since: 0, url: "" };
 };
 
 /** The track of a repository: its pull requests on the way to main, and those a check has stopped. */
-export const track = (repo, landed, wagons) => ({
+const track = (repo, landed, wagons) => ({
   id: repo,
   repo,
   site: repo,
@@ -62,26 +62,26 @@ export const track = (repo, landed, wagons) => ({
   siding: wagons.filter((one) => one.why !== ""),
 });
 
-/** A team at work: its ticket, and its step among the `phases` of a delivery. */
-export const agent = ({ name, repo, ticket, title, phase, phases, launcher = "" }, now) => ({
+/** A team at work: its ticket, and its step in a delivery. */
+const agent = ({ name, repo, ticket, title, phase }, now) => ({
   id: name,
   name,
   ticket,
   title,
   phase,
-  step: phases.indexOf(phase) + 1,
-  steps: phases.length,
+  step: PHASES.indexOf(phase) + 1,
+  steps: PHASES.length,
   repo,
   scope: "",
   model: "",
-  launched_by: launcher,
+  launched_by: "",
   report: null,
   since: now - 9 * MINUTE,
   url: "",
 });
 
 /** A product: its teams, and how much of its scope is done. */
-export const site = (id, name, done, total, agents) => ({
+const site = (id, name, done, total, agents) => ({
   id,
   name,
   agents,
@@ -101,13 +101,13 @@ export const site = (id, name, done, total, agents) => ({
   read: true,
 });
 
-export const reviewer = (repo, pr, launcher = "") => ({ id: `${repo}#${pr}`, repo, pr, head: "", launcher, since: 0, stale: false, verdict: "", url: "" });
+const reviewer = (repo, pr) => ({ id: `${repo}#${pr}`, repo, pr, head: "", launcher: "", since: 0, stale: false, verdict: "", url: "" });
 
-const tower = (state, calls, now) => ({
+const tower = (now) => ({
   read: true,
-  state,
-  role: state === "awake" ? "accent" : "muted",
-  calls,
+  state: "awake",
+  role: "accent",
+  calls: [],
   calls_capped: false,
   calls_since: 0,
   decision: { kind: "", text: "" },
@@ -132,9 +132,8 @@ const tower = (state, calls, now) => ({
 const nothing = { what: "", source: "" };
 const ABOUT = Object.fromEntries(["agent", "cto", "lever", "message", "product", "tower", "wagon", "watchers"].map((key) => [key, nothing]));
 
-/** The whole document the console reads. The first argument is what a story tells: its products, tracks, reviewers and count of
-    landings; and, when it has them, its alerts, journal, messages, summaries and the state of its tower. */
-export function documentOf({ sites, tracks, running, landed, warning = 0, journal = [], messages = [], summaries = [], state = "awake", calls = [] }, now, version) {
+/** The whole document the console reads, from what the story tells: its products, tracks, reviewers and count of landings. */
+function documentOf({ sites, tracks, running, landed }, now, version) {
   const teams = sites.reduce((sum, one) => sum + one.agents.length, 0);
   return {
     contract: CONTRACT,
@@ -146,22 +145,22 @@ export function documentOf({ sites, tracks, running, landed, warning = 0, journa
     brake: 0.22,
     board: { freshness: "", read_at: now },
     feed: { error: "", mode: "live" },
-    alerts: { read: true, open: warning, critical: 0, warning },
-    summaries,
+    alerts: { read: true, open: 0, critical: 0, warning: 0 },
+    summaries: [],
     chain: {
       about: ABOUT,
       cto: { command: "", here: true, waiting: 0, unshown: 0 },
       levers: [],
-      messages,
+      messages: [],
       messages_read: true,
       watchers: { count: 2, lost: 0, more: 0, rows: [] },
     },
-    journal,
+    journal: [],
     legend: [{ block: "trains", rows: Object.entries(CHIPS).map(([words, [mark, role]]) => ({ mark, role, words })) }],
     other: [],
     quiet_sites: [],
     sites,
-    tower: tower(state, calls, now),
+    tower: tower(now),
     trains: {
       read: true,
       holders: [],
@@ -181,7 +180,7 @@ export function documentOf({ sites, tracks, running, landed, warning = 0, journa
       ready: { state: "ready", part: "", error: "" },
       heartbeat: { state: "beating", last_at: now },
       critical: { read: true, count: 0, oldest_at: 0 },
-      tower: state,
+      tower: "awake",
       reviewers: running.length,
       service: { state: "up", cause: "", last_answer_at: now },
     },
@@ -193,14 +192,14 @@ export function documentOf({ sites, tracks, running, landed, warning = 0, journa
 }
 
 /** The workflow of a ticket at a stage. */
-export const flow = (ref, stage, now) => {
+const flow = (ref, stage, now) => {
   const stamp = new Date((now - MINUTE) * 1000).toISOString();
   return { id: `ticket:${ref}`, kind: "ticket", ref, status: "PENDING", state: "running", under: "", stage, waiting: "", pr: "", created: stamp, updated: stamp, queue: "" };
 };
 
 const ticket = (number) => `${TRACKER}#${number}`;
 /** A team of the demo world, on its ticket. */
-const team = (name, repo, number, title, phase, now) => agent({ name, repo, ticket: ticket(number), title, phase, phases: PHASES }, now);
+const team = (name, repo, number, title, phase, now) => agent({ name, repo, ticket: ticket(number), title, phase }, now);
 
 /** The product of the story: its one ticket, from its team to its merge. */
 function storySite(beat, now) {

@@ -5,13 +5,15 @@
      phone  the same page on a phone, scrolled to the same products.
    Each in light and in dark, encoded by ffmpeg into public/media/loops/ at the addresses of lib/media.ts: AV1, H.264 and a poster,
    no sound. No camera move, no drawn overlay, no caption burnt in. The lossless master goes to the system's temporary folder.
-   Usage: node film/loops.mjs --from <krizaka-agents checkout> [--only web-light] [--stills <dir>]
-   `--stills` writes a few pictures of the story and no film. Needs Playwright's Chromium, and ffmpeg (libx264, libsvtav1) for a film. */
+   Usage: node film/loops.mjs --from <krizaka-agents checkout> [--only web-light] [--stills <dir>] [--ffmpeg <path>]
+   `--stills` writes a few pictures of the story and no film. Needs Playwright's Chromium, and ffmpeg (libx264, libsvtav1) for a film: the installed one,
+   or the one at `--ffmpeg`. */
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { pipeline } from "node:stream/promises";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
 import { LOOPS, THEMES, loop } from "../lib/media.ts";
@@ -28,7 +30,7 @@ const FIRST_PRODUCT = "Shop";
 const CAMERA_ROOM = 46;
 
 /** The places ffmpeg is installed in: it is run by its whole path, never searched for. */
-const FFMPEG = ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"].find((path) => existsSync(path));
+const INSTALLED = ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"].find((path) => existsSync(path));
 
 /** Each screen: its size, the part of it that is filmed, and the loops made from the film, each with its cut of the picture. */
 const SCREENS = {
@@ -99,8 +101,8 @@ async function openScreen(browser, checkout, screen, theme) {
 }
 
 /** Starts ffmpeg; `ended` settles with it. */
-function ffmpeg(args, stdin = "ignore") {
-  const child = spawn(FFMPEG, ["-y", "-v", "error", ...args], { stdio: [stdin, "ignore", "inherit"], env: { ...process.env, SVT_LOG: "1" } });
+function ffmpeg(command, args, stdin = "ignore") {
+  const child = spawn(command, ["-y", "-v", "error", ...args], { stdio: [stdin, "ignore", "inherit"], env: { ...process.env, SVT_LOG: "1" } });
   const ended = once(child, "close").then(([code]) => {
     if (code !== 0) throw new Error(`ffmpeg ended with ${code}`);
   });
@@ -112,14 +114,17 @@ async function* pictures({ shoot }) {
   for (let frame = 0; frame < FPS * SECONDS; frame += 1) yield { frame, picture: await shoot(frame / FPS) };
 }
 
-/** Films the whole story into a lossless file. */
-async function film(opened, master) {
-  const encoder = ffmpeg(["-f", "image2pipe", "-c:v", "png", "-r", String(FPS), "-i", "-", "-c:v", "libx264rgb", "-preset", "veryfast", "-qp", "0", master], "pipe");
-  for await (const { picture } of pictures(opened)) {
-    if (!encoder.stdin.write(picture)) await once(encoder.stdin, "drain");
-  }
-  encoder.stdin.end();
-  await encoder.ended;
+/** Films the whole story into a lossless file. An ffmpeg that dies in the middle of the take ends it, by its end or by its input. */
+async function film(opened, master, command) {
+  const encoder = ffmpeg(command, ["-f", "image2pipe", "-c:v", "png", "-r", String(FPS), "-i", "-", "-c:v", "libx264rgb", "-preset", "veryfast", "-qp", "0", master], "pipe");
+  const take = async function* () {
+    for await (const { picture } of pictures(opened)) yield picture;
+  };
+  const fed = pipeline(take, encoder.stdin).catch(async (error) => {
+    await encoder.ended; // a dead ffmpeg says why itself, better than its broken input
+    throw error;
+  });
+  await Promise.all([encoder.ended, fed]);
 }
 
 const COLOUR = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"];
@@ -131,15 +136,15 @@ const ENCODERS = {
 };
 
 /** The published files of one loop, from the master of its screen: AV1, H.264 and the poster, no sound track. */
-async function publish(master, name, theme, crop) {
+async function publish(master, name, theme, crop, command) {
   const { poster, sources } = loop(name, theme);
   mkdirSync(join(PUBLIC, dirname(poster)), { recursive: true });
   for (const [kind, address] of Object.entries(sources)) {
     const file = join(PUBLIC, address);
-    await ffmpeg(["-i", master, "-an", "-vf", `${crop}scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`, ...ENCODERS[kind], ...COLOUR, file]).ended;
+    await ffmpeg(command, ["-i", master, "-an", "-vf", `${crop}scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`, ...ENCODERS[kind], ...COLOUR, file]).ended;
     console.log(`${address}: ${Math.round(statSync(file).size / 1024)} KB`);
   }
-  await ffmpeg(["-ss", String(POSTER_AT), "-i", master, "-frames:v", "1", "-vf", `${crop}null`, join(PUBLIC, poster)]).ended;
+  await ffmpeg(command, ["-ss", String(POSTER_AT), "-i", master, "-frames:v", "1", "-vf", `${crop}null`, join(PUBLIC, poster)]).ended;
 }
 
 /** A picture every second and a half of the story, to look at. */
@@ -151,9 +156,9 @@ async function stills(opened, folder, name) {
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { from: { type: "string" }, only: { type: "string" }, stills: { type: "string" } } });
+  const { values } = parseArgs({ options: { from: { type: "string" }, only: { type: "string" }, stills: { type: "string" }, ffmpeg: { type: "string", default: INSTALLED } } });
   const checkout = checkoutOf(values.from);
-  if (!FFMPEG && !values.stills) throw new Error("ffmpeg is not installed (brew install ffmpeg, apt install ffmpeg)");
+  if (!values.ffmpeg && !values.stills) throw new Error("ffmpeg is not installed (brew install ffmpeg, apt install ffmpeg)");
   const films = Object.keys(SCREENS).flatMap((screen) => THEMES.map((theme) => ({ screen, theme, name: `${screen}-${theme}` })));
   const chosen = films.filter((one) => !values.only || one.name === values.only);
   if (chosen.length === 0) throw new Error(`--only takes one of ${films.map((one) => one.name).join(", ")}`);
@@ -166,8 +171,8 @@ async function main() {
       if (values.stills) await stills(opened, values.stills, name);
       else {
         const master = join(work, `${name}.mkv`);
-        await film(opened, master);
-        for (const [made, crop] of Object.entries(opened.loops)) await publish(master, made, theme, crop);
+        await film(opened, master, values.ffmpeg);
+        for (const [made, crop] of Object.entries(opened.loops)) await publish(master, made, theme, crop, values.ffmpeg);
       }
       await opened.close();
     }

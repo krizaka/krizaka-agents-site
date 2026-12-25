@@ -1,6 +1,6 @@
-import PageView, { metadataOf } from "../components/PageView";
+import Home, { homeMetadata } from "../components/home/Home";
 
-export const generateMetadata = () => metadataOf("en", undefined);
-export default function Home() {
-  return <PageView locale="en" slug={undefined} />;
+export const generateMetadata = () => homeMetadata("en");
+export default function Page() {
+  return <Home locale="en" />;
 }
