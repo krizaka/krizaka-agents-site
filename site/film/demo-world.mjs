@@ -1,8 +1,8 @@
 /* The demo world of the console's media (krizaka-internal#8078): what the real console reads at each beat of one change's life,
    in the stills (stills.mjs) and the loops (loops.mjs). Every word here is a neutral demo word: three example products, their
    teams, their tickets, the labels of a ticket's stages and every number. Nothing names a product, a repository, a tracker or a
-   role of ours, and nothing is read from a live console, a database or GitHub. The shape is the console's own contract, the one
-   world.mjs is written for; the story has no alert and no message: one change, refused once, then merged. */
+   role of ours, and nothing is read from a live console, a database or GitHub. The story has no alert and no message: one change,
+   refused once, then merged. The shapes of the console's own contract are exported: world.mjs fills them with the film's story. */
 
 /** The contract of the console this fixture is written for: the console refuses another number. */
 const CONTRACT = 6;
@@ -10,7 +10,7 @@ const CONTRACT = 6;
 const TRACKER = "demo";
 /** The change of the story: its ticket, its team, its pull request; and the one that waits on the same track. */
 export const STORY = { product: "Booking", repo: "booking", team: "booking-1", ticket: 112, pr: 41, waiting: 38 };
-const MINUTE = 60;
+export const MINUTE = 60;
 /** The stages of a ticket, as demo labels: as many as the console's own list, so a team's row of stations has its real length. */
 const STAGES = ["new", "sorted", "designing", "to decide", "decided", "planned", "at work", "in review", "merging", "closed", "parked", "raised"];
 const [PLANNED, AT_WORK, IN_REVIEW, MERGING] = ["planned", "at work", "in review", "merging"];
@@ -42,12 +42,14 @@ export const SECONDS = 24;
 /** The beat that holds at a second of the story. */
 export const beatAt = (second) => BEATS.findLast((beat) => beat.at <= second) ?? BEATS[0];
 
-const wagon = (repo, pr, state, why = "") => {
+/** A pull request on a track; `why` says what stopped it. */
+export const wagon = (repo, pr, state, why = "") => {
   const [mark, role] = CHIPS[state];
   return { id: `${repo}#${pr}`, pr, repo, state, mark, role, why, holder: "", since: 0, url: "" };
 };
 
-const track = (repo, landed, wagons) => ({
+/** The track of a repository: its pull requests on the way to main, and those a check has stopped. */
+export const track = (repo, landed, wagons) => ({
   id: repo,
   repo,
   site: repo,
@@ -60,24 +62,26 @@ const track = (repo, landed, wagons) => ({
   siding: wagons.filter((one) => one.why !== ""),
 });
 
-const agent = (name, repo, number, title, phase, now) => ({
+/** A team at work: its ticket, and its step among the `phases` of a delivery. */
+export const agent = ({ name, repo, ticket, title, phase, phases, launcher = "" }, now) => ({
   id: name,
   name,
-  ticket: `${TRACKER}#${number}`,
+  ticket,
   title,
   phase,
-  step: PHASES.indexOf(phase) + 1,
-  steps: PHASES.length,
+  step: phases.indexOf(phase) + 1,
+  steps: phases.length,
   repo,
   scope: "",
   model: "",
-  launched_by: "",
+  launched_by: launcher,
   report: null,
   since: now - 9 * MINUTE,
   url: "",
 });
 
-const site = (id, name, done, total, agents) => ({
+/** A product: its teams, and how much of its scope is done. */
+export const site = (id, name, done, total, agents) => ({
   id,
   name,
   agents,
@@ -97,44 +101,112 @@ const site = (id, name, done, total, agents) => ({
   read: true,
 });
 
-const reviewer = (repo, pr) => ({ id: `${repo}#${pr}`, repo, pr, head: "", launcher: "", since: 0, stale: false, verdict: "", url: "" });
+export const reviewer = (repo, pr, launcher = "") => ({ id: `${repo}#${pr}`, repo, pr, head: "", launcher, since: 0, stale: false, verdict: "", url: "" });
 
-/** The product of the story: its one ticket, from its team to its merge. */
-function storySite(beat, now) {
-  const agents = beat.phase ? [agent(STORY.team, STORY.repo, STORY.ticket, "a closed day is shown before the first free one", beat.phase, now)] : [];
-  return site(STORY.repo, STORY.product, beat.counted ? 8 : 7, 8, agents);
-}
-
-function tower(now) {
-  return {
-    read: true,
-    state: "awake",
-    role: "accent",
-    calls: [],
-    calls_capped: false,
-    calls_since: 0,
-    decision: { kind: "", text: "" },
-    did: "",
-    hours: [],
-    last_wake_at: now - MINUTE,
-    live: 3,
-    max_live: 6,
-    off_since: 0,
-    next: "",
-    outcome: "",
-    sessions: [],
-    wakes: [],
-    wakes_today: 3,
-    woke_by: "",
-    woke_on: "",
-    woke_url: "",
-    woke_why: "",
-    woke_reasons: [],
-  };
-}
+const tower = (state, calls, now) => ({
+  read: true,
+  state,
+  role: state === "awake" ? "accent" : "muted",
+  calls,
+  calls_capped: false,
+  calls_since: 0,
+  decision: { kind: "", text: "" },
+  did: "",
+  hours: [],
+  last_wake_at: now - MINUTE,
+  live: 3,
+  max_live: 6,
+  off_since: 0,
+  next: "",
+  outcome: "",
+  sessions: [],
+  wakes: [],
+  wakes_today: 3,
+  woke_by: "",
+  woke_on: "",
+  woke_url: "",
+  woke_why: "",
+  woke_reasons: [],
+});
 
 const nothing = { what: "", source: "" };
 const ABOUT = Object.fromEntries(["agent", "cto", "lever", "message", "product", "tower", "wagon", "watchers"].map((key) => [key, nothing]));
+
+/** The whole document the console reads. The first argument is what a story tells: its products, tracks, reviewers and count of
+    landings; and, when it has them, its alerts, journal, messages, summaries and the state of its tower. */
+export function documentOf({ sites, tracks, running, landed, warning = 0, journal = [], messages = [], summaries = [], state = "awake", calls = [] }, now, version) {
+  const teams = sites.reduce((sum, one) => sum + one.agents.length, 0);
+  return {
+    contract: CONTRACT,
+    product: "Krizaka Agents",
+    version,
+    public: false,
+    at: now,
+    host: "",
+    brake: 0.22,
+    board: { freshness: "", read_at: now },
+    feed: { error: "", mode: "live" },
+    alerts: { read: true, open: warning, critical: 0, warning },
+    summaries,
+    chain: {
+      about: ABOUT,
+      cto: { command: "", here: true, waiting: 0, unshown: 0 },
+      levers: [],
+      messages,
+      messages_read: true,
+      watchers: { count: 2, lost: 0, more: 0, rows: [] },
+    },
+    journal,
+    legend: [{ block: "trains", rows: Object.entries(CHIPS).map(([words, [mark, role]]) => ({ mark, role, words })) }],
+    other: [],
+    quiet_sites: [],
+    sites,
+    tower: tower(state, calls, now),
+    trains: {
+      read: true,
+      holders: [],
+      landed_today: landed,
+      moving: tracks.reduce((sum, one) => sum + one.on_track.length, 0),
+      waiting: 0,
+      stopped: tracks.reduce((sum, one) => sum + one.siding.length, 0),
+      not_queued: 0,
+      products: { read: true, note: "", open: tracks.map((one) => one.repo), paused: [] },
+      quiet: [],
+      switches: [],
+      tracks,
+    },
+    unassigned: "",
+    unread: [],
+    header: {
+      ready: { state: "ready", part: "", error: "" },
+      heartbeat: { state: "beating", last_at: now },
+      critical: { read: true, count: 0, oldest_at: 0 },
+      tower: state,
+      reviewers: running.length,
+      service: { state: "up", cause: "", last_answer_at: now },
+    },
+    machine: { teams, reviewers: running.length, subagents: 0, agents: teams + running.length },
+    reviewers: { read: true, note: "", running, ended: [], count: running.length, waiting: [] },
+    subagents: { count: 0, items: [] },
+    relay: { state: "no alert", cause: "", key: "" },
+  };
+}
+
+/** The workflow of a ticket at a stage. */
+export const flow = (ref, stage, now) => {
+  const stamp = new Date((now - MINUTE) * 1000).toISOString();
+  return { id: `ticket:${ref}`, kind: "ticket", ref, status: "PENDING", state: "running", under: "", stage, waiting: "", pr: "", created: stamp, updated: stamp, queue: "" };
+};
+
+const ticket = (number) => `${TRACKER}#${number}`;
+/** A team of the demo world, on its ticket. */
+const team = (name, repo, number, title, phase, now) => agent({ name, repo, ticket: ticket(number), title, phase, phases: PHASES }, now);
+
+/** The product of the story: its one ticket, from its team to its merge. */
+function storySite(beat, now) {
+  const agents = beat.phase ? [team(STORY.team, STORY.repo, STORY.ticket, "a closed day is shown before the first free one", beat.phase, now)] : [];
+  return site(STORY.repo, STORY.product, beat.counted ? 8 : 7, 8, agents);
+}
 
 /** The wagons of each track. The story's pull request passes before the one that waits beside it. */
 function tracksOf(beat) {
@@ -152,85 +224,21 @@ export function worldAt(second, now, version) {
   const beat = beatAt(second);
   const tracks = tracksOf(beat);
   const sites = [
-    site("shop", "Shop", 5, 9, [agent("shop-1", "shop", 104, "the basket keeps its lines after a refresh", "tests", now)]),
+    site("shop", "Shop", 5, 9, [team("shop-1", "shop", 104, "the basket keeps its lines after a refresh", "tests", now)]),
     storySite(beat, now),
     site("docs", "Docs", 11, 14, [
-      agent("docs-1", "docs", 97, "a page opens on its first heading", "checks", now),
-      agent("docs-2", "docs", 109, "the search keeps its place after a refresh", "wait", now),
+      team("docs-1", "docs", 97, "a page opens on its first heading", "checks", now),
+      team("docs-2", "docs", 109, "the search keeps its place after a refresh", "wait", now),
     ]),
   ];
   /* Another product's review runs through the whole story: the row of reviewers never empties, so the map keeps its height. */
   const running = [reviewer("shop", 27), ...(beat.reviewed ? [reviewer(STORY.repo, STORY.pr)] : [])];
-  const alerts = { read: true, open: 0, critical: 0, warning: 0 };
-  const teams = sites.reduce((sum, one) => sum + one.agents.length, 0);
-  const moving = tracks.reduce((sum, one) => sum + one.on_track.length, 0);
-  const stopped = tracks.reduce((sum, one) => sum + one.siding.length, 0);
-  const landed = beat.merged ? 4 : 3;
-  return {
-    contract: CONTRACT,
-    product: "Krizaka Agents",
-    version,
-    public: false,
-    at: now,
-    host: "",
-    brake: 0.22,
-    board: { freshness: "", read_at: now },
-    feed: { error: "", mode: "live" },
-    alerts,
-    summaries: [],
-    chain: {
-      about: ABOUT,
-      cto: { command: "", here: true, waiting: 0, unshown: 0 },
-      levers: [],
-      messages: [],
-      messages_read: true,
-      watchers: { count: 2, lost: 0, more: 0, rows: [] },
-    },
-    journal: [],
-    legend: [{ block: "trains", rows: Object.entries(CHIPS).map(([words, [mark, role]]) => ({ mark, role, words })) }],
-    other: [],
-    quiet_sites: [],
-    sites,
-    tower: tower(now),
-    trains: {
-      read: true,
-      holders: [],
-      landed_today: landed,
-      moving,
-      waiting: 0,
-      stopped,
-      not_queued: 0,
-      products: { read: true, note: "", open: ["shop", STORY.repo, "docs"], paused: [] },
-      quiet: [],
-      switches: [],
-      tracks,
-    },
-    unassigned: "",
-    unread: [],
-    header: {
-      ready: { state: "ready", part: "", error: "" },
-      heartbeat: { state: "beating", last_at: now },
-      critical: { read: true, count: 0, oldest_at: 0 },
-      tower: "awake",
-      reviewers: running.length,
-      service: { state: "up", cause: "", last_answer_at: now },
-    },
-    machine: { teams, reviewers: running.length, subagents: 0, agents: teams + running.length },
-    reviewers: { read: true, note: "", running, ended: [], count: running.length, waiting: [] },
-    subagents: { count: 0, items: [] },
-    relay: { state: "no alert", cause: "", key: "" },
-  };
+  return documentOf({ sites, tracks, running, landed: beat.merged ? 4 : 3 }, now, version);
 }
-
-const flow = (number, stage, now) => {
-  const stamp = new Date((now - MINUTE) * 1000).toISOString();
-  const ref = `${TRACKER}#${number}`;
-  return { id: `ticket:${ref}`, kind: "ticket", ref, status: "PENDING", state: "running", under: "", stage, waiting: "", pr: "", created: stamp, updated: stamp, queue: "" };
-};
 
 /** The workflows at a second of the story: one per ticket at work; a merged ticket's is over. */
 export function flowsAt(second, now) {
   const beat = beatAt(second);
-  const flows = [...(beat.stage ? [flow(STORY.ticket, beat.stage, now)] : []), flow(104, IN_REVIEW, now), flow(97, MERGING, now), flow(109, AT_WORK, now)];
+  const flows = [...(beat.stage ? [flow(ticket(STORY.ticket), beat.stage, now)] : []), flow(ticket(104), IN_REVIEW, now), flow(ticket(97), MERGING, now), flow(ticket(109), AT_WORK, now)];
   return { read: true, note: "", at: now, stages: STAGES, flows };
 }

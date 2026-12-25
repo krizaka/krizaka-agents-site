@@ -107,11 +107,15 @@ function ffmpeg(args, stdin = "ignore") {
   return { stdin: child.stdin, ended };
 }
 
+/** The pictures of the whole story, one after the other. */
+async function* pictures({ shoot }) {
+  for (let frame = 0; frame < FPS * SECONDS; frame += 1) yield { frame, picture: await shoot(frame / FPS) };
+}
+
 /** Films the whole story into a lossless file. */
-async function film({ shoot }, master) {
+async function film(opened, master) {
   const encoder = ffmpeg(["-f", "image2pipe", "-c:v", "png", "-r", String(FPS), "-i", "-", "-c:v", "libx264rgb", "-preset", "veryfast", "-qp", "0", master], "pipe");
-  for (let frame = 0; frame < FPS * SECONDS; frame += 1) {
-    const picture = await shoot(frame / FPS);
+  for await (const { picture } of pictures(opened)) {
     if (!encoder.stdin.write(picture)) await once(encoder.stdin, "drain");
   }
   encoder.stdin.end();
@@ -139,10 +143,9 @@ async function publish(master, name, theme, crop) {
 }
 
 /** A picture every second and a half of the story, to look at. */
-async function stills({ shoot }, folder, name) {
+async function stills(opened, folder, name) {
   mkdirSync(folder, { recursive: true });
-  for (let frame = 0; frame < FPS * SECONDS; frame += 1) {
-    const picture = await shoot(frame / FPS);
+  for await (const { frame, picture } of pictures(opened)) {
     if (frame % (FPS * 1.5) === FPS) writeFileSync(join(folder, `${name}-${(frame / FPS).toFixed(1).padStart(4, "0")}.png`), picture);
   }
 }
