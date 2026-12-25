@@ -11,7 +11,8 @@ const KINDS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 /** The addresses of the pages, in both languages: the home first. */
 export const LOCALES = ["en", "fr"];
 export const INNER_SLUGS = ["flow", "rules", "alerts", "cockpit", "proofs"];
-export const addressOf = (locale, slug) => `${locale === "fr" ? "/fr" : ""}/${slug ? `${slug}/` : ""}`;
+const HOMES = { en: "/", fr: "/fr/" };
+export const addressOf = (locale, slug) => (slug ? `${HOMES[locale]}${slug}/` : HOMES[locale]);
 
 const isFile = (path) => existsSync(path) && statSync(path).isFile();
 
