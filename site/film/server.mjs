@@ -56,6 +56,9 @@ export async function startServer(checkout, film, version, world) {
   return { url: `http://127.0.0.1:${server.address().port}`, stop: () => server.close() };
 }
 
+/** The options of the two recorders: `npm run film` hands both the same ones, and all but `--from` are for the loops. */
+export const OPTIONS = { from: { type: "string" }, only: { type: "string" }, stills: { type: "string" }, ffmpeg: { type: "string" } };
+
 /** The checkout a recorder is given by `--from`; without one that holds the built console, the command ends here with 2. */
 export function checkoutOf(from) {
   if (from && existsSync(join(appOf(from), "manifest.json"))) return resolve(from);

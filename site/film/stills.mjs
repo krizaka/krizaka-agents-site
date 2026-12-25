@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 import { chromium } from "playwright";
 import { THEMES, capture } from "../lib/media.ts";
 import * as demoWorld from "./demo-world.mjs";
-import { COMPUTER, checkoutOf, cutOf, openConsole, placesOf } from "./server.mjs";
+import { COMPUTER, OPTIONS, checkoutOf, cutOf, openConsole, placesOf } from "./server.mjs";
 
 const PUBLIC = new URL("../public", import.meta.url).pathname;
 const { STORY } = demoWorld;
@@ -37,7 +37,7 @@ async function shootTrack({ page }, theme) {
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { from: { type: "string" } } });
+  const { values } = parseArgs({ options: OPTIONS });
   const checkout = checkoutOf(values.from);
   mkdirSync(join(PUBLIC, "media"), { recursive: true });
   const browser = await chromium.launch();
