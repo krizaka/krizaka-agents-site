@@ -103,8 +103,8 @@ async function openScreen(browser, checkout, screen, theme) {
 /** Starts ffmpeg; `ended` settles with it. */
 function ffmpeg(command, args, stdin = "ignore") {
   const child = spawn(command, ["-y", "-v", "error", ...args], { stdio: [stdin, "ignore", "inherit"], env: { ...process.env, SVT_LOG: "1" } });
-  const ended = once(child, "close").then(([code]) => {
-    if (code !== 0) throw new Error(`ffmpeg ended with ${code}`);
+  const ended = once(child, "close").then(([code, signal]) => {
+    if (code !== 0) throw new Error(`ffmpeg ended with ${signal ?? code}`);
   });
   return { stdin: child.stdin, ended };
 }
