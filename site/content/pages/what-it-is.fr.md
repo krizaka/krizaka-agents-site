@@ -27,10 +27,7 @@ et ne rejoint la branche principale qu'une fois ses contrôles verts. Les sessio
 c'est lui qui fournit la boucle d'agent, pas nous. Nous construisons le reste : choisir le prochain ticket, démarrer la session,
 refuser ce qui casse une règle, relire, fusionner, surveiller.
 
-<!--view:agents_context-->
-
-C'est un seul paquet, avec une seule commande, `kg`. Le travail long tourne en flux durables, sur la bibliothèque libre DBOS :
-un flux interrompu reprend là où il s'était arrêté.
+Un travail interrompu reprend là où il s'était arrêté.
 
 ### § 2 — Trois règles, dont tout le reste découle
 
@@ -53,5 +50,3 @@ reste privé. Ce site montre la méthode ; si elle vous intéresse, contactez-no
 ### Ce qui n'est pas encore prouvé
 - Ce qu'elle fait gagner en temps ou en argent : nous n'en publions aucune mesure.
 - La même méthode avec un autre agent que Claude Code.
-
-[Le récit, tel qu'écrit le 15 novembre 2026 : l'architecture de Krizaka Agents →](https://blog.krizaka.com/fr/story/the-architecture-of-krizaka-agents/)

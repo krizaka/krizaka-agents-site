@@ -4,8 +4,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// A patched floor per package: a locked version below it carries a published advisory (krizaka-internal#7959).
-const FLOORS = { "fast-xml-parser": "5.12.1" }; // GHSA-7cfw-w2rf-f3jc
+// A patched floor per package: a locked version below it carries a published advisory (krizaka-internal#7959). None today: the one
+// floored package, fast-xml-parser, left the lock with the library that drew the views (krizaka-internal#8053).
+const FLOORS = {};
 
 const lock = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "package-lock.json"), "utf8"));
 const parts = (version) => version.split(".").map(Number);

@@ -16,8 +16,6 @@ The control tower is ordinary code, with no model. It makes a pass at least ever
 something happens: it reads its messages, picks the tickets that are ready, starts their workflows and asks for the reviews that
 are due. It wakes an agent only for what no rule can decide, and that agent never writes the fix itself.
 
-<!--view:agents_containers-->
-
 ### § 3 — One session, one ticket
 
 A session has no screen. It has a ticket, instructions generated from that ticket, a working copy of its own and caps on its
@@ -26,11 +24,9 @@ When it ends, it reports each « Done when » line with a proof: a test, a run
 
 ### § 4 — Review, then GitHub's merge queue
 
-The pull request of Krizaka Agents or of one of our open products waits for a review: first by code, then by a read-only agent
+The pull request of Krizaka Agents, Verikora or Sovkora waits for a review: first by code, then by a read-only agent
 that did not write the change. The verdict holds for that exact version of the code. A sensitive change (security, a release, a workflow) is judged
 by the CTO session. Our other repositories land on green checks alone.
-
-<!--view:pr_life-->
 
 A change that passes goes to GitHub's merge queue, where the repository has one: the checks run again on the real mix with the
 main branch. A change

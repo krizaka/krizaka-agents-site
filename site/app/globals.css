@@ -12,7 +12,7 @@
   --kz-font-mono: var(--font-kz-mono), "Courier Prime", "Courier New", ui-monospace, Menlo, monospace;
   --kz-reading: 44rem;
   --kz-gutter: clamp(16px, 4vw, 32px);
-  /* The widest the bar, the page and the footer go: room enough for an architecture view at its kit minimum scale beside the margin. */
+  /* The widest the bar, the page and the footer go: room enough for the film beside the margin. */
   --kz-wide: 80rem;
   /* The kit's footer stands on the same edges as the bar and the page. */
   --kz-page-gutter: var(--kz-gutter);
@@ -293,28 +293,12 @@ main {
   }
 }
 
-/* ─── An architecture view (ViewFigure): @krizaka/ui's ArchitectureDiagram on the sheet, a line of the ruling above and below ─── */
-.kz-view {
-  margin: var(--line) 0;
-}
-/* The cue under a drawing that scrolls in its frame (shown by ViewScrollCue only while it does). */
-.kz-view-cue {
-  margin: 0.25rem 0 0;
-  font-family: var(--kz-font-mono);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--kz-text-secondary);
-}
-.kz-view-cue[hidden] {
-  display: none;
-}
-/* On a desktop the drawings take the room right of the margin: the article is as wide as the page allows, its text stays at the
-   reading measure, a view takes the whole width (the kit scales it to its column down to its own minimum). */
+/* On a desktop the film takes the room right of the margin: the article is as wide as the page allows, its text stays at the
+   reading measure. */
 @media (min-width: 1024px) {
-  .kz-article > :not(.kz-view, .kz-film) {
+  .kz-article > :not(.kz-film) {
     max-width: calc(var(--kz-reading) - 2 * var(--kz-gutter) - 0.5rem - 2px);
   }
-  .kz-view,
   .kz-film {
     margin-right: calc(-1 * var(--kz-gutter));
   }

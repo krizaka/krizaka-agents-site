@@ -26,10 +26,7 @@ checks that can refuse it, becomes a pull request (a proposed change to the code
 once its checks are green. The sessions run in Claude Code; Claude Code provides the agent loop, not us. What we
 build is the rest: choosing the next ticket, starting the session, refusing what breaks a rule, reviewing, landing, watching.
 
-<!--view:agents_context-->
-
-It is one package with one command, `kg`. The long work runs as durable workflows, on the open-source library DBOS: a
-workflow that is interrupted picks up where it stopped.
+Work that is interrupted picks up where it stopped.
 
 ### § 2 — Three rules everything else follows
 
@@ -51,5 +48,3 @@ shows the method; if it interests you, contact us.
 ### What is not proven yet
 - What it saves in time or money: we publish no measure of it.
 - The same method with an agent other than Claude Code.
-
-[The story as told on 15 November 2026: the architecture of Krizaka Agents →](https://blog.krizaka.com/story/the-architecture-of-krizaka-agents/)

@@ -11,8 +11,10 @@ Its code is private: this repository holds only the site.
 ### How the site stays true
 
 - The words are ours, in `site/content/pages/` and `site/messages/`.
-- The figures and the parts of the diagrams are read from Krizaka Agents. `site/data/bundle/` holds that small public extract,
-  and `site/data/bundle.lock.json` names the commit it was read at and the sha256 of each file. Every page shows that date.
+- The figures are read from Krizaka Agents. `site/data/bundle/` holds that small public extract, and `site/data/bundle.lock.json`
+  names the commit it was read at and its sha256. Every page shows that date.
+- The pages say what Krizaka Agents does, not how it is built. The tests refuse an architecture view, the name of its runtime and
+  a link to a repository that is not public.
 - One command refreshes it, and changes nothing when nothing public changed:
 
   ```bash
@@ -20,7 +22,7 @@ Its code is private: this repository holds only the site.
   node scripts/bundle.mjs sync --from <krizaka-agents checkout>
   ```
 
-- Only an explicit list of figures and names can enter the extract. The tests refuse anything else, and refuse the sentences
+- Only an explicit list of figures and closed sets of words can enter the extract. The tests refuse anything else, and refuse the sentences
   that stopped being true. The founder's name is checked apart, against a keyed secret (`site/scripts/founder-name-guard.mjs`).
 
 ### The film of the home page
@@ -59,10 +61,12 @@ interne. Son code est privé : ce dépôt ne contient que le site.
 ### Comment le site reste vrai
 
 - Les mots sont les nôtres, dans `site/content/pages/` et `site/messages/`.
-- Les chiffres et les pièces des schémas sont lus dans Krizaka Agents. `site/data/bundle/` garde ce petit extrait public, et
-  `site/data/bundle.lock.json` nomme le commit lu et le sha256 de chaque fichier. Chaque page montre cette date.
+- Les chiffres sont lus dans Krizaka Agents. `site/data/bundle/` garde ce petit extrait public, et `site/data/bundle.lock.json`
+  nomme le commit lu et son sha256. Chaque page montre cette date.
+- Les pages disent ce que fait Krizaka Agents, pas comment il est construit. Les tests refusent une vue d'architecture, le nom de
+  son moteur et un lien vers un dépôt qui n'est pas public.
 - Une commande le rafraîchit (ci-dessus), et ne change rien quand rien de public n'a changé.
-- Seule une liste explicite de chiffres et de noms peut entrer dans l'extrait. Les tests refusent tout le reste, et les phrases
+- Seule une liste explicite de chiffres et d'ensembles fermés de mots peut entrer dans l'extrait. Les tests refusent tout le reste, et les phrases
   qui ne sont plus vraies.
 
 ### Le film de l'accueil

@@ -1,15 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { bundleProblems, factsOf, lockOf, privacyProblems, readBundle, saysTheSame } from "../scripts/bundle.mjs";
-import { layoutSite, modelText } from "../scripts/views.mjs";
+import { bundleProblems, factsOf, privacyProblems, readBundle, readLock, saysTheSame } from "../scripts/bundle.mjs";
 import { fillFacts } from "../lib/facts.ts";
 import { root } from "./published-texts.mjs";
 
-// The bundle: the few facts and the model's public part taken from krizaka-agents, held by one lock (krizaka-internal#4946).
+// The bundle: the few facts taken from krizaka-agents, held by one lock (krizaka-internal#4946).
 const copyOfTheBundle = () => {
   const dir = mkdtempSync(join(tmpdir(), "bundle-"));
   cpSync(join(root, "data"), dir, { recursive: true });
@@ -24,6 +23,17 @@ const clone = (value) => structuredClone(value);
 
 test("the committed bundle is the one its lock names, and it is public-safe", () => {
   assert.deepEqual(bundleProblems(join(root, "data")), []);
+});
+
+test("the bundle holds the facts alone", () => {
+  const { files, sources } = readLock(join(root, "data"));
+  assert.deepEqual(readdirSync(join(root, "data", "bundle")), ["facts.json"]);
+  assert.deepEqual(Object.keys(files), ["facts.json"], "the lock names no model");
+  assert.deepEqual(sources.map((s) => s.repository), ["krizaka-agents"], "one source: the model's base is no longer read");
+  assert.deepEqual(Object.keys(readBundle(join(root, "data"))), ["facts"]);
+  const withModel = copyOfTheBundle();
+  writeFileSync(join(withModel, "bundle", "model.json"), "{}\n");
+  assert.match(bundleProblems(withModel).join("\n"), /model\.json is not in the lock/);
 });
 
 test("a file changed by hand, missing or added beside the lock is refused, with no network", () => {
@@ -54,11 +64,8 @@ test("the privacy gate refuses everything outside the allowlist", () => {
   refused("an e-mail", (b) => { b.facts.founderLabels.push("jane.doe@example.com"); });
   refused("an internal ticket", (b) => { b.facts.founderLabels.push("krizaka-internal#1"); });
   refused("a token", (b) => { b.facts.founderLabels.push(`${["gh", "p_"].join("")}${"a".repeat(30)}`); });
-  refused("a personal name as a title", (b) => { b.model.elements[1].title = "Jane Doe"; });
-  refused("an element that is not listed", (b) => { b.model.elements.push({ id: "agents.secretFiles", kind: "datastore", shape: "storage", title: "Secret files" }); });
-  refused("a field that is not listed", (b) => { b.model.elements[1].description = "reads the vault"; });
-  refused("a relation to an element left out", (b) => { b.model.relations.push(["agents.cto", "agents.secretFiles"]); });
-  refused("a field of the model that is not listed", (b) => { b.model.metadata = {}; });
+  refused("a personal name as a label", (b) => { b.facts.founderLabels.push("Jane Doe"); });
+  refused("a part beside the facts", (b) => { b.model = { elements: [] }; });
 });
 
 /** A checkout as the extractor reads it: the text of a path, the list of the files. */
@@ -109,22 +116,6 @@ test("the sync, run twice on one checkout: unchanged, exit 0, nothing written; a
   assert.equal(readFileSync(join(root, "data", "bundle.lock.json"), "utf8"), before);
   assert.equal(run("sync").status, 2);
   assert.equal(run("sync", "--from", tmpdir()).status, 1);
-});
-
-test("a bundle with one more model element needs no other change: every view is laid out, in both languages", async () => {
-  const dir = copyOfTheBundle();
-  const model = join(dir, "bundle", "model.json");
-  const before = await layoutSite(dir);
-  edit(model, (m) => {
-    m.elements.push({ id: "agents.newPart", kind: "container", shape: "rectangle", title: "New part" });
-    m.relations.push(["agents.tower", "agents.newPart"]);
-  });
-  edit(join(dir, "bundle.lock.json"), (l) => { l.files = lockOf(readBundle(dir), l.sources).files; });
-  assert.deepEqual(bundleProblems(dir).filter((p) => !p.includes("agents.newPart")), [], "only the allowlist speaks, and it names the element");
-  const after = await layoutSite(dir);
-  assert.ok(modelText(readBundle(dir).model).includes("newPart"));
-  assert.deepEqual(after.views, before.views);
-  assert.deepEqual(after.translations.fr.views, before.translations.fr.views);
 });
 
 test("a page's figures come from the bundle; an unknown one stops the build", () => {

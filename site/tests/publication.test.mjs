@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { footerFor } from "@krizaka/org";
+import { existsSync, readFileSync } from "node:fs";
+import { footerFor, org } from "@krizaka/org";
 import { join } from "node:path";
-import { aiLook, allowedSourceFile, longCodeBlocks, problems } from "../scripts/publication-rules.mjs";
+import { aiLook, allowedSourceFile, linkedRepositories, longCodeBlocks, problems, PUBLIC_REPOSITORIES } from "../scripts/publication-rules.mjs";
 import { repositoryLinks, refusedLinks } from "../scripts/check-links.mjs";
-import { built, builtTexts, root, sourcePaths, sourceTexts, withoutScripts } from "./published-texts.mjs";
+import { built, builtTexts, root, sourcePaths, sourceTexts, walk, withoutScripts } from "./published-texts.mjs";
 
 // The margin nav checks on the built pages ride with the post-build run of this file (CI runs it after `next build`).
 import "./margin-nav.test.mjs";
@@ -122,6 +122,34 @@ test("the built pages are read without their scripts, whatever their case or clo
 test("the six pages exist in both languages", () => {
   for (const file of ["what-it-is", "the-flow", "rules-that-say-no", "alerts-and-the-watchdog", "the-cockpit", "proofs"])
     for (const l of ["en", "fr"]) assert.ok(existsSync(join(root, "content/pages", `${file}.${l}.md`)), `${file}.${l}`);
+});
+
+test("the build draws no architecture view", () => {
+  const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const locked = Object.keys(JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8")).packages);
+  for (const [name, command] of Object.entries(manifest.scripts)) assert.doesNotMatch(command, /views/, `npm run ${name}`);
+  assert.deepEqual(locked.filter((path) => /\/(@krizaka\/architecture|likec4|@likec4\/[\w-]+)$/.test(path)), [], "no dependency draws one");
+  assert.deepEqual(["scripts/views.mjs", "lib/views.ts", "views", "app/components/ViewFigure.tsx"].filter((path) => existsSync(join(root, path))), []);
+  for (const [file, text] of sourceTexts()) assert.doesNotMatch(text, /architecture-diagram|kz-view/, file);
+});
+
+test("without the views, the pages still carry the styles of the library's blocks", { skip: !built() }, () => {
+  const styles = walk(join(root, "out", "_next")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(f, "utf8")).join("");
+  assert.match(styles, /\.kz-chapter-row\b/, "the previous and next links at the foot of a page");
+});
+
+test("the proofs link public repositories only", () => {
+  const products = org.products.map((p) => linkedRepositories(p.repo)[0]);
+  assert.ok(products.length > 0);
+  assert.deepEqual(products.filter((repository) => PUBLIC_REPOSITORIES.has(repository)), [], "a product's code turns private");
+  const isProofs = ([path]) => /(^content\/pages\/proofs\.|proofs\/index\.html$)/.test(path);
+  const pages = [...sourceTexts(), ...(built() ? builtTexts() : [])].filter(isProofs);
+  assert.equal(pages.length, built() ? 4 : 2);
+  for (const [path, text] of pages) {
+    const linked = linkedRepositories(text);
+    assert.ok(linked.length > 0, `${path}: a proof anyone can open`);
+    assert.deepEqual(linked.filter((repository) => !PUBLIC_REPOSITORIES.has(repository)), [], path);
+  }
 });
 
 test("the org links are gathered by repository and refused unless they answer 200 anonymously", async () => {

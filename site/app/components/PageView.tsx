@@ -3,15 +3,14 @@ import { notFound } from "next/navigation";
 import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import { ChapterFoot } from "@krizaka/ui/chapter";
+import "@krizaka/ui/blocks.css"; // the styles of ChapterFoot
 import { PAGES, neighbours, readPage, type PageSlug } from "@/lib/pages";
 import { SITE_URL, SHARE_SIZE, shareImagePath } from "@/lib/site";
 import { stations } from "@/lib/flow";
 import { NAV_LABELS } from "@/lib/pages";
 import { described } from "@/lib/facts";
-import { piecesOf } from "@/lib/views";
 import Film from "./Film";
 import WriteToUs from "./WriteToUs";
-import ViewFigure from "./ViewFigure";
 import MarginNav from "./MarginNav";
 
 /** What the home places between its paragraphs, by a mark of its source: its button, the film, the state it describes. */
@@ -84,18 +83,6 @@ function Prose({ locale, html }: Readonly<{ locale: Locale; html: string }>) {
   });
 }
 
-/** A stretch of the page with the architecture views its source places (`<!--view:<id>-->`), each between its paragraphs. */
-function Stretch({ locale, html }: Readonly<{ locale: Locale; html: string }>) {
-  let after = "start"; // a stretch of prose is keyed by the view it follows: stable, and never an array index
-  return piecesOf(html).map((piece) => {
-    if ("view" in piece) {
-      after = piece.view;
-      return <ViewFigure key={piece.view} locale={locale} id={piece.view} />;
-    }
-    return <Prose key={`prose-after-${after}`} locale={locale} html={piece.html} />;
-  });
-}
-
 function PageFoot({ locale, slug }: Readonly<{ locale: Locale; slug: PageSlug }>) {
   const t = getMessages(locale);
   const link = (target: PageSlug | null) =>
@@ -140,9 +127,9 @@ export default function PageView({ locale, slug }: Readonly<{ locale: Locale; sl
     <article className="kz-article">
       <h1>{page.title}</h1>
       {!page.html.includes(DESCRIBED_MARK) && <Described locale={locale} />}
-      <Stretch locale={locale} html={before} />
+      <Prose locale={locale} html={before} />
       {page.figure && <Flow locale={locale} caption={page.figure} />}
-      {page.figure && <Stretch locale={locale} html={after} />}
+      {page.figure && <Prose locale={locale} html={after} />}
       <WriteToUs locale={locale} invite />
       <PageFoot locale={locale} slug={page.slug} />
     </article>

@@ -1,10 +1,10 @@
 import { FamilyFooter } from "@krizaka/ui/site-footer";
 import { familyLabels } from "@krizaka/ui/sites";
-import { footerFor, org } from "@krizaka/org";
+import { org } from "@krizaka/org";
 import { getMessages, type Locale } from "@/lib/i18n";
-import { contactUrl } from "@/lib/site";
+import { contactUrl, familyFooter } from "@/lib/site";
 
-/* The one family footer, drawn from `footerFor("agents")` of @krizaka/org as it is: the family, the four socials, the legal line.
+/* The one family footer, drawn from the data of @krizaka/org (lib/site.ts): the family, the four socials, the legal line.
    What this site says of itself, the status and the code, stands above it. */
 export default function FamilyFooterBlock({ locale }: Readonly<{ locale: Locale }>) {
   const t = getMessages(locale);
@@ -16,7 +16,7 @@ export default function FamilyFooterBlock({ locale }: Readonly<{ locale: Locale 
       </div>
       <FamilyFooter
         current="agents"
-        footer={footerFor("agents")}
+        footer={familyFooter()}
         labels={familyLabels[locale]}
         company={org.company}
         contact={{ fr: contactUrl("fr"), en: contactUrl("en") }}

@@ -37,7 +37,7 @@ test("the list catches the sentences it retires", () => {
 });
 
 test("no page and no word of the site says what is retired", () => {
-  const published = sourceTexts().filter(([f]) => /^(content|messages|views|data)\//.test(f));
+  const published = sourceTexts().filter(([f]) => /^(content|messages|data)\//.test(f));
   assert.ok(published.length >= 16);
   assert.deepEqual(offenders(published), []);
 });

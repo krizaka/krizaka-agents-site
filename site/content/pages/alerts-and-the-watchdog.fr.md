@@ -17,15 +17,13 @@ ouverte n'est jamais supprimée.
 Prendre une alerte n'est pas un moyen de l'enterrer : après {{ackHours}} heures, si elle n'est pas résolue, elle se rouvre. Et celle qui reste
 ouverte {{staleDays}} jours sans personne est elle-même signalée.
 
-<!--view:alert_life-->
-
 ### § 3 — Trois chemins, pour que le bon lecteur la voie
 
 - **La session CTO, tout de suite.** Les quelques cas qui ne peuvent pas attendre, comme une tour de contrôle qui ne répond plus ou la même panne sur beaucoup de pull requests.
 - **La tour de contrôle.** Un changement arrêté en route vers la branche principale, ou qui attend sa relecture.
 - **Le résumé de l'heure.** Tout le reste, réuni en un résumé par domaine de travail plutôt qu'une interruption chacun.
 
-Le chemin de chaque sorte d'alerte est écrit dans un fichier, pas choisi sur le moment.
+Le chemin de chaque sorte d'alerte est décidé d'avance, pas choisi sur le moment.
 
 ### § 4 — Le veilleur lit, il ne répare pas
 

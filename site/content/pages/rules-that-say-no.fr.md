@@ -24,7 +24,7 @@ avant GitHub.
 
 {{denyRules}} règles ferment la porte à ce dont aucune session n'a besoin : le coffre des secrets, les réglages qui portent les
 règles elles-mêmes, les dossiers personnels, la suppression forcée d'un dossier, la réécriture de l'historique
-publié. {{hooks}} hooks entourent le reste. Les deux listes sont des données dans un seul fichier, vérifiées comme du code.
+publié. {{hooks}} hooks entourent le reste.
 
 ### § 4 — Un refus laisse une trace
 
