@@ -4,24 +4,25 @@
     "tagline": "Des agents de code encadrés"
   },
   "bar": {
-    "aria": "Navigation principale",
+    "label": "Navigation principale",
     "skip": "Aller au contenu",
+    "home": "Krizaka Agents, accueil",
+    "theme": "Changer de thème",
+    "language": "Langue",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "preferences": "Préférences",
     "contents": "Sommaire",
-    "pages": "Pages",
-    "products": "Nos produits",
-    "blog": "Les chapitres",
-    "language": "English",
-    "themeToLight": "Passer au thème clair",
-    "themeToDark": "Passer au thème sombre"
+    "pages": "Pages"
   },
-  "chapterFoot": {
+  "pageFoot": {
     "label": "Pages du site",
     "previous": "précédent",
     "next": "suivant"
   },
   "footer": {
-    "status": "En développement · utilisé en interne.",
-    "code": "Le code de Krizaka Agents est privé ; ce site montre la méthode."
+    "label": "Pied de page",
+    "publisher": "Éditeur"
   },
   "contact": {
     "label": "Nous contacter",
@@ -47,7 +48,6 @@
     "back": "Retour à l'accueil"
   },
   "figure": {
-    "label": "Fig. 1",
     "flow": "Du ticket à l'alerte, sept stations"
   },
   "described": {

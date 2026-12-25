@@ -58,4 +58,11 @@ test("every built page says which state of Krizaka Agents it describes", { skip:
   }
 });
 
+test("a page says a person, never the founder", () => {
+  const role = /\bthe founder\b|\b(?:le|du|au) fondateur\b/i;
+  for (const sentence of ["decisions that only the founder can take", "Le fondateur, la session CTO"]) assert.match(sentence, role);
+  const said = [...sourceTexts().filter(([f]) => /^(content|messages)\//.test(f)), ...(built() ? builtTexts() : [])];
+  assert.deepEqual(said.filter(([, text]) => role.test(flat(text))).map(([file]) => file), []);
+});
+
 test("no built page says what is retired", { skip: !built() }, () => assert.deepEqual(offenders(builtTexts()), []));

@@ -135,7 +135,7 @@ test("the build draws no architecture view", () => {
 
 test("without the views, the pages still carry the styles of the library's blocks", { skip: !built() }, () => {
   const styles = walk(join(root, "out", "_next")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(f, "utf8")).join("");
-  assert.match(styles, /\.kz-chapter-row\b/, "the previous and next links at the foot of a page");
+  assert.match(styles, /\.kz-frame\b/, "the frame the bar, the page and the footer share");
 });
 
 test("the proofs link public repositories only", () => {
@@ -150,6 +150,12 @@ test("the proofs link public repositories only", () => {
     assert.ok(linked.length > 0, `${path}: a proof anyone can open`);
     assert.deepEqual(linked.filter((repository) => !PUBLIC_REPOSITORIES.has(repository)), [], path);
   }
+});
+
+test("a repository link is seen whatever its scheme", () => {
+  for (const link of ["https://github.com/krizaka/verikora", "http://github.com/krizaka/verikora/pulls", "//github.com/krizaka/verikora", "HTTPS://www.GitHub.com/krizaka/Verikora"])
+    assert.deepEqual(linkedRepositories(`<a href="${link}">code</a>`), ["krizaka/verikora"], link);
+  assert.deepEqual(linkedRepositories("https://github.com/krizaka and https://example.com/github.com/krizaka/verikora"), []);
 });
 
 test("the org links are gathered by repository and refused unless they answer 200 anonymously", async () => {

@@ -36,8 +36,9 @@ const PRIVATE_REPOSITORY_PATTERNS = [/github\.com\/krizaka\/krizaka-agents(?![\w
 /** The repositories a page may link to: the ones that stay public in krizaka/.github `repos.json`. A product's is never one of
     them, its code turns private; scripts/check-links.mjs then opens each one as a visitor would. */
 export const PUBLIC_REPOSITORIES = new Set(["krizaka/krizaka-ui", "krizaka/krizaka-blog"]);
-/** The repositories a text links to, as `owner/name`, once each; the page of an organisation names none. */
-export const linkedRepositories = (text) => [...new Set([...text.matchAll(/https:\/\/github\.com\/([\w-]+\/[\w.-]+)/g)].map(([, repository]) => repository.toLowerCase()))];
+/** The repositories a text links to, as `owner/name`, once each, whatever the scheme of the link (`https:`, `http:` or none: `//github.com/…`);
+    the page of an organisation names none. */
+export const linkedRepositories = (text) => [...new Set([...text.matchAll(/\/\/(?:www\.)?github\.com\/([\w-]+\/[\w.-]+)/gi)].map(([, repository]) => repository.toLowerCase()))];
 /** The only addresses a page may show. */
 const PUBLIC_EMAILS = new Set(["contact@krizaka.com", "support@krizaka.com"]);
 /** The company's own accounts, as its data names them: the number in one's address is public, and is no card number. */

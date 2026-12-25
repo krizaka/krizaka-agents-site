@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { built, root, sourceTexts, builtTexts } from "./published-texts.mjs";
 
-// The decided words (no « harness » anywhere), the family footer and the way to write to us, on every page, in both languages.
+// The decided words (no « harness » anywhere), the publisher's footer and the way to write to us, on every page, in both languages.
 const SLUGS = ["", "flow", "rules", "alerts", "cockpit", "proofs"];
 const CONTACT = {
   en: "https://www.krizaka.com/en/contact?topic=other&amp;product=agents&amp;source=agents",
@@ -29,7 +29,7 @@ test("the title and the meta description of the home page are the decided ones (
   assert.ok(fr.includes("Nous construisons nos produits avec des agents IA. Voici comment : une session par ticket, des contrôles qui refusent, une personne qui décide."));
 });
 
-test("every built page: no « harness », the family footer, « Contact us » to the contact form, no e-mail address", { skip: !built() }, () => {
+test("every built page: no « harness », the publisher's footer, « Contact us » to the contact form, no e-mail address", { skip: !built() }, () => {
   for (const [path, text] of builtTexts()) assert.doesNotMatch(text, /harness/i, path);
   for (const locale of ["en", "fr"]) {
     for (const slug of SLUGS) {
@@ -37,8 +37,8 @@ test("every built page: no « harness », the family footer, « Contact us » to
       const where = `${locale}/${slug}`;
       assert.ok(html.includes(`href="${CONTACT[locale]}"`), `${where}: the contact link`);
       assert.ok((html.match(new RegExp(`href="${CONTACT[locale].replaceAll("?", "\\?")}"`, "g")) ?? []).length >= 3, `${where}: header, page end and footer`);
-      assert.ok(html.includes(`https://www.krizaka.com/${locale}/privacy`), `${where}: the legal line of the family footer`);
-      assert.ok(origins(html).has("https://www.verikora.com"), `${where}: the products of the family footer`);
+      assert.ok(html.includes(`https://www.krizaka.com/${locale}/privacy`), `${where}: the legal line of the footer`);
+      assert.ok(origins(html).has("https://www.krizaka.com"), `${where}: the publisher`);
       assert.ok(html.includes(locale === "fr" ? "Nous contacter" : "Contact us"), `${where}: the words`);
       assert.ok(html.includes(locale === "fr" ? "Parlez-nous de votre projet : nous répondons." : "Tell us about your project: we answer."), `${where}: the promise`);
       assert.doesNotMatch(html, /mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i, `${where}: no e-mail address`);
