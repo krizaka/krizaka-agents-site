@@ -1,10 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
-import { built, root } from "./published-texts.mjs";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { built, root, walk } from "./published-texts.mjs";
 
-// The share card (Open Graph) of every page, and the way to write to us: the button of the home, the invitation of the other pages.
+// The share card (Open Graph) of every page, the icons of its tab, and the way to write to us: the button of the home, the
+// invitation of the other pages.
 const SLUGS = ["", "flow", "rules", "alerts", "cockpit", "proofs"];
 const SITE = "https://agents.krizaka.com";
 const pageFile = (locale, slug) => join(root, "out", locale === "fr" ? "fr" : "", slug, "index.html");
@@ -35,6 +37,81 @@ test("the card of each language is its own image", { skip: !built() }, () => {
   const en = readFileSync(join(root, "out", "og.png"));
   const fr = readFileSync(join(root, "out", "fr", "og.png"));
   assert.notDeepEqual(en, fr);
+});
+
+/** The hero's two sentences, as they are read. */
+const PROMISE = {
+  en: ["Agents that ship.", "A person who decides."],
+  fr: ["Des agents qui livrent.", "Une personne qui décide."],
+};
+const catalogue = (locale) => JSON.parse(readFileSync(join(root, "messages", `${locale}.json`), "utf8"));
+const source = (path) => readFileSync(join(root, path), "utf8");
+
+test("the share title is the promise of the home", () => {
+  for (const [locale, promise] of Object.entries(PROMISE)) {
+    assert.deepEqual(catalogue(locale).home.hero.title, promise, `${locale}: the hero's sentences`);
+  }
+  assert.match(source("lib/i18n.ts"), /sentences: home\.hero\.title/);
+  assert.match(source("app/components/share-card.tsx"), /sentences\.map\(/);
+});
+
+test("the share card wears the new mark and faces", () => {
+  const card = source("app/components/share-card.tsx");
+  for (const worn of ["marks/agents-light.svg", "PlusJakartaSans-Bold.ttf", "AtkinsonHyperlegibleNext-Regular.ttf"]) assert.ok(card.includes(worn), worn);
+  assert.doesNotMatch(card, /station|strip|margin-ink|paper-rule|#a53127|young|courier|cahier/i);
+});
+
+test("the share words say what the image shows", { skip: !built() }, () => {
+  for (const [locale, promise] of Object.entries(PROMISE)) {
+    assert.ok(!Object.hasOwn(catalogue(locale), "share"), `${locale}: no word of the seven stations, and the promise written once`);
+    for (const slug of SLUGS) {
+      const said = meta(readFileSync(pageFile(locale, slug), "utf8"), "og:image:alt");
+      assert.equal(said, `Krizaka Agents. ${promise.join(" ")}`, `${locale}/${slug}`);
+    }
+  }
+});
+
+/** The icons a page names: its `<link>` elements whose `rel` says icon, each as its attributes. */
+const iconsOf = (html) =>
+  [...html.matchAll(/<link ([^>]*)>/g)]
+    .map(([, said]) => Object.fromEntries([...said.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value])))
+    .filter(({ rel }) => /icon/.test(rel));
+
+test("the tab icon follows the theme", { skip: !built() }, () => {
+  const out = join(root, "out");
+  const pages = walk(out).filter((file) => file.endsWith(".html"));
+  assert.ok(pages.length >= 13, "six pages in two languages, and the page of an unknown address");
+  for (const page of pages) {
+    const named = iconsOf(readFileSync(page, "utf8"));
+    assert.deepEqual(
+      named.map(({ rel, media, href }) => [rel, media, href]),
+      [
+        ["icon", "(prefers-color-scheme: light)", "/marks/agents-small-light.svg"],
+        ["icon", "(prefers-color-scheme: dark)", "/marks/agents-small-dark.svg"],
+        ["apple-touch-icon", undefined, "/marks/apple-icon.png"],
+      ],
+      relative(out, page),
+    );
+    for (const { href } of named) assert.ok(existsSync(join(out, href)), `${relative(out, page)}: ${href} answers in out/`);
+  }
+});
+
+/** The official drawings of krizaka-ui (packages/ui/src/marks/official/), by the sha256 of each file. */
+const OFFICIAL = {
+  "agents-light.svg": "97c9c881c4c957b6150b1101ec6dc08d6741705c121ababf117ff104f807d99f",
+  "agents-small-dark.svg": "2e3c25fe2abfcdbb06df48440f858c81d4156e7d93c1ea5d711bf2a0e9734dec",
+  "agents-small-light.svg": "5acbe5111dcc6f51fa1ecd57dff53c33130ee4bac1fe380b0b658521e6b14225",
+};
+/** The colour type of a png without transparency (red, green, blue): iOS puts black behind a transparent one. */
+const OPAQUE = 2;
+
+test("the icons are the official drawings", () => {
+  const marks = join(root, "public", "marks");
+  assert.deepEqual(readdirSync(marks).sort(), [...Object.keys(OFFICIAL), "apple-icon.png"]);
+  for (const [name, sha256] of Object.entries(OFFICIAL)) assert.equal(createHash("sha256").update(readFileSync(join(marks, name))).digest("hex"), sha256, name);
+  const apple = readFileSync(join(marks, "apple-icon.png"));
+  assert.deepEqual([apple.readUInt32BE(16), apple.readUInt32BE(20), apple[25]], [180, 180, OPAQUE], "the size and the ground iOS asks for");
+  assert.deepEqual(readdirSync(join(root, "app")).filter((name) => /icon/.test(name)), [], "none of the former icons is left");
 });
 
 test("the home has the « Contact us » button above its first section, and every other page ends with the invitation", { skip: !built() }, () => {

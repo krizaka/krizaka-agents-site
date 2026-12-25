@@ -33,20 +33,6 @@
     "promise": "Parlez-nous de votre projet : nous répondons.",
     "invite": "Vous utilisez des agents de code dans votre entreprise, ou la méthode vous intrigue ?"
   },
-  "share": {
-    "title": "Krizaka Agents : comment nous livrons avec des agents",
-    "strip": [
-      "ticket",
-      "plan",
-      "session",
-      "pull request",
-      "relecture",
-      "fusion",
-      "alertes"
-    ],
-    "line": "Une session par ticket · des contrôles qui refusent · une personne qui décide",
-    "alt": "Du ticket à l'alerte en sept stations : ticket, plan, session, pull request, relecture, fusion, alertes."
-  },
   "notFound": {
     "title": "Cette page n'existe pas",
     "back": "Retour à l'accueil"

@@ -1,7 +1,8 @@
 import { getMessages, LOCALES, localizedPath } from "@/lib/i18n";
+import { ICONS } from "@/lib/icons";
 import SiteRoot from "./components/SiteRoot";
 
-export const metadata = { title: "404 · Krizaka Agents" };
+export const metadata = { title: "404 · Krizaka Agents", icons: ICONS };
 
 /* One 404 for both languages (they are two root layouts), so it carries its own document: the frame of the site, its words in both. */
 export default function GlobalNotFound() {
