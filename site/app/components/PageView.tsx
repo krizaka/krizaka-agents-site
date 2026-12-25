@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
+import { getMessages, localizedPath, shareWords, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import { Page } from "@krizaka/ui/page";
 import { NAV_LABELS, PAGES, neighbours, readPage, type PageSlug } from "@/lib/pages";
@@ -32,7 +32,7 @@ export function shareMetadata(locale: Locale, page: Readonly<{ slug: PageSlug | 
       url: path,
       type: "website" as const,
       siteName: "Krizaka Agents",
-      images: [{ url: shareImagePath(locale), width: SHARE_SIZE.width, height: SHARE_SIZE.height, alt: getMessages(locale).share.alt }],
+      images: [{ url: shareImagePath(locale), width: SHARE_SIZE.width, height: SHARE_SIZE.height, alt: shareWords(locale).alt }],
     },
     twitter: { card: "summary_large_image" as const, title: page.title, description: page.description, images: [shareImagePath(locale)] },
   };

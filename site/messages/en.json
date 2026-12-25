@@ -33,20 +33,6 @@
     "promise": "Tell us about your project: we answer.",
     "invite": "Using coding agents in your own company, or curious about the method?"
   },
-  "share": {
-    "title": "Krizaka Agents: how we ship with coding agents",
-    "strip": [
-      "ticket",
-      "plan",
-      "session",
-      "pull request",
-      "review",
-      "merge",
-      "alerts"
-    ],
-    "line": "One session per ticket · checks that refuse · a person who decides",
-    "alt": "From ticket to alert in seven stations: ticket, plan, session, pull request, review, merge, alerts."
-  },
   "notFound": {
     "title": "This page does not exist",
     "back": "Back to the home"

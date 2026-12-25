@@ -8,6 +8,12 @@ export type Messages = typeof en;
 const dictionaries: Record<Locale, Messages> = { en, fr };
 export const getMessages = (locale: Locale): Messages => dictionaries[locale];
 
+/** What the share card says, and its description for who does not see it: the name and the promise of the home, sentence by sentence. */
+export function shareWords(locale: Locale) {
+  const { site, home } = getMessages(locale);
+  return { name: site.name, sentences: home.hero.title, alt: `${site.name}. ${home.hero.title.join(" ")}` };
+}
+
 /** The URL path of a page in a language; `path` starts with "/" and the root is "/". */
 export function localizedPath(locale: Locale, path: string): string {
   const clean = path === "/" ? "" : path.replace(/\/$/, "");

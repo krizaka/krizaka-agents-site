@@ -18,7 +18,7 @@ import { parseArgs } from "node:util";
 import { chromium } from "playwright";
 import { LOOPS, THEMES, loop } from "../lib/media.ts";
 import * as demoWorld from "./demo-world.mjs";
-import { COMPUTER, WARM_UP_MS, checkoutOf, cutOf, openConsole, placesOf, settle } from "./server.mjs";
+import { COMPUTER, OPTIONS, WARM_UP_MS, checkoutOf, cutOf, openConsole, placesOf, settle } from "./server.mjs";
 
 const PUBLIC = new URL("../public", import.meta.url).pathname;
 const { SECONDS, STORY, beatAt } = demoWorld;
@@ -156,7 +156,7 @@ async function stills(opened, folder, name) {
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { from: { type: "string" }, only: { type: "string" }, stills: { type: "string" }, ffmpeg: { type: "string", default: INSTALLED } } });
+  const { values } = parseArgs({ options: { ...OPTIONS, ffmpeg: { ...OPTIONS.ffmpeg, default: INSTALLED } } });
   const checkout = checkoutOf(values.from);
   if (!values.ffmpeg && !values.stills) throw new Error("ffmpeg is not installed (brew install ffmpeg, apt install ffmpeg)");
   const films = Object.keys(SCREENS).flatMap((screen) => THEMES.map((theme) => ({ screen, theme, name: `${screen}-${theme}` })));

@@ -94,6 +94,17 @@ test("a recorder without a checkout refuses", () => {
   }
 });
 
+test("each recorder takes the options « npm run film » hands to both", () => {
+  for (const recorder of ["loops.mjs", "stills.mjs"]) {
+    const run = (...args) => spawnSync(process.execPath, [join(root, "film", recorder), ...args], { encoding: "utf8" });
+    const known = run("--only", "web-light", "--stills", "pictures", "--ffmpeg", "ffmpeg");
+    assert.equal(known.status, 2, `${recorder}: only the checkout is missing: ${known.stderr}`);
+    const unknown = run("--onyl", "web-light");
+    assert.equal(unknown.status, 1, recorder);
+    assert.match(unknown.stderr, /Unknown option '--onyl'/, `${recorder}: a mistyped option is still refused`);
+  }
+});
+
 test("the server answers with the world it is given", async () => {
   const film = { second: 9, now: NOW };
   const answers = async (world) => {
