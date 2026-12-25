@@ -4,7 +4,7 @@
    and calls the tower, the tower writes to the team, and the row closes by itself once its cause is gone.
    The shape is the console's own contract (schemas/console-world.schema.json of krizaka-agents), written once in demo-world.mjs. */
 
-import { MINUTE, agent, documentOf, flow, reviewer, site, track, wagon } from "./demo-world.mjs";
+import { agent, documentOf, flow, reviewer, site, track, wagon } from "./demo-world.mjs";
 import { TRACKER } from "./stage/board.mjs";
 
 /** The ticket of the story, its team and its pull request; then the one the watchdog finds broken. */

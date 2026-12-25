@@ -10,7 +10,7 @@ const CONTRACT = 6;
 const TRACKER = "demo";
 /** The change of the story: its ticket, its team, its pull request; and the one that waits on the same track. */
 export const STORY = { product: "Booking", repo: "booking", team: "booking-1", ticket: 112, pr: 41, waiting: 38 };
-export const MINUTE = 60;
+const MINUTE = 60;
 /** The stages of a ticket, as demo labels: as many as the console's own list, so a team's row of stations has its real length. */
 const STAGES = ["new", "sorted", "designing", "to decide", "decided", "planned", "at work", "in review", "merging", "closed", "parked", "raised"];
 const [PLANNED, AT_WORK, IN_REVIEW, MERGING] = ["planned", "at work", "in review", "merging"];
