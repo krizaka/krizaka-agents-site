@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 // From page to page and from one language to the other without a blank flash (krizaka-internal#8359). The motion is @krizaka/ui's; the
 // site says where it applies and keeps it to opacity: on a public page nothing moves.
@@ -42,6 +42,10 @@ test("a page left while scrolled fades under the bar, never over it, and the bar
 });
 
 test("French to English is another document: the two cross-fade, only when motion is allowed", () => {
+  // Two root layouts, each with its own <html>, and none above them: under one, the router would change language with no cross-fade.
+  for (const [layout, locale] of [["(en)", "en"], ["fr", "fr"]]) assert.match(read(`app/${layout}/layout.tsx`), new RegExp(`<SiteRoot locale="${locale}">`));
+  assert.match(read("app/components/SiteRoot.tsx"), /<html\b/);
+  assert.equal(existsSync(new URL("../app/layout.tsx", import.meta.url)), false);
   assert.equal(css.match(/@view-transition\b/g)?.length, 1);
   const allowed = css.slice(0, css.indexOf("@view-transition")).lastIndexOf("@media");
   assert.equal(blockOf(css.slice(allowed), "@media (prefers-reduced-motion: no-preference)"), "@view-transition { navigation: auto; }");
