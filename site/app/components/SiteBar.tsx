@@ -41,7 +41,7 @@ export default function SiteBar({ locale, words, homeLinks, links: innerLinks, p
   const theme = <ThemeToggle variant="ghost" label={words.theme} className="size-11" />;
   const language = <NavBar.Language label={words.language} current={locale} languages={languages} linkAs={Link} />;
   return (
-    <Page className="sticky top-3 z-40 pt-3">
+    <Page className="sticky top-3 z-40 pt-3 [view-transition-name:site-bar]">
       <NavBar.Root label={words.label} compactAfter={false} className="max-w-none">
         <NavBar.Brand asChild className="min-h-11">
           <Link href={home[locale]} aria-label={words.home}>

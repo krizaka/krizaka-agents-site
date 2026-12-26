@@ -6,6 +6,7 @@ import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
 import { PAGES } from "@/lib/pages";
 import { contactUrl } from "@/lib/site";
 import { textFace, titleFace } from "../fonts";
+import RoutePageTransition from "./RoutePageTransition";
 import SiteBar from "./SiteBar";
 import SiteFoot from "./SiteFoot";
 import "../globals.css";
@@ -46,7 +47,9 @@ export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale
             links={[{ href: contactUrl(locale), label: t.contact.label }]}
             pages={[addressesOf(""), ...PAGES.map((page) => addressesOf(page.slug))]}
           />
-          <main id="content">{children}</main>
+          <main id="content">
+            <RoutePageTransition>{children}</RoutePageTransition>
+          </main>
           <SiteFoot locale={locale} />
         </ThemeProvider>
       </body>
