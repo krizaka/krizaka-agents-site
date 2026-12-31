@@ -171,13 +171,13 @@
         "money": {
           "label": "Un sujet d’argent",
           "title": "Il attend une personne.",
-          "text": "Ce ticket ne démarre jamais tout seul."
+          "text": "Ce ticket ne démarre pas tout seul."
         }
       }
     },
     "today": {
       "title": "Où nous en sommes.",
-      "lead": "Nous construisons Verikora, Folioviv, Sovkora et Kridoc avec lui. Fin décembre 2026, il a travaillé sa première nuit.",
+      "lead": "Nous construisons Verikora, Folioviv, Sovkora et Kridoc avec lui. Fin décembre 2026, il a travaillé une nuit sur nos produits, sous surveillance.",
       "seen": {
         "title": "Vu chez nous",
         "rows": [
@@ -389,7 +389,7 @@
           "label": "Une nuit entière, seul ?",
           "question": "> vous dormez, il travaille ?",
           "answer": "Pas encore.",
-          "text": "La première nuit a livré. Mais la plupart des tickets ont eu besoin d’une personne."
+          "text": "Une nuit surveillée a livré. Mais la plupart des tickets ont eu besoin d’une personne."
         },
         "machine": {
           "label": "Si l’ordinateur tombe ?",

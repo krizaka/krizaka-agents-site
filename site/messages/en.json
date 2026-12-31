@@ -171,13 +171,13 @@
         "money": {
           "label": "A money matter",
           "title": "It waits for a person.",
-          "text": "This ticket never starts by itself."
+          "text": "This ticket does not start by itself."
         }
       }
     },
     "today": {
       "title": "Where we are.",
-      "lead": "We build Verikora, Folioviv, Sovkora and Kridoc with it. At the end of December 2026, it worked its first night.",
+      "lead": "We build Verikora, Folioviv, Sovkora and Kridoc with it. At the end of December 2026, it worked a night on our products, under supervision.",
       "seen": {
         "title": "Seen in-house",
         "rows": [
@@ -389,7 +389,7 @@
           "label": "A whole night, alone?",
           "question": "> you sleep, it works?",
           "answer": "Not yet.",
-          "text": "The first night shipped. But most of the tickets needed a person."
+          "text": "A supervised night shipped. But most of the tickets needed a person."
         },
         "machine": {
           "label": "If the computer goes down?",

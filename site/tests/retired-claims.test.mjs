@@ -25,6 +25,8 @@ const RETIRED = [
   /writes to GitHub in one case|n'écrit sur GitHub que dans un cas/i,
   /console exists in English only|console n[’']existe qu[’']en anglais/i,
   /krizaka agents 1\.3\.0|before-krizaka-agents-1-3-0/i,
+  // It had worked nights before the one of the end of December 2026 (krizaka-internal#8673).
+  /première nuit|first night/i,
   new RegExp(name("kz", "-run")),
   new RegExp(name("anti", "gravity"), "i"),
   new RegExp(`\\b${name("a", "gy")}\\b`),
@@ -34,7 +36,7 @@ const flat = (text) => text.replaceAll(/\s+/g, " ").replaceAll("&#x27;", "'").re
 const offenders = (entries) => entries.flatMap(([file, text]) => RETIRED.filter((re) => re.test(flat(text))).map((re) => `${file}: ${re}`));
 
 test("the list catches the sentences it retires", () => {
-  for (const sentence of ["a repository already at five open pull requests", "It never writes to GitHub.", "Il n'écrit jamais sur\nGitHub.", "puis la met dans le train du dépôt", "Un coordinateur sans modèle", "Nothing is for sale today; we answer.", "It is not for sale for now.", "there is nothing to buy or to request here", "neither on sale nor self-service", "Rien n'est à vendre aujourd'hui", "Pas à vendre.", "Il n'est pas à vendre pour l'instant", "ni en\nvente ni en libre-service", "rien à acheter ni à demander ici", "Our other repositories land on green checks alone.", "It writes to GitHub in one case only.", "Sa console n’existe qu’en anglais.", "Before Krizaka Agents 1.3.0: five simple ideas"])
+  for (const sentence of ["a repository already at five open pull requests", "It never writes to GitHub.", "Il n'écrit jamais sur\nGitHub.", "puis la met dans le train du dépôt", "Un coordinateur sans modèle", "Nothing is for sale today; we answer.", "It is not for sale for now.", "there is nothing to buy or to request here", "neither on sale nor self-service", "Rien n'est à vendre aujourd'hui", "Pas à vendre.", "Il n'est pas à vendre pour l'instant", "ni en\nvente ni en libre-service", "rien à acheter ni à demander ici", "Our other repositories land on green checks alone.", "It writes to GitHub in one case only.", "Sa console n’existe qu’en anglais.", "Before Krizaka Agents 1.3.0: five simple ideas", "il a travaillé sa première nuit", "The first night shipped."])
     assert.notDeepEqual(offenders([["sample", sentence]]), [], sentence);
   assert.deepEqual(offenders([["sample", "A pull request is a wagon on the track that leads to main."]]), []);
 });
