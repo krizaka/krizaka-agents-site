@@ -130,7 +130,7 @@ const targetsOf = (page) =>
 // The approved mock-up of 2026-12-30: the largest words of a page are light.
 test("the titles, the verdicts, the verbs and the struck claims are in the title face, at its light weight", skip, () =>
   withSite(async (open) => {
-    const LARGE = 'main h1, main h2:not(.sr-only), .kz-reading-verdict, .kz-answer-title, .kz-answer-stamp, .kz-lane-title, .kz-struck-claim, .kz-line[data-kind="roles"] h3, .kz-cta-title';
+    const LARGE = 'main h1, main h2:not(.sr-only), .kz-reading-verdict, .kz-answer-title, .kz-answer-stamp, .kz-lane-title, .kz-struck-claim, .kz-trail[data-kind="roles"] h3, .kz-cta-title';
     for (const path of ["/fr/", "/fr/method/", "/fr/proofs/"]) {
       const page = await open({ path });
       const looks = await page.locator(LARGE).evaluateAll((all) => all.map((one) => { const { fontFamily, fontWeight } = getComputedStyle(one); return `${fontFamily.split(",")[0]} ${fontWeight}`; }));
