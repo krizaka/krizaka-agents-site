@@ -66,6 +66,8 @@ export function checkoutOf(from) {
   process.exit(2);
 }
 
+/** The release the console says, a demo figure like the others: it is outside every picture. */
+const RELEASE = "1.0.0";
 /** The day of the media, fixed: two recordings show the same time. */
 const DAY = Date.parse("2027-01-12T15:30:00Z");
 /** What a read needs to reach the screen, in real milliseconds. */
@@ -79,8 +81,7 @@ export const settle = () => new Promise((done) => setTimeout(done, SETTLE_MS));
 export async function openConsole(browser, checkout, world, { second = 0, theme, viewport, reducedMotion }) {
   const start = DAY + second * 1000;
   const film = { second, now: Math.floor(start / 1000) };
-  const lock = JSON.parse(readFileSync(join(here, "..", "data", "bundle.lock.json"), "utf8"));
-  const server = await startServer(checkout, film, lock.sources[0].release.replace(/^v/, ""), world);
+  const server = await startServer(checkout, film, RELEASE, world);
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2, colorScheme: theme, reducedMotion });
   await context.addInitScript((value) => localStorage.setItem("kz-theme", value), theme);
   const page = await context.newPage();

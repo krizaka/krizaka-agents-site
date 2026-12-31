@@ -7,8 +7,8 @@ const lock = JSON.parse(readFileSync(new URL("../package-lock.json", import.meta
 const locked = (name) => lock.packages[`node_modules/@krizaka/${name}`].version;
 const isAtLeast = (version, floor) => version.localeCompare(floor, "en", { numeric: true }) >= 0;
 
-test("the site takes org 2 and one version of Krizaka UI, 5.15 or later", () => {
+test("the site takes org 2 and one version of Krizaka UI, 5.17 or later", () => {
   assert.ok(isAtLeast(locked("org"), "2.0.0"), `org ${locked("org")}`);
-  assert.ok(isAtLeast(locked("ui"), "5.15.0"), `ui ${locked("ui")}`);
+  assert.ok(isAtLeast(locked("ui"), "5.17.0"), `ui ${locked("ui")}`);
   assert.deepEqual([locked("tokens"), locked("tailwind")], [locked("ui"), locked("ui")]);
 });

@@ -1,10 +1,10 @@
-/* agents.krizaka.com never shows a price: the public words (messages and content, English and French) hold no money amount,
+/* agents.krizaka.com never shows a price: the public words (messages, English and French) hold no money amount,
    no « à partir de » and no « sur devis ». Model: krizaka-com tests/no-amount.test.mjs. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { sourceTexts } from "./published-texts.mjs";
 
-const PUBLIC_WORDS = ["content/", "messages/"];
+const PUBLIC_WORDS = ["messages/"];
 const CURRENCY_AFTER_NUMBER = /\d\s?[$€£]/u;
 const CURRENCY_BEFORE_NUMBER = /[$€£]\s?\d/u;
 const PRICE_PHRASES = ["sur devis"];

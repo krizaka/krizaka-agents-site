@@ -1,6 +1,7 @@
-import Home, { homeMetadata } from "../components/home";
+import Home from "@/app/components/pages/Home";
+import { pageMetadata } from "@/lib/metadata";
 
-export const generateMetadata = () => homeMetadata("en");
+export const metadata = pageMetadata("en", "");
 export default function Page() {
   return <Home locale="en" />;
 }

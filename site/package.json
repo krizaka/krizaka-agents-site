@@ -3,11 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
-  "description": "The information site of Krizaka Agents: six pages, French and English, a static export for GitHub Pages.",
+  "description": "The information site of Krizaka Agents: three pages, French and English, a static export for GitHub Pages.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "tsc --noEmit && node scripts/bundle.mjs check",
+    "lint": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "film": "sh -c 'node film/loops.mjs \"$@\" && node film/stills.mjs \"$@\"' film"
   },
@@ -19,7 +19,6 @@
     "@krizaka/tailwind": "^5.15.0",
     "@krizaka/tokens": "^5.15.0",
     "@krizaka/ui": "^5.15.0",
-    "marked": "^18.3.0",
     "next": "^16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"

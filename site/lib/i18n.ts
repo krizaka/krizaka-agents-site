@@ -19,3 +19,7 @@ export function localizedPath(locale: Locale, path: string): string {
   const clean = path === "/" ? "" : path.replace(/\/$/, "");
   return `${locale === "en" ? "" : "/fr"}${clean}/`;
 }
+
+/** A day (`2026-12-29`) as a reader of the language writes it. */
+export const dayOf = (locale: Locale, iso: string): string =>
+  new Intl.DateTimeFormat(locale === "fr" ? "fr-CA" : "en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));

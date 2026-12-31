@@ -8,7 +8,7 @@ import { test } from "node:test";
 import { linkedRepositories, PUBLIC_REPOSITORIES } from "../scripts/publication-rules.mjs";
 import { built, builtTexts, root, sourceTexts, walk } from "./published-texts.mjs";
 
-const PUBLIC_WORDS = ["content/", "messages/"];
+const PUBLIC_WORDS = ["messages/"];
 /** Each kind of internal, and how a page shows it. The runtime is spelled in pieces, so no file of the site names it. */
 const INTERNALS = {
   "an architecture view": [/<!--view:/, /data-view=/, /\bkz-arch\b/, /\bagents_(?:context|containers)\b/],
@@ -55,7 +55,7 @@ test("refuses each kind of internal, and leaves what the site does say", () => {
 
 test("no architecture view, runtime or private repository comes back", () => {
   const words = sourceTexts().filter(([path]) => PUBLIC_WORDS.some((dir) => path.startsWith(dir)));
-  assert.equal(words.length, 12, "five pages and the messages, in two languages");
+  assert.equal(words.length, 2, "the words of the pages, in two languages");
   const pages = built() ? builtTexts() : [];
   const offenders = [...words, ...pages].flatMap(([path, text]) => internalKinds(text).map((kind) => `${path}: ${kind}`));
   assert.deepEqual(offenders, []);

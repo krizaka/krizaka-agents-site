@@ -4,7 +4,7 @@
 
 ## Project context
 
-- The information site of Krizaka Agents (agents.krizaka.com): six pages in French and English, a static export on GitHub Pages.
+- The information site of Krizaka Agents (agents.krizaka.com): three pages in French and English, a static export on GitHub Pages.
 - Kind: `node` · team: `krizaka` · registry entry: [repos.json](https://github.com/krizaka/.github/blob/main/repos.json).
 - Read this file first: this repository has no `docs/` detail file, everything specific to it is below.
 - `CLAUDE.md` is the one line `@AGENTS.md` (or a symlink to this file): never a second copy of it.
@@ -13,7 +13,7 @@
 ## Essential commands
 
 ```bash
-(cd site && npm run lint)   # types, then the bundle against its lock
+(cd site && npm run lint)   # types
 (cd site && npm run test)   # node --test
 (cd site && npm run build)  # next build (a static export in site/out)
 ```
@@ -31,17 +31,17 @@
 - A closed set is a type (`as const` object, Java enum or sealed interface), never strings compared by hand.
 - Name things by what they do (`media-store.ts`, never `postgres.ts`); no `utils`, `helpers`, `manager`.
 - Type errors with a stable code, mapped to HTTP once; user messages come from the catalogues.
-- What the site takes from krizaka-agents (private) is the bundle: `site/data/bundle/` and its lock `site/data/bundle.lock.json`, written only by `node scripts/bundle.mjs sync --from <krizaka-agents checkout>`. The factory runs it and opens the pull request; no workflow here holds a secret for it.
-- A figure about Krizaka Agents is never typed: a page writes `{{name}}`, a key of `facts.json`; an unknown one stops the build.
+- The words of the pages are `site/messages/`; their order is `site/app/components/pages/` (`Home`, `Method`, `Proofs`), as on the validated mock-up.
+- No figure of Krizaka Agents is on the site, and no file read from it (`site/tests/no-factory-figures.test.mjs`). The state on the proofs page carries `CHECKED_ON` (`site/lib/site.ts`): read each line again before you change that day.
 - The pages say what Krizaka Agents does, never how it is built: no architecture view, runtime, package or file of it, and no link to a repository outside `PUBLIC_REPOSITORIES` (`site/scripts/publication-rules.mjs`); `site/tests/public-no-internals.test.mjs` refuses them.
-- The home is `site/app/components/home/`, in the order of its validated boards; its words are the `home` key of `site/messages/`. It shows no date, no release and no figure of ours. The five other pages are `site/content/pages/`.
-- The console's stills and loops (`site/public/media/`, named by `site/lib/media.ts`) are written only by `npm run film -- --from <krizaka-agents checkout>` (`site/film/loops.mjs`, then `stills.mjs`): the real console, answered with the demo data of `site/film/demo-world.mjs`, which names nothing of ours.
+- No block and no animation is written here: they come from `@krizaka/ui` (`site/tests/ui-source.test.mjs`). A missing one goes into krizaka-ui first.
+- `site/film/` records the console, into `site/.cache/`; no page shows a recording. It leaves this repository with its own ticket: add nothing to it.
 - Hierarchy: this root file holds the rules of the whole repository; a sub-folder with its own rules adds a local `AGENTS.md` that says only what differs there. The nearest file wins.
 
 ## Guard-rails & known pitfalls (read before coding)
 
 - The checks are the judge ([ADR-015](https://github.com/krizaka/krizaka-internal/blob/main/docs/adr/.github/ADR-015-ai-code-audit-measured-and-enforced.md), [guards](https://github.com/krizaka/.github/blob/main/docs/standards/guards.md)): never `--no-verify`, never a new `eslint-disable`, never a raised ratchet or baseline; a rule is never silenced to get green.
-- Never edit `site/data/` by hand: the lint compares each file with the lock and runs the privacy gate. A new fact is first a line of `FACTS` in `site/scripts/bundle.mjs`, read by a person: it becomes public.
+- An address that was public keeps an answer: a page that moves gets a line in `MOVED` (`site/lib/pages.ts`).
 - Never soften a sentence that krizaka-agents no longer proves: remove it, and add it to `site/tests/retired-claims.test.mjs`.
 - Keep workflow tokens read-only by default; every `uses:` stays pinned by full commit SHA and the org workflow pins move only with krizaka/.github.
 - Start a fix with a failing test; every bug gets its guard; the journey (end to end) proves the feature.
