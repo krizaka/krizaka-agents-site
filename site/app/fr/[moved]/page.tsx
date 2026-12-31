@@ -1,9 +1,8 @@
 import Moved from "@/app/components/Moved";
 import { movedMetadata } from "@/lib/metadata";
-import { movedSlugs } from "@/lib/pages";
 
 export const dynamicParams = false;
-export const generateStaticParams = movedSlugs;
+export { movedSlugs as generateStaticParams } from "@/lib/pages";
 type Props = Readonly<{ params: Promise<{ moved: string }> }>;
 export async function generateMetadata({ params }: Props) {
   return movedMetadata("fr", (await params).moved);
