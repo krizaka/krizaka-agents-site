@@ -199,3 +199,11 @@ test("nothing of the former pages is left", () => {
   const documents = ["README.md", "AGENTS.md"].map((name) => [name, readFileSync(join(root, "..", name), "utf8")]);
   for (const [file, text] of [...sourceTexts(), ...documents]) assert.doesNotMatch(text, /kz-(?:prose|margin|flow|table|film)\b|facts\.json|bundle\.(?:lock|mjs)/, file);
 });
+
+test("a link to a chapter of our blog carries its language, and passes by no moved page", skip, () => {
+  for (const locale of LOCALES) {
+    const links = ["", ...INNER_SLUGS].flatMap((slug) => [...html(locale, slug).matchAll(/href="(https:\/\/blog\.krizaka\.com\/[^"]*story\/[^"]+)"/g)].map(([, href]) => href));
+    assert.ok(links.length >= 6, locale);
+    assert.deepEqual(links.filter((href) => !href.startsWith(`https://blog.krizaka.com/${locale}/story/`)), []);
+  }
+});

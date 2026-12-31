@@ -13,11 +13,11 @@ export const CONTACT_QUERY = "topic=other&product=agents&source=agents";
 export const contactUrl = (locale: "en" | "fr"): string => `${org.contact.page[locale]}?${CONTACT_QUERY}`;
 
 /** The day the state shown on the proofs page was last checked, line by line. Read it again before you change it. */
-export const CHECKED_ON = "2026-12-30";
+export const CHECKED_ON = "2026-12-31";
 
 /** The merged pull requests of our agents, as GitHub lists them now. The two repositories are public. */
 const merged = (repository: string): string => `https://github.com/krizaka/${repository}/pulls?q=is%3Apr+is%3Amerged+author%3Aapp%2Fkrizaka-agents`;
 export const MERGED = { ui: merged("krizaka-ui"), blog: merged("krizaka-blog") } as const;
 
-/** A chapter of our blog. */
-export const chapterUrl = (locale: "en" | "fr", slug: string): string => `https://blog.krizaka.com/${locale === "fr" ? "fr/" : ""}story/${slug}/`;
+/** A chapter of our blog: each language under its own prefix. */
+export const chapterUrl = (locale: "en" | "fr", slug: string): string => `https://blog.krizaka.com/${locale}/story/${slug}/`;
