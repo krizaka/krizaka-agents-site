@@ -43,3 +43,32 @@ test("the journey plays by itself, and the pause holds it", skip, () =>
     await page.waitForTimeout(6000);
     assert.equal(await words(), held, "nothing changes while it is paused");
   }));
+
+test("what is far out of view stands still", skip, () =>
+  withSite(async (open) => {
+    for (const locale of LOCALES) {
+      for (const slug of ["", ...INNER_SLUGS]) {
+        const path = addressOf(locale, slug);
+        const page = await open({ path });
+        await page.waitForFunction(() => document.documentElement.dataset.motion === "ready");
+        const far = await page.evaluate(() =>
+          document.getAnimations().filter((one) => one.animationName && one.playState === "running" && one.effect.target.getBoundingClientRect().top > innerHeight + 200).map((one) => `${one.animationName} on ${one.effect.target.className || one.effect.target.tagName}`),
+        );
+        assert.deepEqual(far, [], path);
+      }
+    }
+  }));
+
+test("what travels between the places waits to be reached, then goes once", skip, () =>
+  withSite(async (open) => {
+    const page = await open({ path: "/method/" });
+    const map = page.locator(".kz-place-map");
+    const states = () => map.evaluate((figure) => document.getAnimations().filter((one) => figure.contains(one.effect.target)).map((one) => one.playState));
+    await page.waitForFunction(() => document.documentElement.dataset.motion === "ready");
+    assert.deepEqual([...new Set(await states())], ["paused"]);
+    await map.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1000);
+    assert.ok((await states()).includes("running"));
+    await page.waitForTimeout(5000);
+    assert.deepEqual(await states(), [], "it rests in under five seconds");
+  }));
