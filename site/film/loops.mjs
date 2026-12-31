@@ -3,7 +3,7 @@
    with demo-world.mjs and filmed picture by picture at the story's clock. Two screens tell the same change:
      web    the console on a computer, cut to its three products (web-wide), then to the story's product alone (web-column);
      phone  the same page on a phone, scrolled to the same products.
-   Each in light and in dark, encoded by ffmpeg into public/media/loops/ at the addresses of lib/media.ts: AV1, H.264 and a poster,
+   Each in light and in dark, encoded by ffmpeg into .cache/media/loops/ at the addresses of film/media.ts: AV1, H.264 and a poster,
    no sound. No camera move, no drawn overlay, no caption burnt in. The lossless master goes to the system's temporary folder.
    Usage: node film/loops.mjs --from <krizaka-agents checkout> [--only web-light] [--stills <dir>] [--ffmpeg <path>]
    `--stills` writes a few pictures of the story and no film. Needs Playwright's Chromium, and ffmpeg (libx264, libsvtav1) for a film: the installed one,
@@ -16,11 +16,11 @@ import { dirname, join } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
-import { LOOPS, THEMES, loop } from "../lib/media.ts";
+import { LOOPS, THEMES, loop } from "./media.ts";
 import * as demoWorld from "./demo-world.mjs";
 import { COMPUTER, OPTIONS, WARM_UP_MS, checkoutOf, cutOf, openConsole, placesOf, settle } from "./server.mjs";
 
-const PUBLIC = new URL("../public", import.meta.url).pathname;
+const PUBLIC = new URL("../.cache", import.meta.url).pathname;
 const { SECONDS, STORY, beatAt } = demoWorld;
 const FPS = 20;
 /** The second of the poster: a check has refused the change. */

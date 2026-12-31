@@ -1,64 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { CODE_NAMES, org } from "@krizaka/org";
 import * as demoWorld from "../film/demo-world.mjs";
 import { startServer } from "../film/server.mjs";
-import { BOX, LOOPS, MOMENTS, THEMES, capture, loop } from "../lib/media.ts";
 import { problems } from "../scripts/publication-rules.mjs";
-import { built, root, walk } from "./published-texts.mjs";
+import { built, root } from "./published-texts.mjs";
 
-// The console's stills and loops (krizaka-internal#8078): the files, the demo data they are recorded from, and their two recorders.
-// The files are read here in Node: the CI has no ffmpeg. The recorders are run by hand: the CI has no krizaka-agents checkout.
-const MAX_LOOP_BYTES = 350 * 1024;
+// The recorders of the console's stills and loops (krizaka-internal#8078): the demo data they show, and how they end. No page shows a
+// recording any more; the tools leave this repository with their own ticket. They are run by hand: the CI has no krizaka-agents checkout.
 const NOW = 1_800_000_000;
-const PUBLIC = join(root, "public");
-const file = (address) => readFileSync(join(PUBLIC, address));
-
-/** Every picture lib/media.ts names, with its box in CSS pixels. */
-const STILLS = THEMES.flatMap((theme) => [
-  ...MOMENTS.flatMap((moment) => ["wide", "column"].map((cut) => ({ address: capture(moment, cut, theme), box: BOX[cut] }))),
-  { address: capture("refused", "track", theme), box: BOX.track },
-]);
-const FILMS = Object.entries(LOOPS).flatMap(([name, box]) => THEMES.map((theme) => ({ ...loop(name, theme), box })));
-
-/** The width and height a png says in its header. */
-function sizeOf(png) {
-  assert.equal(png.toString("latin1", 1, 4), "PNG");
-  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
-}
-
-test("every still and loop exists at its size", () => {
-  assert.equal(STILLS.length, 18);
-  assert.equal(FILMS.length, 6);
-  const pictures = [...STILLS, ...FILMS.map(({ poster, box }) => ({ address: poster, box }))];
-  for (const { address, box } of pictures) assert.deepEqual(sizeOf(file(address)), { width: 2 * box.width, height: 2 * box.height }, address);
-  const films = FILMS.flatMap(({ sources }) => [sources.webm, sources.mp4]);
-  for (const address of films) assert.ok(statSync(join(PUBLIC, address)).size > 0, address);
-  const named = [...pictures.map((one) => one.address), ...films];
-  const served = walk(join(PUBLIC, "media")).map((path) => `/${relative(PUBLIC, path)}`);
-  assert.deepEqual(served.sort(), named.sort(), "no file is served that lib/media.ts does not name");
-});
-
-/** The kind of each track of an mp4: the handler type of its `hdlr` boxes. */
-const mp4Handlers = (bytes) => [...bytes.toString("latin1").matchAll(/hdlr\0{8}(\w{4})/g)].map(([, kind]) => kind);
-/** The codec of each track of a webm: its `CodecID` elements (id 0x86, one byte of length), all before the first cluster. */
-const CLUSTER = Buffer.from([0x1f, 0x43, 0xb6, 0x75]);
-const webmCodecs = (bytes) => [...bytes.subarray(0, bytes.indexOf(CLUSTER)).toString("latin1").matchAll(/\x86[\x81-\xff]([AVS]_\w+)/g)].map(([, codec]) => codec);
-
-test("the loops are silent and light", () => {
-  for (const { sources } of FILMS) {
-    const [webm, mp4] = [file(sources.webm), file(sources.mp4)];
-    assert.deepEqual(webmCodecs(webm), ["V_AV1"], sources.webm);
-    const handlers = mp4Handlers(mp4);
-    assert.ok(handlers.includes("vide"), sources.mp4);
-    assert.ok(!handlers.includes("soun"), `${sources.mp4}: a sound track`);
-    for (const [address, bytes] of [[sources.webm, webm], [sources.mp4, mp4]]) assert.ok(bytes.length <= MAX_LOOP_BYTES, `${address}: over 350 KB`);
-  }
-});
 
 /** What names something of ours: the company (so each `krizaka-…` repository and tracker), a product, a retired code name. */
 const OURS = ["krizaka", ...org.products.flatMap(({ id, name }) => [id, name]), ...Object.keys(CODE_NAMES)].map((name) => name.toLowerCase());

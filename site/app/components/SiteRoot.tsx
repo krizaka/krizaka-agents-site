@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { ThemeProvider, ThemeScript } from "@krizaka/ui/theme";
+import { MotionObserver } from "@krizaka/ui/motion";
 import { SkipLink } from "@krizaka/ui/skip-link";
 import { cn } from "@krizaka/ui/cn";
 import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
-import { PAGES } from "@/lib/pages";
+import { PAGE_SLUGS } from "@/lib/pages";
 import { contactUrl } from "@/lib/site";
 import { textFace, titleFace } from "../fonts";
 import RoutePageTransition from "./RoutePageTransition";
@@ -33,19 +34,16 @@ export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale
         ))}
       </head>
       <body>
+        {/* Stills what is out of view, and draws the strokes of a word as it is reached. */}
+        <MotionObserver />
         <ThemeProvider defaultMode="system">
           <SkipLink href="#content">{t.bar.skip}</SkipLink>
           <SiteBar
             locale={locale}
             words={t.bar}
-            homeLinks={[
-              { href: "#parcours", label: t.bar.path },
-              { href: "#decide", label: t.bar.decide },
-              { href: "#console", label: t.bar.console },
-              { href: "#limites", label: t.bar.limits },
-            ]}
-            links={[{ href: contactUrl(locale), label: t.contact.label }]}
-            pages={[addressesOf(""), ...PAGES.map((page) => addressesOf(page.slug))]}
+            links={PAGE_SLUGS.map((slug) => ({ href: localizedPath(locale, `/${slug}`), label: t.bar[slug] }))}
+            contact={{ href: contactUrl(locale), label: t.contact.label }}
+            pages={[addressesOf(""), ...PAGE_SLUGS.map(addressesOf)]}
           />
           <main id="content">
             <RoutePageTransition>{children}</RoutePageTransition>

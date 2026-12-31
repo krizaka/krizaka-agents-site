@@ -91,5 +91,7 @@ jobs:
         fr/alerts/index.html
         cockpit/index.html
         fr/cockpit/index.html
+        method/index.html
+        fr/method/index.html
         proofs/index.html
         fr/proofs/index.html

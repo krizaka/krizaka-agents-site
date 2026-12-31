@@ -11,7 +11,9 @@ const KINDS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 
 /** The addresses of the pages, in both languages: the home first. */
 export const LOCALES = ["en", "fr"];
-export const INNER_SLUGS = ["flow", "rules", "alerts", "cockpit", "proofs"];
+export const INNER_SLUGS = ["method", "proofs"];
+/** The addresses of the former pages, and the page that answers for each. */
+export const MOVED = { flow: "method", rules: "method", alerts: "method", cockpit: "" };
 const HOMES = { en: "/", fr: "/fr/" };
 export const addressOf = (locale, slug) => (slug ? `${HOMES[locale]}${slug}/` : HOMES[locale]);
 

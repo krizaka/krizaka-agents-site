@@ -4,11 +4,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { footerFor, org } from "@krizaka/org";
 import { join } from "node:path";
 import { aiLook, allowedSourceFile, linkedRepositories, longCodeBlocks, problems, PUBLIC_REPOSITORIES } from "../scripts/publication-rules.mjs";
+import { INNER_SLUGS, MOVED } from "./built-site.mjs";
 import { repositoryLinks, refusedLinks } from "../scripts/check-links.mjs";
 import { built, builtTexts, root, sourcePaths, sourceTexts, walk, withoutScripts } from "./published-texts.mjs";
-
-// The margin nav checks on the built pages ride with the post-build run of this file (CI runs it after `next build`).
-import "./margin-nav.test.mjs";
 
 // The publication checks (§ 6 of the site's plan): what is written in the pages, the messages and the built site is public.
 // The rules themselves are proven on bad samples; then they run on the sources and, when `out/` exists, on every built file.
@@ -93,9 +91,9 @@ test("a page's code block over 8 lines is refused unless marked illustrative", (
 });
 
 test("only the allowed file types make the pages", () => {
-  assert.ok(allowedSourceFile("content/pages/proofs.en.md"));
+  assert.ok(allowedSourceFile("messages/en.json"));
   assert.ok(allowedSourceFile("public/CNAME"));
-  assert.ok(!allowedSourceFile("content/pages/run.py"));
+  assert.ok(!allowedSourceFile("messages/run.py"));
   assert.ok(!allowedSourceFile("app/data.mjs"));
   const strays = sourcePaths().filter((f) => !allowedSourceFile(f));
   assert.deepEqual(strays, []);
@@ -119,11 +117,6 @@ test("the built pages are read without their scripts, whatever their case or clo
   assert.equal(withoutScripts("no script here"), "no script here");
 });
 
-test("the five pages after the home exist in both languages", () => {
-  for (const file of ["the-flow", "rules-that-say-no", "alerts-and-the-watchdog", "the-cockpit", "proofs"])
-    for (const l of ["en", "fr"]) assert.ok(existsSync(join(root, "content/pages", `${file}.${l}.md`)), `${file}.${l}`);
-});
-
 test("the build draws no architecture view", () => {
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   const locked = Object.keys(JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8")).packages);
@@ -142,12 +135,12 @@ test("the proofs link public repositories only", () => {
   const products = org.products.map((p) => linkedRepositories(p.repo)[0]);
   assert.ok(products.length > 0);
   assert.deepEqual(products.filter((repository) => PUBLIC_REPOSITORIES.has(repository)), [], "a product's code turns private");
-  const isProofs = ([path]) => /(^content\/pages\/proofs\.|proofs\/index\.html$)/.test(path);
+  const isProofs = ([path]) => /(^lib\/site\.ts$|proofs\/index\.html$)/.test(path);
   const pages = [...sourceTexts(), ...(built() ? builtTexts() : [])].filter(isProofs);
-  assert.equal(pages.length, built() ? 4 : 2);
+  assert.equal(pages.length, built() ? 3 : 1);
   for (const [path, text] of pages) {
     const linked = linkedRepositories(text);
-    assert.ok(linked.length > 0, `${path}: a proof anyone can open`);
+    if (path.endsWith(".html")) assert.ok(linked.length > 0, `${path}: a proof anyone can open`);
     assert.deepEqual(linked.filter((repository) => !PUBLIC_REPOSITORIES.has(repository)), [], path);
   }
 });
@@ -182,7 +175,7 @@ test("every file of the built site holds none of it (when built)", { skip: !buil
   const files = builtTexts();
   assert.ok(files.length > 10);
   for (const [f, text] of files) assert.deepEqual(problems(text), [], f);
-  const slugs = ["", "flow/", "rules/", "alerts/", "cockpit/", "proofs/"];
+  const slugs = ["", ...INNER_SLUGS, ...Object.keys(MOVED)].map((slug) => slug && `${slug}/`);
   for (const p of [...slugs.flatMap((s) => [`${s}index.html`, `fr/${s}index.html`]), "404.html", "sitemap.xml"])
     assert.ok(existsSync(join(root, "out", p)), p);
 });

@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-/* The still media of the home (krizaka-internal#8078): the real console, read from a krizaka-agents checkout, at four moments of
+/* The still media (krizaka-internal#8078): the real console, read from a krizaka-agents checkout, at four moments of
    one demo ticket's life (demo-world.mjs), in light and in dark, cut to the part of its map that tells the story. Written into
-   public/media/, at the addresses of lib/media.ts. Look at the pictures before you commit them.
+   .cache/media/, at the addresses of film/media.ts. Look at the pictures before you commit them.
    Usage: node film/stills.mjs --from <krizaka-agents checkout>. Needs Playwright's Chromium. */
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
-import { THEMES, capture } from "../lib/media.ts";
+import { THEMES, capture } from "./media.ts";
 import * as demoWorld from "./demo-world.mjs";
 import { COMPUTER, OPTIONS, checkoutOf, cutOf, openConsole, placesOf } from "./server.mjs";
 
-const PUBLIC = new URL("../public", import.meta.url).pathname;
+const PUBLIC = new URL("../.cache", import.meta.url).pathname;
 const { STORY } = demoWorld;
 /** The moments, in seconds of the demo story (its BEATS). */
 const SECONDS = { session: 3, refused: 9, review: 15, merged: 22.5 };

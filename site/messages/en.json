@@ -1,47 +1,37 @@
 {
   "site": {
-    "name": "Krizaka Agents",
-    "tagline": "Coding agents held by guardrails"
+    "name": "Krizaka Agents"
   },
   "bar": {
     "label": "Main navigation",
     "skip": "Skip to content",
     "home": "Krizaka Agents, home",
-    "path": "The path",
-    "decide": "Who decides",
-    "console": "The console",
-    "limits": "Limits",
+    "method": "The method",
+    "proofs": "Proof and limits",
     "theme": "Change the theme",
     "language": "Language",
     "open": "Open the menu",
     "close": "Close the menu",
-    "preferences": "Preferences",
-    "contents": "Contents",
-    "pages": "Pages"
-  },
-  "pageFoot": {
-    "label": "Site pages",
-    "previous": "previous",
-    "next": "next"
+    "preferences": "Preferences"
   },
   "footer": {
     "label": "Footer",
     "publisher": "Publisher"
   },
   "contact": {
-    "label": "Contact us",
-    "promise": "Tell us about your project: we answer.",
-    "invite": "Using coding agents in your own company, or curious about the method?"
+    "label": "Write to us"
   },
   "notFound": {
     "title": "This page does not exist",
     "back": "Back to the home"
   },
-  "figure": {
-    "flow": "From ticket to alert, seven stations"
+  "moved": {
+    "title": "This page has moved",
+    "link": "Go to the new page"
   },
-  "described": {
-    "as": "These pages describe Krizaka Agents as of {day}; its last release is {release}."
+  "player": {
+    "play": "Play",
+    "pause": "Pause"
   },
   "home": {
     "meta": {
@@ -52,122 +42,430 @@
         "Agents that ship.",
         "A person who decides."
       ],
-      "lead": "For the team that already lets a coding agent propose changes. What cannot be undone waits for a person."
+      "inked": "decides.",
+      "lead": "Our agents write code as a team. Before it lands, every change has to get past those who can say no.",
+      "state": "In development, used in-house. Access by invitation."
     },
-    "state": [
-      "In development, used in-house.",
-      "Access is by invitation: write to us."
-    ],
-    "path": {
-      "title": "The path of one change.",
-      "label": "The four moments of the path",
-      "caption": "The real console of Krizaka Agents. The products, the teams, the tickets, the stage names and the figures are demo examples.",
+    "journey": {
+      "label": "A change, from the ticket to the merge",
+      "caption": "A drawn scene, with an example.",
       "steps": {
-        "session": {
-          "title": "A session takes a ticket.",
-          "line": "One ticket, one session, its own working copy.",
-          "alt": "The console’s map: three demo products, Shop, Booking and Docs. Under Booking, the team booking-1 holds ticket 112 and starts its work.",
-          "altPhone": "The console’s map, for the demo product Booking: the team booking-1 holds ticket 112 and starts its work. Pull request 38 waits on the track that leads to the main branch."
+        "ticket": {
+          "label": "The ticket",
+          "headline": "A ticket.",
+          "who": "The ticket",
+          "says": "> the cart total is wrong."
         },
-        "refused": {
-          "title": "A check refuses its change.",
-          "line": "The pull request, that is the proposed change, leaves the track. The session fixes it.",
-          "alt": "The same map: under Booking, pull request 41 is framed in red, set under the track that leads to the main branch.",
-          "altPhone": "The same map, for Booking: pull request 41 is framed in red, set under the track that leads to the main branch."
+        "write": {
+          "label": "The writing",
+          "headline": "A team writes it.",
+          "who": "The team",
+          "says": "> found it. writing the change."
+        },
+        "refuse": {
+          "label": "The refusal",
+          "headline": "Refused.",
+          "who": "The check",
+          "says": "> no. where is the proof?"
+        },
+        "fix": {
+          "label": "The fix",
+          "headline": "Fixed.",
+          "who": "The team",
+          "says": "> here it is. a test shows it."
         },
         "review": {
-          "title": "Another agent reviews.",
-          "line": "It did not write the change. It answers accepted, or to redo.",
-          "alt": "The same map: above the products, a reviewer holds pull request 41 of Booking, which is back on the track.",
-          "altPhone": "The same map, for Booking: the team booking-1 is in review, and pull request 41 is back on the track."
+          "label": "The review",
+          "headline": "Another one reviews.",
+          "who": "Another agent",
+          "says": "> reading it. this is not my code."
         },
-        "merged": {
-          "title": "The change is merged.",
-          "line": "Its checks are green: it joins the main branch.",
-          "alt": "The same map: Booking counts eight tasks done out of eight, and pull request 41 is no longer on the track.",
-          "altPhone": "The same map, for Booking: eight tasks done out of eight, and pull request 41 is no longer on the track."
+        "arrive": {
+          "label": "The arrival",
+          "headline": "Accepted.",
+          "who": "The reviewer",
+          "says": "> good for me."
+        }
+      },
+      "change": {
+        "title": "Fix the cart total",
+        "before": "total = amount",
+        "after": "total = amount × quantity",
+        "missing": "No test shows it",
+        "proven": "3 items, 3 counted"
+      },
+      "pointers": {
+        "writer": "An agent",
+        "reviewer": "Another agent"
+      },
+      "boards": {
+        "start": "The start",
+        "checks": "The checks",
+        "review": "The review",
+        "arrival": "The official version"
+      }
+    },
+    "roles": {
+      "title": "Who does what.",
+      "link": "See the method",
+      "rows": {
+        "decides": {
+          "verb": "Decides.",
+          "who": "A person.",
+          "text": "They set the goal. Money, legal matters and anything that cannot be undone stay with them."
+        },
+        "prepares": {
+          "verb": "Prepares.",
+          "who": "An adviser and a technical lead.",
+          "text": "Two AIs. One helps to choose, the other splits the work."
+        },
+        "writes": {
+          "verb": "Writes.",
+          "who": "A team of agents.",
+          "text": "One ticket at a time, in its own copy of the code."
+        },
+        "refuses": {
+          "verb": "Refuses.",
+          "who": "Checks, then another agent.",
+          "text": "Nobody approves their own work."
         }
       }
     },
-    "decide": {
-      "title": "What stays with a person.",
-      "lead": "Agents propose. Some decisions are never handed to them.",
-      "rows": [
-        "Money, legal matters, accounts and anything that cannot be undone stay with a person.",
-        "A ticket that carries one of these subjects is never started automatically: it waits for a person.",
-        "A session proposes; it never merges its own change.",
-        "The console shows the work and changes nothing: no session, no pull request, no alert."
-      ]
-    },
-    "screens": {
-      "title": "The console, in motion.",
-      "lead": "One web page, the same on a computer and on a phone. Krizaka Agents has no phone app and no macOS app.",
-      "web": {
-        "label": "Web",
-        "line": "On a computer, three products side by side. A check refuses change 41; the session fixes it, another agent reviews, the change is merged.",
-        "lineColumn": "On a computer, seen close up: one of the products. A check refuses change 41; the session fixes it, another agent reviews, the change is merged.",
-        "alt": "A recording of the console on a computer: three demo products, Shop, Booking and Docs. Under Booking, a team takes a ticket; its pull request 41 is refused and leaves the track, comes back, is reviewed by another agent, then merged.",
-        "altColumn": "A recording of the console on a computer, for the demo product Booking: a team takes a ticket; its pull request 41 is refused and leaves the track, comes back, is reviewed, then merged."
+    "mistakes": {
+      "title": "Try to get a mistake through.",
+      "lead": "Pick one. Watch where it stops.",
+      "label": "Pick a mistake",
+      "gates": {
+        "step": "Every step",
+        "handIn": "Hand-in",
+        "sending": "Sending",
+        "github": "GitHub",
+        "review": "Review"
       },
-      "phone": {
-        "label": "Phone",
-        "line": "At the size of a phone screen, the products go one under the other; change 41 follows the same track.",
-        "alt": "A recording of the console at the size of a phone screen: the demo products Shop, Booking and Docs one under the other. Under Booking, pull request 41 is refused and leaves the track, comes back, then is merged."
-      },
-      "caption": "Recordings of the real console. The products, the teams, the tickets, the stage names and the figures are demo examples. Time is sped up.",
-      "pause": "Pause the recording",
-      "play": "Play the recording"
+      "cases": {
+        "secret": {
+          "label": "A secret key on screen",
+          "title": "Stopped on the spot.",
+          "text": "The command is refused before it runs. The refusal says what to do instead."
+        },
+        "proof": {
+          "label": "A result without proof",
+          "title": "Sent back to the team.",
+          "text": "The ticket promised a result. Nothing shows it."
+        },
+        "untidy": {
+          "label": "Untidy code",
+          "title": "It does not leave.",
+          "text": "A quick check runs on the machine, before GitHub."
+        },
+        "test": {
+          "label": "A failing test",
+          "title": "Blocked.",
+          "text": "While the test is red, nothing merges."
+        },
+        "beside": {
+          "label": "Work that misses the point",
+          "title": "To be redone.",
+          "text": "Another agent compares the change with the ticket."
+        },
+        "money": {
+          "label": "A money matter",
+          "title": "It waits for a person.",
+          "text": "This ticket does not start by itself."
+        }
+      }
     },
-    "refuse": {
-      "title": "Where a change can be refused.",
-      "lead": "The cheapest check runs first: an error can be met on the machine, before GitHub.",
-      "label": "The five places of a refusal",
-      "pairs": [
-        [
-          "At every action of a session",
-          "Printing a secret, copying a repository or forcing a push: refused before it leaves."
-        ],
-        [
-          "When the session hands in its work",
-          "Each result the ticket promises comes with its proof. No proof, refused."
-        ],
-        [
-          "Before the push",
-          "Format, secrets and the quick checks of what changed run on the machine."
-        ],
-        [
-          "On GitHub",
-          "The required checks run on the pull request."
-        ],
-        [
-          "At review",
-          "On Verikora and Sovkora, an agent that did not write the change answers accepted or to redo."
+    "today": {
+      "title": "Where we are.",
+      "lead": "We build Verikora, Folioviv, Sovkora and Kridoc with it. At the end of December 2026, it worked a night on our products, under supervision.",
+      "seen": {
+        "title": "Seen in-house",
+        "rows": [
+          "Changes shipped with no help at all, from ticket to merge.",
+          "Several teams at work at the same time.",
+          "Changes refused, and stopped there."
         ]
+      },
+      "open": {
+        "title": "Not yet",
+        "rows": [
+          "A whole night without help. Most of the tickets needed it.",
+          "Recovering alone from a failed check. We are working on it.",
+          "A measured gain in time or money. We promise none."
+        ]
+      },
+      "link": "See the proof and the limits"
+    },
+    "story": {
+      "eyebrow": "On the blog",
+      "title": "We moved the factory in three days. Someone was missing on the platform.",
+      "link": "Read the story",
+      "alt": "Watercolour: a hoopoe waits on the platform of a snowy station; a grey parrot keeps watch in the signal box."
+    },
+    "closing": "How far do you let your agents go?"
+  },
+  "method": {
+    "meta": {
+      "title": "The method: a rule is forgotten, a refusal is not"
+    },
+    "hero": {
+      "title": [
+        "A rule is forgotten.",
+        "A refusal is not."
       ],
-      "note": "A refusal says why, and what to do next.",
-      "caption": "The same refusal, in the console’s list of tracks. Demo data.",
-      "alt": "The console: for the demo product Booking, pull request 38 waits for its turn on the track to the main branch; pull request 41 is off the track, marked in red."
+      "inked": "is not.",
+      "lead": "An agent reads your instructions at the start, then loses them along the way. So our rules wait where the work has to pass."
     },
-    "work": {
-      "title": "Already at work.",
-      "rows": [
-        "We build Verikora, Folioviv, Sovkora and Kridoc with Krizaka Agents.",
-        "Our interface library and our blog go through it too."
+    "reading": {
+      "label": "Where a change can be refused",
+      "agent": "The agent",
+      "caption": "Exchanges written as an example.",
+      "checks": {
+        "step": {
+          "title": "At every step.",
+          "text": "A dangerous command is refused before it runs. The refusal says what to do instead: the agent has nothing to remember.",
+          "verdict": "Not like that.",
+          "claim": "> printing the key to check.",
+          "who": "The check",
+          "answer": "> no. use it without showing it."
+        },
+        "handIn": {
+          "title": "At hand-in.",
+          "text": "The ticket promised results. Each one has to be shown, not told.",
+          "verdict": "Show it.",
+          "claim": "> it’s done.",
+          "who": "The check",
+          "answer": "> almost. where is the proof of the second result?"
+        },
+        "sending": {
+          "title": "Before sending.",
+          "text": "Formatting, secrets, quick checks. It all happens on the machine, before GitHub.",
+          "verdict": "Not yet.",
+          "claim": "> sending.",
+          "who": "The check",
+          "answer": "> tidy your code first. one command does it."
+        },
+        "github": {
+          "title": "On GitHub.",
+          "text": "The tests run in a neutral place. “It works on my machine” does not count.",
+          "verdict": "It’s red.",
+          "claim": "> works on my machine.",
+          "who": "GitHub",
+          "answer": "> not here. a test fails."
+        },
+        "review": {
+          "title": "At review.",
+          "text": "An agent that did not write the change compares it with the ticket. It accepts, or sends it back.",
+          "verdict": "Do it again.",
+          "claim": "> all green.",
+          "who": "Another agent",
+          "answer": "> the ticket also said the phone."
+        },
+        "arrival": {
+          "title": "And now it passes.",
+          "text": "The change joins the official version. The more a check costs, the later it comes: a mistake stops as early as it can.",
+          "verdict": "Accepted.",
+          "claim": "> what now?",
+          "who": "Another agent",
+          "answer": "> nothing to add."
+        }
+      }
+    },
+    "person": {
+      "title": "Here, it’s you.",
+      "lead": "Money, legal matters, accounts, anything that cannot be undone: the ticket does not start by itself. It waits for someone.",
+      "subject": "Delete the old accounts",
+      "actions": {
+        "yes": "Say yes",
+        "no": "Say no",
+        "back": "Put back on hold"
+      },
+      "words": {
+        "waiting": {
+          "title": "It waits.",
+          "text": "This cannot be undone. Nobody will do it for you."
+        },
+        "yes": {
+          "title": "It starts.",
+          "text": "You said yes. A team takes it, with the same checks as the others."
+        },
+        "no": {
+          "title": "It stops there.",
+          "text": "You said no. Nothing was touched."
+        }
+      }
+    },
+    "kept": {
+      "title": "Nothing gets lost.",
+      "alerts": "A notification fades. An alert stays, until someone takes it or a proof closes it.",
+      "notices": {
+        "test": "A test was run again",
+        "team": "A team finished",
+        "check": "A check stopped answering",
+        "column": "A ticket changed column"
+      },
+      "taken": "Taken on",
+      "history": "Every change keeps its story. It reads in order.",
+      "historyLabel": "The story of a change",
+      "steps": {
+        "ticket": "The ticket",
+        "written": "The change, written",
+        "refused": "Refused, no proof",
+        "fixed": "Fixed",
+        "reviewed": "Reviewed by another agent",
+        "merged": "Merged"
+      },
+      "states": {
+        "done": "done",
+        "current": "in progress",
+        "error": "refused",
+        "upcoming": "to come"
+      }
+    },
+    "place": {
+      "title": "It replaces no one. It brings order.",
+      "places": [
+        {
+          "title": "Those who decide",
+          "text": "the goal, the tickets"
+        },
+        {
+          "title": "Krizaka Agents",
+          "text": "who does what, and what gets through"
+        },
+        {
+          "title": "GitHub",
+          "text": "the code, the tests"
+        }
+      ],
+      "helpers": [
+        "The coding agent",
+        "The quality analysis"
       ]
     },
-    "limits": {
-      "title": "What is neither proven nor offered.",
-      "rows": [
-        "What it saves in time or money: we publish no measure of it.",
-        "It works with one coding agent. With another, nothing is proven.",
-        "Access stays by invitation until our goal is reached. No date is promised.",
-        "No set-up for your team is offered today.",
-        "Its console exists in English only."
+    "closing": "Does it really work?",
+    "link": "See the proof"
+  },
+  "proofs": {
+    "meta": {
+      "title": "Proof and limits"
+    },
+    "hero": {
+      "title": [
+        "Don’t believe us.",
+        "Check."
+      ],
+      "inked": "Check.",
+      "lead": "The code of Krizaka Agents is private. Here is what anyone can open, and what we have not proved yet."
+    },
+    "board": {
+      "label": "The hard questions",
+      "stamps": {
+        "seen": "Seen in-house",
+        "open": "Not yet",
+        "unknown": "Not measured"
+      },
+      "asOf": "As of {day}.",
+      "questions": {
+        "help": {
+          "label": "It ships without help?",
+          "question": "> from ticket to merge, nobody touches anything?",
+          "answer": "Yes, sometimes.",
+          "text": "Some changes went all the way alone. Others needed us."
+        },
+        "teams": {
+          "label": "Several teams?",
+          "question": "> and several teams at the same time?",
+          "answer": "Yes.",
+          "text": "Each on its ticket, in its own copy of the code. It was a supervised trial."
+        },
+        "cut": {
+          "label": "What if it stops dead?",
+          "question": "> and if the service cuts out mid-work?",
+          "answer": "It picks up again.",
+          "text": "We cut it on purpose. It started again, without running the work twice."
+        },
+        "night": {
+          "label": "A whole night, alone?",
+          "question": "> you sleep, it works?",
+          "answer": "Not yet.",
+          "text": "A supervised night shipped. But most of the tickets needed a person."
+        },
+        "machine": {
+          "label": "If the computer goes down?",
+          "question": "> and if the machine itself goes down?",
+          "answer": "No idea.",
+          "text": "We have not tried it. We will not pretend."
+        },
+        "time": {
+          "label": "How much time saved?",
+          "question": "> how much time does it save?",
+          "answer": "We don’t know.",
+          "text": "We measured nothing. An invented figure would be easy to write."
+        }
+      }
+    },
+    "open": {
+      "title": "Open it.",
+      "lead": "Our agents propose their changes under a single account. These two repositories are public.",
+      "ui": {
+        "title": "Krizaka UI",
+        "text": "Our interface library. The merged changes."
+      },
+      "blog": {
+        "title": "The blog",
+        "text": "The merged changes of the blog itself."
+      },
+      "note": "A merged change passed its checks. That does not say what it cost."
+    },
+    "chapters": {
+      "title": "We also tell when it fails.",
+      "lead": "Each chapter says what was true that day. If it contradicts this page, this page is the current one.",
+      "rows": {
+        "move": {
+          "title": "We moved the factory in three days",
+          "text": "The new organisation, and what was missing."
+        },
+        "files": {
+          "title": "Two agent teams, the same files",
+          "text": "A real run. The failure is in it."
+        },
+        "talk": {
+          "title": "How our agent teams talk to each other",
+          "text": "The messages, the alerts, and the bugs we found."
+        },
+        "world": {
+          "title": "Every agent starts in the same world",
+          "text": "What a session finds when it arrives."
+        },
+        "rules": {
+          "title": "Working with agents: rules that say no",
+          "text": "Real refusals, and a rule that missed its case."
+        }
+      }
+    },
+    "struck": {
+      "title": "What you will not read here.",
+      "label": "We do not say:",
+      "claims": [
+        {
+          "claim": "Twice as fast.",
+          "reason": "We measured nothing. So we say nothing."
+        },
+        {
+          "claim": "Zero errors.",
+          "reason": "A check only sees what it was written for. That is why another agent reviews."
+        },
+        {
+          "claim": "With any agent.",
+          "reason": "Today, it works with a single coding agent."
+        },
+        {
+          "claim": "Coming soon to you.",
+          "reason": "Access stays by invitation. We have no date."
+        }
       ]
     },
-    "closing": {
-      "title": "How far do you let your agents go?",
-      "lead": "A question about the method, or about access?"
-    }
+    "closing": "Is a question missing?"
   }
 }
