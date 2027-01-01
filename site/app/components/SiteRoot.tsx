@@ -27,7 +27,7 @@ const addressesOf = (slug: string) => ({ en: localizedPath("en", `/${slug}`), fr
 export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale; children: ReactNode }>) {
   const t = getMessages(locale);
   return (
-    <html lang={locale} data-surface="product" className={cn(textFace.variable, titleFace.variable)} suppressHydrationWarning>
+    <html lang={locale} data-surface="product" data-reading="site" className={cn(textFace.variable, titleFace.variable)} suppressHydrationWarning>
       <head>
         <ThemeScript defaultMode="system" />
         {GROUNDS.map(({ scheme, colour }) => (
