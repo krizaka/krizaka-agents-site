@@ -7,7 +7,7 @@ import { contactUrl, KRIZAKA_URL } from "@/lib/site";
     of @krizaka/org; no address of a repository is handed to it, so none reaches a page's source. */
 export default function SiteFoot({ locale }: Readonly<{ locale: Locale }>) {
   const t = getMessages(locale);
-  const { legalName, neq, city } = org.company;
+  const { legalName, city } = org.company;
   const privacy = org.footer.legal.filter((link) => link.id === "privacy");
   return (
     <SiteFooter
@@ -26,7 +26,6 @@ export default function SiteFoot({ locale }: Readonly<{ locale: Locale }>) {
         ],
         legal: {
           legalName,
-          neq,
           city,
           showVersion: false,
           links: privacy.map((link) => ({ label: link.label[locale], href: link.url[locale], external: true })),

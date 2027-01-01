@@ -31,7 +31,7 @@ test("every page wears the product register", skip, () => {
     const bars = nodes.filter((node) => node.tagName === "header" && attribute(node, "data-floating") === "true");
     assert.equal(bars.length, 1, `${file}: the library's floating bar`);
     const words = inside(html, "footer").filter((node) => node.nodeName === "#text").map((node) => node.value).join(" ");
-    assert.match(words, /Technologies Krizaka Inc\. · NEQ \d{10} · Montréal/, `${file}: the library's legal line`);
+    assert.match(words, /Technologies Krizaka Inc\. · Montréal/, `${file}: the library's legal line, without the company's number`);
     assert.doesNotMatch(html, /kz-bar/, file);
   }
 });
