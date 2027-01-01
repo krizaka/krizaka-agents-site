@@ -30,7 +30,7 @@ test("under reduced motion nothing moves", skip, () =>
 
 test("the journey plays by itself, and the pause holds it", skip, () =>
   withSite(async (open) => {
-    const { player } = catalogue("en");
+    const player = catalogue("en").player.scene;
     const page = await open({ path: "/" });
     const scene = page.locator(".kz-journey").first();
     const words = () => scene.innerText();

@@ -15,6 +15,10 @@ export const contactUrl = (locale: "en" | "fr"): string => `${org.contact.page[l
 /** The day the state shown on the proofs page was last checked, line by line. Read it again before you change it. */
 export const CHECKED_ON = "2026-12-31";
 
+/** The day the list of checks on the home was last read against what the checks do. Read it again before you change it. */
+export const CHECKS_READ_ON = "2026-12-31";
+/** The pictures of the two who prepare the work (`public/cast/`). Generated pictures: each card says so with its mark. */
+export const CAST_PICTURES = { henri: "/cast/henri-quai.webp", mouloud: "/cast/mouloud-cabine.webp" } as const;
 /** The merged pull requests of our agents, as GitHub lists them now. The two repositories are public. */
 const merged = (repository: string): string => `https://github.com/krizaka/${repository}/pulls?q=is%3Apr+is%3Amerged+author%3Aapp%2Fkrizaka-agents`;
 export const MERGED = { ui: merged("krizaka-ui"), blog: merged("krizaka-blog") } as const;

@@ -26,7 +26,8 @@ export default function SiteFoot({ locale }: Readonly<{ locale: Locale }>) {
         ],
         legal: {
           legalName,
-          city,
+          // The mock-up's last line: the two faces of the cast are named for what they are, on every page.
+          city: `${city} · ${t.footer.cast}`,
           showVersion: false,
           links: privacy.map((link) => ({ label: link.label[locale], href: link.url[locale], external: true })),
         },

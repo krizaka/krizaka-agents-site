@@ -16,7 +16,8 @@
   },
   "footer": {
     "label": "Pied de page",
-    "publisher": "Éditeur"
+    "publisher": "Éditeur",
+    "cast": "Henri et Mouloud sont des IA."
   },
   "contact": {
     "label": "Nous écrire"
@@ -30,8 +31,18 @@
     "link": "Aller à la nouvelle page"
   },
   "player": {
-    "play": "Relancer",
-    "pause": "Mettre en pause"
+    "scene": {
+      "play": "Relancer le trajet",
+      "pause": "Mettre le trajet en pause"
+    },
+    "mistakes": {
+      "play": "Relancer les erreurs",
+      "pause": "Mettre les erreurs en pause"
+    },
+    "answers": {
+      "play": "Relancer les questions",
+      "pause": "Mettre les questions en pause"
+    }
   },
   "home": {
     "meta": {
@@ -47,62 +58,166 @@
       "state": "En développement, utilisé chez nous. Accès sur invitation."
     },
     "journey": {
-      "label": "Un changement, du ticket à la fusion",
+      "label": "Un changement, du ticket à la version officielle",
       "caption": "Une scène dessinée, avec un exemple.",
       "steps": {
         "ticket": {
           "label": "Le ticket",
           "headline": "Un ticket.",
           "who": "Le ticket",
-          "says": "> le total du panier est faux."
+          "says": "Le courriel de bienvenue part deux fois."
         },
         "write": {
           "label": "L’écriture",
           "headline": "Une équipe l’écrit.",
           "who": "L’équipe",
-          "says": "> trouvé. j’écris le changement."
+          "says": "Trouvé. J’écris le changement."
         },
         "refuse": {
           "label": "Le refus",
           "headline": "Refusé.",
           "who": "Le contrôle",
-          "says": "> non. où est la preuve ?"
+          "says": "Non. Où est la preuve ?"
         },
         "fix": {
           "label": "La correction",
           "headline": "Corrigé.",
           "who": "L’équipe",
-          "says": "> la voici. un test le montre."
+          "says": "La voici : un test le montre."
         },
         "review": {
           "label": "La relecture",
           "headline": "Un autre relit.",
           "who": "Un autre agent",
-          "says": "> je relis. ce n’est pas mon code."
+          "says": "Je relis. Ce n’est pas mon code."
         },
         "arrive": {
           "label": "L’arrivée",
           "headline": "Accepté.",
           "who": "Le relecteur",
-          "says": "> c’est bon pour moi."
+          "says": "C’est bon pour moi."
         }
       },
       "change": {
-        "title": "Corriger le total du panier",
-        "before": "total = montant",
-        "after": "total = montant × quantité",
-        "missing": "Aucun test ne le montre",
-        "proven": "3 articles, 3 comptés"
+        "title": "Le courriel part deux fois",
+        "promise": "Promis : un seul courriel."
       },
-      "pointers": {
-        "writer": "Un agent",
-        "reviewer": "Un autre agent"
+      "marks": {
+        "written": "écrit",
+        "proven": "prouvé",
+        "reviewed": "relu",
+        "refused": "Refusé",
+        "accepted": "Accepté",
+        "missing": "Aucune preuve"
       },
       "boards": {
         "start": "Le départ",
         "checks": "Les contrôles",
         "review": "La relecture",
         "arrival": "La version officielle"
+      },
+      "sheet": {
+        "eyebrow": "Le ticket",
+        "tag": "exemple",
+        "title": "Le courriel de bienvenue part deux fois.",
+        "note": "Un ticket promet un résultat. Il n’arrive que si une preuve le montre.",
+        "rows": {
+          "promise": {
+            "label": "Fini quand",
+            "done": "Un nouveau compte reçoit un seul courriel."
+          },
+          "change": {
+            "label": "Le changement",
+            "todo": "Pas encore écrit.",
+            "doing": "L’équipe l’écrit.",
+            "done": "Écrit par l’équipe, dans sa copie du code."
+          },
+          "proof": {
+            "label": "La preuve",
+            "todo": "Pas encore demandée.",
+            "refused": "Aucune. Rien ne montre le résultat.",
+            "done": "Un test : un compte créé, un courriel reçu."
+          },
+          "review": {
+            "label": "La relecture",
+            "todo": "Pas encore.",
+            "doing": "En cours, par un agent qui ne l’a pas écrit.",
+            "done": "Acceptée."
+          }
+        }
+      }
+    },
+    "trains": {
+      "title": "Les wagons en route.",
+      "lead": "Un wagon par ticket. On voit où il est, et pourquoi il attend.",
+      "board": {
+        "title": "Départs",
+        "demo": "Démonstration",
+        "columns": {
+          "train": "Wagon",
+          "station": "Gare",
+          "status": "État",
+          "track": "Trajet"
+        },
+        "foot": "Ces tickets sont des exemples. Le vrai tableau ne montrera jamais un titre privé.",
+        "note": "C’est le wagon de la scène, plus haut.",
+        "states": {
+          "write": {
+            "station": "En écriture",
+            "status": "En route",
+            "why": "Une équipe d’agents écrit le changement, dans sa propre copie du code."
+          },
+          "check": {
+            "station": "Les contrôles",
+            "status": "Au contrôle",
+            "why": "Aux contrôles, chaque résultat promis par le ticket doit être montré, pas raconté."
+          },
+          "no": {
+            "station": "Les contrôles",
+            "status": "Refusé, renvoyé",
+            "why": "Refusé : il manque une preuve. Le wagon repart vers l’équipe, avec ce qu’il faut corriger."
+          },
+          "fix": {
+            "station": "En écriture",
+            "status": "En correction",
+            "why": "L’équipe corrige, puis le wagon repasse devant les mêmes contrôles."
+          },
+          "review": {
+            "station": "La relecture",
+            "status": "En relecture",
+            "why": "Un agent qui n’a pas écrit le changement le compare au ticket."
+          },
+          "done": {
+            "station": "La version officielle",
+            "status": "Accepté",
+            "why": "Accepté : le changement rejoint la version officielle."
+          },
+          "wait": {
+            "station": "Au départ",
+            "status": "Attend une personne",
+            "why": "Ce geste ne se défait pas. Personne ne le fera à votre place."
+          }
+        },
+        "tickets": {
+          "email": [
+            "Le courriel de bienvenue part deux fois"
+          ],
+          "quick": [
+            "Ajouter l’export en PDF",
+            "Corriger un lien cassé"
+          ],
+          "sentBack": [
+            "Traduire la page d’accueil",
+            "Accélérer la recherche"
+          ],
+          "plain": [
+            "Mettre à jour une bibliothèque",
+            "Ajouter le thème sombre"
+          ],
+          "held": [
+            "Fermer les anciens comptes"
+          ]
+        }
       }
     },
     "roles": {
@@ -116,8 +231,7 @@
         },
         "prepares": {
           "verb": "Prépare.",
-          "who": "Un conseiller et un responsable technique.",
-          "text": "Deux IA. L’une aide à choisir, l’autre découpe le travail."
+          "who": "Un chef de cabinet et un responsable technique. Deux IA."
         },
         "writes": {
           "verb": "Écrit.",
@@ -128,6 +242,24 @@
           "verb": "Refuse.",
           "who": "Des contrôles, puis un autre agent.",
           "text": "Personne ne valide son propre travail."
+        }
+      },
+      "cast": {
+        "mark": "IA",
+        "markLabel": "Intelligence artificielle",
+        "henri": {
+          "alt": "Henri, une huppe fasciée, sur le quai de la gare sous la lanterne, à l’heure bleue.",
+          "name": "Henri",
+          "place": "sur le quai",
+          "does": "Il aide à choisir.",
+          "quote": "La réponse d’abord, les raisons ensuite."
+        },
+        "mouloud": {
+          "alt": "Mouloud, un perroquet gris, dans la cabine d’aiguillage, près de la lanterne et du cahier.",
+          "name": "Mouloud",
+          "place": "dans la cabine d’aiguillage",
+          "does": "Il découpe le travail.",
+          "quote": "Je ne dis jamais « c’est fait » sans la preuve que c’est fait."
         }
       }
     },
@@ -146,32 +278,107 @@
         "secret": {
           "label": "Une clé secrète affichée",
           "title": "Arrêtée sur le coup.",
-          "text": "Le geste est refusé avant de partir. Le refus dit quoi faire à la place."
+          "text": "Le geste est refusé avant de partir. Le refus dit quoi faire à la place.",
+          "where": "Qui l’arrête : le contrôle, à chaque geste",
+          "says": "« Non. Utilise-la sans la montrer. »"
         },
         "proof": {
           "label": "Un résultat sans preuve",
           "title": "Renvoyé à l’équipe.",
-          "text": "Le ticket promettait un résultat. Rien ne le montre."
+          "text": "Le ticket promettait un résultat. Rien ne le montre.",
+          "where": "Qui l’arrête : le contrôle, à la remise",
+          "says": "« Presque. Où est la preuve ? »"
         },
         "untidy": {
           "label": "Un code mal rangé",
           "title": "Il ne part pas.",
-          "text": "Un contrôle rapide passe sur la machine, avant GitHub."
+          "text": "Un contrôle rapide passe sur la machine, avant GitHub.",
+          "where": "Qui l’arrête : le contrôle, avant l’envoi",
+          "says": "« Range ton code d’abord. Une commande suffit. »"
         },
         "test": {
           "label": "Un test qui échoue",
           "title": "Bloqué.",
-          "text": "Tant que le test est rouge, rien ne fusionne."
+          "text": "Tant que le test est rouge, rien ne fusionne.",
+          "where": "Qui l’arrête : GitHub, là où tournent les tests",
+          "says": "« Pas ici. Un test échoue. »"
         },
         "beside": {
           "label": "Un travail à côté du sujet",
           "title": "À reprendre.",
-          "text": "Un autre agent compare le changement au ticket."
+          "text": "Un autre agent compare le changement au ticket.",
+          "where": "Qui l’arrête : un autre agent, à la relecture",
+          "says": "« Le ticket parlait aussi du téléphone. »"
         },
         "money": {
           "label": "Un sujet d’argent",
-          "title": "Il attend une personne.",
-          "text": "Ce ticket ne démarre pas tout seul."
+          "title": "Il attend quelqu’un.",
+          "text": "Ce ticket ne démarre pas tout seul.",
+          "where": "Qui l’arrête : une personne, avant le départ"
+        }
+      }
+    },
+    "checks": {
+      "title": "Ce que chaque contrôle regarde.",
+      "lead": "Cinq contrôles, du moins cher au plus cher, et une personne. Choisissez une erreur plus haut : la ligne qui l’arrête s’allume.",
+      "label": "Ce que chaque contrôle regarde",
+      "note": "La liste des contrôles est lue dans notre code, au {day}.",
+      "columns": {
+        "step": {
+          "title": "Le geste",
+          "when": "Avant chaque commande",
+          "lines": [
+            "Une commande dangereuse",
+            "Un secret affiché à l’écran",
+            "Les réglages de l’agent lui-même"
+          ]
+        },
+        "handIn": {
+          "title": "La remise",
+          "when": "Quand l’agent dit « fini »",
+          "lines": [
+            "Le ticket est nommé",
+            "Une preuve pour chaque résultat promis",
+            "Aucun fichier hors du ticket"
+          ]
+        },
+        "sending": {
+          "title": "L’envoi",
+          "when": "Sur la machine, avant GitHub",
+          "lines": [
+            "Les secrets dans le code",
+            "Le formatage",
+            "Les règles de code et les types",
+            "Les tests de ce qui a changé"
+          ]
+        },
+        "github": {
+          "title": "GitHub",
+          "when": "Dans un endroit neutre",
+          "lines": [
+            "Tous les tests",
+            "L’analyse de qualité",
+            "L’analyse de sécurité",
+            "Les dépendances : failles connues, paquets inutiles"
+          ]
+        },
+        "review": {
+          "title": "La relecture",
+          "when": "Par un agent qui n’a pas écrit",
+          "lines": [
+            "Le changement répond au ticket",
+            "Rien d’oublié, rien en trop",
+            "Chaque affirmation a sa preuve"
+          ]
+        },
+        "person": {
+          "title": "Une personne",
+          "when": "Avant même le départ",
+          "lines": [
+            "L’argent",
+            "Le juridique",
+            "Ce qui ne se défait pas"
+          ]
         }
       }
     },
@@ -274,7 +481,7 @@
     "person": {
       "title": "Ici, c’est vous.",
       "lead": "L’argent, le juridique, les comptes, tout ce qui ne se défait pas : le ticket ne démarre pas tout seul. Il attend quelqu’un.",
-      "subject": "Supprimer les anciens comptes",
+      "subject": "Fermer les anciens comptes",
       "actions": {
         "yes": "Dire oui",
         "no": "Dire non",
@@ -293,33 +500,6 @@
           "title": "Il s’arrête là.",
           "text": "Vous avez dit non. Rien n’a été touché."
         }
-      }
-    },
-    "kept": {
-      "title": "Rien ne se perd.",
-      "alerts": "Une notification s’efface. Une alerte reste, jusqu’à ce que quelqu’un la prenne ou qu’une preuve la ferme.",
-      "notices": {
-        "test": "Un test a été relancé",
-        "team": "Une équipe a fini",
-        "check": "Un contrôle ne répond plus",
-        "column": "Un ticket a changé de colonne"
-      },
-      "taken": "Prise en charge",
-      "history": "Chaque changement garde son histoire. Elle se relit dans l’ordre.",
-      "historyLabel": "L’histoire d’un changement",
-      "steps": {
-        "ticket": "Le ticket",
-        "written": "Le changement, écrit",
-        "refused": "Refusé, faute de preuve",
-        "fixed": "Corrigé",
-        "reviewed": "Relu par un autre agent",
-        "merged": "Fusionné"
-      },
-      "states": {
-        "done": "fait",
-        "current": "en cours",
-        "error": "refusé",
-        "upcoming": "à venir"
       }
     },
     "place": {

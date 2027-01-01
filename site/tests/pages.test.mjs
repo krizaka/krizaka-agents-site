@@ -13,13 +13,13 @@ const plain = (text) => text.replaceAll(/\s+/g, " ").trim();
 
 const TITLES = {
   fr: {
-    "": ["Des agents qui livrent. Une personne qui décide.", "Qui fait quoi.", "Essayez de faire passer une erreur.", "Où nous en sommes.", "On a déménagé l’usine en trois jours. Il manquait quelqu’un sur le quai.", "Jusqu’où laissez-vous aller vos agents ?"],
-    method: ["Une règle s’oublie. Un refus, non.", "Les endroits où un changement peut être refusé", "Ici, c’est vous.", "Rien ne se perd.", "Il ne remplace personne. Il met de l’ordre.", "Et ça marche vraiment ?"],
+    "": ["Des agents qui livrent. Une personne qui décide.", "Les wagons en route.", "Qui fait quoi.", "Essayez de faire passer une erreur.", "Ce que chaque contrôle regarde.", "Où nous en sommes.", "On a déménagé l’usine en trois jours. Il manquait quelqu’un sur le quai.", "Jusqu’où laissez-vous aller vos agents ?"],
+    method: ["Une règle s’oublie. Un refus, non.", "Les endroits où un changement peut être refusé", "Ici, c’est vous.", "Il ne remplace personne. Il met de l’ordre.", "Et ça marche vraiment ?"],
     proofs: ["Ne nous croyez pas. Vérifiez.", "Ouvrez.", "On raconte aussi quand ça rate.", "Ce que vous ne lirez pas ici.", "Il manque une question ?"],
   },
   en: {
-    "": ["Agents that ship. A person who decides.", "Who does what.", "Try to get a mistake through.", "Where we are.", "We moved the factory in three days. Someone was missing on the platform.", "How far do you let your agents go?"],
-    method: ["A rule is forgotten. A refusal is not.", "Where a change can be refused", "Here, it’s you.", "Nothing gets lost.", "It replaces no one. It brings order.", "Does it really work?"],
+    "": ["Agents that ship. A person who decides.", "Wagons on the way.", "Who does what.", "Try to get a mistake through.", "What each check looks at.", "Where we are.", "We moved the factory in three days. Someone was missing on the platform.", "How far do you let your agents go?"],
+    method: ["A rule is forgotten. A refusal is not.", "Where a change can be refused", "Here, it’s you.", "It replaces no one. It brings order.", "Does it really work?"],
     proofs: ["Don’t believe us. Check.", "Open it.", "We also tell when it fails.", "What you will not read here.", "Is a question missing?"],
   },
 };
