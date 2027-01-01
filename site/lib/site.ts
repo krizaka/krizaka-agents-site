@@ -2,9 +2,9 @@ import { org } from "@krizaka/org";
 
 /* Where the site is, and where it points. Structure only — the words are in messages/. */
 export const SITE_URL = "https://agents.krizaka.com";
-/** Whether the site signals its arrivals to the visit counter. Off until krizaka.com's privacy page says that this site counts them:
-    the text is published before the signal, or with it, never after. */
-export const COUNTS_VISITS: boolean = false;
+/** Whether the site signals its arrivals to the visit counter. On since krizaka.com's privacy page says that this site counts
+    them (2027-01-01): the text is published before the signal, or with it, never after. */
+export const COUNTS_VISITS: boolean = true;
 export const KRIZAKA_URL = "https://www.krizaka.com";
 
 /** The share card (Open Graph): one 1200×630 image per language, drawn at build time by app/(en)/og.png and app/fr/og.png. */

@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { built, root, walk } from "./published-texts.mjs";
 
-// The visits of the site are counted by the family's counter, without a cookie. The signal waits for the privacy text: while the
-// switch of lib/site.ts is off, no page holds it.
+// The visits of the site are counted by the family's counter, without a cookie. The signal follows the privacy text: with the
+// switch of lib/site.ts off, no page holds it.
 const read = (file) => readFileSync(join(root, file), "utf8");
 const counts = /COUNTS_VISITS: boolean = true/.test(read("lib/site.ts"));
 
