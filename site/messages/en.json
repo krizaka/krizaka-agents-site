@@ -16,7 +16,8 @@
   },
   "footer": {
     "label": "Footer",
-    "publisher": "Publisher"
+    "publisher": "Publisher",
+    "cast": "Henri and Mouloud are AIs."
   },
   "contact": {
     "label": "Write to us"
@@ -30,8 +31,18 @@
     "link": "Go to the new page"
   },
   "player": {
-    "play": "Play",
-    "pause": "Pause"
+    "scene": {
+      "play": "Play the journey",
+      "pause": "Pause the journey"
+    },
+    "mistakes": {
+      "play": "Play the mistakes",
+      "pause": "Pause the mistakes"
+    },
+    "answers": {
+      "play": "Play the questions",
+      "pause": "Pause the questions"
+    }
   },
   "home": {
     "meta": {
@@ -47,62 +58,166 @@
       "state": "In development, used in-house. Access by invitation."
     },
     "journey": {
-      "label": "A change, from the ticket to the merge",
+      "label": "A change, from the ticket to the official version",
       "caption": "A drawn scene, with an example.",
       "steps": {
         "ticket": {
           "label": "The ticket",
           "headline": "A ticket.",
           "who": "The ticket",
-          "says": "> the cart total is wrong."
+          "says": "The welcome email leaves twice."
         },
         "write": {
           "label": "The writing",
           "headline": "A team writes it.",
           "who": "The team",
-          "says": "> found it. writing the change."
+          "says": "Found it. Writing the change."
         },
         "refuse": {
           "label": "The refusal",
           "headline": "Refused.",
           "who": "The check",
-          "says": "> no. where is the proof?"
+          "says": "No. Where is the proof?"
         },
         "fix": {
           "label": "The fix",
           "headline": "Fixed.",
           "who": "The team",
-          "says": "> here it is. a test shows it."
+          "says": "Here it is: a test shows it."
         },
         "review": {
           "label": "The review",
           "headline": "Another one reviews.",
           "who": "Another agent",
-          "says": "> reading it. this is not my code."
+          "says": "Reading it. This is not my code."
         },
         "arrive": {
           "label": "The arrival",
           "headline": "Accepted.",
           "who": "The reviewer",
-          "says": "> good for me."
+          "says": "Good for me."
         }
       },
       "change": {
-        "title": "Fix the cart total",
-        "before": "total = amount",
-        "after": "total = amount × quantity",
-        "missing": "No test shows it",
-        "proven": "3 items, 3 counted"
+        "title": "The email leaves twice",
+        "promise": "Promised: one email."
       },
-      "pointers": {
-        "writer": "An agent",
-        "reviewer": "Another agent"
+      "marks": {
+        "written": "written",
+        "proven": "proven",
+        "reviewed": "reviewed",
+        "refused": "Refused",
+        "accepted": "Accepted",
+        "missing": "No proof"
       },
       "boards": {
         "start": "The start",
         "checks": "The checks",
         "review": "The review",
         "arrival": "The official version"
+      },
+      "sheet": {
+        "eyebrow": "The ticket",
+        "tag": "example",
+        "title": "The welcome email leaves twice.",
+        "note": "A ticket promises a result. It arrives only if a proof shows it.",
+        "rows": {
+          "promise": {
+            "label": "Done when",
+            "done": "A new account gets one email."
+          },
+          "change": {
+            "label": "The change",
+            "todo": "Not written yet.",
+            "doing": "The team is writing it.",
+            "done": "Written by the team, in its own copy of the code."
+          },
+          "proof": {
+            "label": "The proof",
+            "todo": "Not asked yet.",
+            "refused": "None. Nothing shows the result.",
+            "done": "A test: one account created, one email received."
+          },
+          "review": {
+            "label": "The review",
+            "todo": "Not yet.",
+            "doing": "Under way, by an agent that did not write it.",
+            "done": "Accepted."
+          }
+        }
+      }
+    },
+    "trains": {
+      "title": "Wagons on the way.",
+      "lead": "One wagon for each ticket. You see where it is, and why it waits.",
+      "board": {
+        "title": "Departures",
+        "demo": "Demonstration",
+        "columns": {
+          "train": "Wagon",
+          "station": "Station",
+          "status": "State",
+          "track": "Track"
+        },
+        "foot": "These tickets are examples. The real board will never show a private title.",
+        "note": "It is the wagon of the scene, above.",
+        "states": {
+          "write": {
+            "station": "Being written",
+            "status": "On its way",
+            "why": "A team of agents writes the change, in its own copy of the code."
+          },
+          "check": {
+            "station": "The checks",
+            "status": "At the check",
+            "why": "At the checks, each result the ticket promised has to be shown, not told."
+          },
+          "no": {
+            "station": "The checks",
+            "status": "Refused, sent back",
+            "why": "Refused: a proof is missing. The wagon goes back to the team, with what to fix."
+          },
+          "fix": {
+            "station": "Being written",
+            "status": "Being fixed",
+            "why": "The team fixes it, then the wagon meets the same checks again."
+          },
+          "review": {
+            "station": "The review",
+            "status": "Under review",
+            "why": "An agent that did not write the change compares it with the ticket."
+          },
+          "done": {
+            "station": "The official version",
+            "status": "Accepted",
+            "why": "Accepted: the change joins the official version."
+          },
+          "wait": {
+            "station": "At the start",
+            "status": "Waits for a person",
+            "why": "This cannot be undone. Nobody will do it for you."
+          }
+        },
+        "tickets": {
+          "email": [
+            "The welcome email leaves twice"
+          ],
+          "quick": [
+            "Add the PDF export",
+            "Fix a broken link"
+          ],
+          "sentBack": [
+            "Translate the home page",
+            "Speed up the search"
+          ],
+          "plain": [
+            "Update a library",
+            "Add the dark theme"
+          ],
+          "held": [
+            "Close the old accounts"
+          ]
+        }
       }
     },
     "roles": {
@@ -116,8 +231,7 @@
         },
         "prepares": {
           "verb": "Prepares.",
-          "who": "An adviser and a technical lead.",
-          "text": "Two AIs. One helps to choose, the other splits the work."
+          "who": "A chief of staff and a technical lead. Two AIs."
         },
         "writes": {
           "verb": "Writes.",
@@ -128,6 +242,24 @@
           "verb": "Refuses.",
           "who": "Checks, then another agent.",
           "text": "Nobody approves their own work."
+        }
+      },
+      "cast": {
+        "mark": "AI",
+        "markLabel": "Artificial intelligence",
+        "henri": {
+          "alt": "Henri, a hoopoe, on the station platform under the lantern, at the blue hour.",
+          "name": "Henri",
+          "place": "on the platform",
+          "does": "He helps to choose.",
+          "quote": "The answer first, the reasons after."
+        },
+        "mouloud": {
+          "alt": "Mouloud, a grey parrot, in the signal box, near the lantern and the notebook.",
+          "name": "Mouloud",
+          "place": "in the signal box",
+          "does": "He splits the work.",
+          "quote": "I never say “it is done” without the proof that it is done."
         }
       }
     },
@@ -146,32 +278,107 @@
         "secret": {
           "label": "A secret key on screen",
           "title": "Stopped on the spot.",
-          "text": "The command is refused before it runs. The refusal says what to do instead."
+          "text": "The command is refused before it runs. The refusal says what to do instead.",
+          "where": "Who stops it: the check, at every step",
+          "says": "“No. Use it without showing it.”"
         },
         "proof": {
           "label": "A result without proof",
           "title": "Sent back to the team.",
-          "text": "The ticket promised a result. Nothing shows it."
+          "text": "The ticket promised a result. Nothing shows it.",
+          "where": "Who stops it: the check, at hand-in",
+          "says": "“Almost. Where is the proof?”"
         },
         "untidy": {
           "label": "Untidy code",
           "title": "It does not leave.",
-          "text": "A quick check runs on the machine, before GitHub."
+          "text": "A quick check runs on the machine, before GitHub.",
+          "where": "Who stops it: the check, before sending",
+          "says": "“Tidy your code first. One command does it.”"
         },
         "test": {
           "label": "A failing test",
           "title": "Blocked.",
-          "text": "While the test is red, nothing merges."
+          "text": "While the test is red, nothing merges.",
+          "where": "Who stops it: GitHub, where the tests run",
+          "says": "“Not here. A test fails.”"
         },
         "beside": {
           "label": "Work that misses the point",
           "title": "To be redone.",
-          "text": "Another agent compares the change with the ticket."
+          "text": "Another agent compares the change with the ticket.",
+          "where": "Who stops it: another agent, at review",
+          "says": "“The ticket also said the phone.”"
         },
         "money": {
           "label": "A money matter",
-          "title": "It waits for a person.",
-          "text": "This ticket does not start by itself."
+          "title": "It waits for someone.",
+          "text": "This ticket does not start by itself.",
+          "where": "Who stops it: a person, before the start"
+        }
+      }
+    },
+    "checks": {
+      "title": "What each check looks at.",
+      "lead": "Five checks, from the cheapest to the dearest, and a person. Pick a mistake above: the line that stops it lights up.",
+      "label": "What each check looks at",
+      "note": "The list of checks is read in our code, as of {day}.",
+      "columns": {
+        "step": {
+          "title": "Every step",
+          "when": "Before each command",
+          "lines": [
+            "A dangerous command",
+            "A secret shown on screen",
+            "The agent’s own settings"
+          ]
+        },
+        "handIn": {
+          "title": "Hand-in",
+          "when": "When the agent says “done”",
+          "lines": [
+            "The ticket is named",
+            "A proof for each promised result",
+            "No file outside the ticket"
+          ]
+        },
+        "sending": {
+          "title": "Sending",
+          "when": "On the machine, before GitHub",
+          "lines": [
+            "Secrets in the code",
+            "Formatting",
+            "Code rules and types",
+            "The tests of what changed"
+          ]
+        },
+        "github": {
+          "title": "GitHub",
+          "when": "In a neutral place",
+          "lines": [
+            "Every test",
+            "The quality analysis",
+            "The security analysis",
+            "Dependencies: known flaws, unused packages"
+          ]
+        },
+        "review": {
+          "title": "Review",
+          "when": "By an agent that did not write it",
+          "lines": [
+            "The change answers the ticket",
+            "Nothing forgotten, nothing extra",
+            "Each claim has its proof"
+          ]
+        },
+        "person": {
+          "title": "A person",
+          "when": "Before it even starts",
+          "lines": [
+            "Money",
+            "Legal matters",
+            "What cannot be undone"
+          ]
         }
       }
     },
@@ -274,7 +481,7 @@
     "person": {
       "title": "Here, it’s you.",
       "lead": "Money, legal matters, accounts, anything that cannot be undone: the ticket does not start by itself. It waits for someone.",
-      "subject": "Delete the old accounts",
+      "subject": "Close the old accounts",
       "actions": {
         "yes": "Say yes",
         "no": "Say no",
@@ -293,33 +500,6 @@
           "title": "It stops there.",
           "text": "You said no. Nothing was touched."
         }
-      }
-    },
-    "kept": {
-      "title": "Nothing gets lost.",
-      "alerts": "A notification fades. An alert stays, until someone takes it or a proof closes it.",
-      "notices": {
-        "test": "A test was run again",
-        "team": "A team finished",
-        "check": "A check stopped answering",
-        "column": "A ticket changed column"
-      },
-      "taken": "Taken on",
-      "history": "Every change keeps its story. It reads in order.",
-      "historyLabel": "The story of a change",
-      "steps": {
-        "ticket": "The ticket",
-        "written": "The change, written",
-        "refused": "Refused, no proof",
-        "fixed": "Fixed",
-        "reviewed": "Reviewed by another agent",
-        "merged": "Merged"
-      },
-      "states": {
-        "done": "done",
-        "current": "in progress",
-        "error": "refused",
-        "upcoming": "to come"
       }
     },
     "place": {

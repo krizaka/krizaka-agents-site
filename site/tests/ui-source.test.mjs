@@ -23,7 +23,7 @@ test("no animation is written in the site", () => {
 
 test("the pages are made of the library's blocks", () => {
   const imported = sources().flatMap(([, text]) => [...text.matchAll(/from "(@krizaka\/ui\/beta\/[\w-]+)"/g)].map(([, from]) => from));
-  const expected = ["answer-board", "decision-card", "gate-lane", "journey-scene", "plain-figures", "reading-line", "word-marks"];
+  const expected = ["answer-board", "cast-card", "check-table", "decision-card", "departures-board", "exchange-line", "gate-lane", "journey-scene", "plain-figures", "reading-line", "word-marks"];
   assert.deepEqual([...new Set(imported)].sort(), expected.map((name) => `@krizaka/ui/beta/${name}`));
   assert.ok(!existsSync(join(root, "public", "media")), "no recording and no still of ours");
 });

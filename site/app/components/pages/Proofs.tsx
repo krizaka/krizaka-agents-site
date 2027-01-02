@@ -32,7 +32,7 @@ export default function Proofs({ locale }: Readonly<{ locale: Locale }>) {
       <Section spacing="sm">
         <AnswerBoard
           label={board.label}
-          labels={player}
+          labels={player.answers}
           stamps={board.stamps}
           questions={(Object.keys(STAMPS) as Question[]).map((id) => ({ id, ...board.questions[id], stamp: STAMPS[id] }))}
         />

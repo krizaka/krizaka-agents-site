@@ -61,6 +61,13 @@ html::view-transition-new(.kz-page) {
 }
 
 /* ─── The words of the pages ─── */
+/* The drawn stroke in the gold of Agents: the library's stroke does not follow its host yet. */
+.kz-zigzag > svg {
+  color: #e9b44c;
+}
+html.light .kz-zigzag > svg {
+  color: #8c6e21;
+}
 .kz-onward,
 .kz-404 a {
   display: inline-block;

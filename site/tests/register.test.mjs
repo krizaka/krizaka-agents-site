@@ -127,14 +127,15 @@ const targetsOf = (page) =>
     }),
   );
 
-// The approved mock-up of 2026-12-30: the largest words of a page are light.
+// The approved mock-up of 2026-12-30: the largest words of a page are light. Since the night dress of 2027-01-01 the stamp of an
+// answer is a small rubber stamp in the mono face, so it is no longer one of them.
 test("the titles, the verdicts, the verbs and the struck claims are in the title face, at its light weight", skip, () =>
   withSite(async (open) => {
-    const LARGE = 'main h1, main h2:not(.sr-only), .kz-reading-verdict, .kz-answer-title, .kz-answer-stamp, .kz-lane-title, .kz-struck-claim, .kz-trail[data-kind="roles"] h3, .kz-cta-title';
+    const LARGE = 'main h1, main h2:not(.sr-only), .kz-reading-verdict, .kz-answer-title, .kz-lane-title, .kz-struck-claim, .kz-trail[data-kind="roles"] h3, .kz-cta-title';
     for (const path of ["/fr/", "/fr/method/", "/fr/proofs/"]) {
       const page = await open({ path });
       const looks = await page.locator(LARGE).evaluateAll((all) => all.map((one) => { const { fontFamily, fontWeight } = getComputedStyle(one); return `${fontFamily.split(",")[0]} ${fontWeight}`; }));
-      assert.ok(looks.length > 5, path);
+      assert.ok(looks.length > 3, path);
       assert.deepEqual([...new Set(looks)], ["titleFace 530"], path);
     }
   }));

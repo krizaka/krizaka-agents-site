@@ -5,8 +5,9 @@ import { SkipLink } from "@krizaka/ui/skip-link";
 import { cn } from "@krizaka/ui/cn";
 import { getMessages, localizedPath, type Locale } from "@/lib/i18n";
 import { PAGE_SLUGS } from "@/lib/pages";
-import { contactUrl } from "@/lib/site";
+import { contactUrl, COUNTS_VISITS } from "@/lib/site";
 import { textFace, titleFace } from "../fonts";
+import { ArrivalSignal } from "./ArrivalSignal";
 import RoutePageTransition from "./RoutePageTransition";
 import SiteBar from "./SiteBar";
 import SiteFoot from "./SiteFoot";
@@ -26,7 +27,7 @@ const addressesOf = (slug: string) => ({ en: localizedPath("en", `/${slug}`), fr
 export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale; children: ReactNode }>) {
   const t = getMessages(locale);
   return (
-    <html lang={locale} data-surface="product" className={cn(textFace.variable, titleFace.variable)} suppressHydrationWarning>
+    <html lang={locale} data-surface="product" data-reading="site" className={cn(textFace.variable, titleFace.variable)} suppressHydrationWarning>
       <head>
         <ThemeScript defaultMode="system" />
         {GROUNDS.map(({ scheme, colour }) => (
@@ -50,6 +51,7 @@ export default function SiteRoot({ locale, children }: Readonly<{ locale: Locale
           </main>
           <SiteFoot locale={locale} />
         </ThemeProvider>
+        {COUNTS_VISITS && <ArrivalSignal />}
       </body>
     </html>
   );
